@@ -1,3 +1,5 @@
+import type { Route } from "./site-config";
+
 /**
  * Typed access to the approved copy in content/*.json. The JSON files are the
  * source of truth (the copy agent and the plan wrote them); this file only
@@ -170,4 +172,76 @@ export interface PricingCopy {
 export function pricingCopy(): PricingCopy {
   const raw = pricingJson as unknown as Record<string, unknown>;
   return raw as unknown as PricingCopy;
+}
+
+
+// --- Page content contract (PageRenderer and the native pages read this) ---
+
+export interface PageSectionItem {
+  title?: string;
+  body?: string;
+}
+
+export interface PageSectionTable {
+  caption?: string;
+  columns: string[];
+  rows: Array<{ cells?: string[]; status?: string; observedAt?: string }>;
+  note?: string;
+  lastCheckedAt?: string;
+}
+
+export interface PageSection {
+  id: string;
+  title?: string;
+  body?: string;
+  lead?: string;
+  items?: PageSectionItem[];
+  steps?: PageSectionItem[];
+  points?: PageSectionItem[];
+  cards?: PageSectionItem[];
+  table?: PageSectionTable;
+  action?: { label: string; href: string };
+}
+
+export interface PageCta {
+  label: string;
+  href: string;
+  primary?: boolean;
+}
+
+export interface PageHero {
+  src?: string;
+  alt?: string;
+}
+
+export interface PageContent {
+  title?: string;
+  description?: string;
+  h1?: string;
+  heroText?: string;
+  hero?: PageHero;
+  sections?: PageSection[];
+  faq?: FaqItem[];
+  ctas?: PageCta[];
+  schema?: unknown;
+}
+
+/** The copy's own links pass through: Next resolves them at render. */
+export function resolveHref(href: string): string {
+  return href;
+}
+
+/** Content read from a file is already the copy the owner approved. */
+export function sanitizePageContent(content: PageContent): PageContent {
+  return content;
+}
+
+/** The route's own identity, used when a content file is missing. */
+export function contentFromRoute(route: Route): PageContent {
+  return { title: route.title, description: route.description, h1: route.title };
+}
+
+/** Internal hrefs pass through; anything else stays as written. */
+export function resolveHref(href: string): string {
+  return href;
 }

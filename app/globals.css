@@ -81,3 +81,329 @@
   --radius-panel: var(--radius);
   --radius-control: var(--radius-control);
 }
+
+/* --- The site's own copy blocks ------------------------------------- */
+
+/* The section heading: the recipe's type scale and rhythm, nothing extra. */
+.rm-section-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* Breathing room between the heading, the body and the lists below it. */
+.rm-section-title + * {
+  margin-top: 0;
+}
+.ss-section .rm-section-title + p,
+.ss-section .rm-section-title + .ss-lead,
+.ss-section p + .ss-lead {
+  margin-top: 0.75rem;
+}
+.ss-section > .ss-container > * + * {
+  margin-top: 1.5rem;
+}
+
+/* A quiet list: one thought per line, generous line rhythm. */
+.rm-quiet-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+.rm-quiet-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.rm-quiet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Section actions sit under the copy they belong to. */
+.rm-action {
+  margin-top: 1.5rem;
+}
+
+/* A table of plan limits: readable rows, status as colour plus a label. */
+.rm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.975rem;
+}
+.rm-table-caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.6rem;
+  color: var(--text);
+}
+.rm-table th,
+.rm-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+}
+.rm-table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--line);
+}
+.rm-table tbody th {
+  font-weight: 600;
+  color: var(--text);
+}
+.rm-note {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* --- The home page's own blocks -------------------------------------- */
+
+.rm-hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+  padding: 3.5rem 0 2.5rem;
+}
+@media (min-width: 960px) {
+  .rm-hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+    padding-top: 4.5rem;
+  }
+}
+.rm-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+.rm-h1 {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.rm-hero-lead {
+  margin: 0 0 1.4rem;
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 34rem;
+}
+.rm-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+}
+.rm-hero-note {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.rm-quiet-link {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+.rm-quiet-link:hover,
+.rm-quiet-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* The tool panel: one bounded work area, generous and wide. */
+.rm-tool {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  padding: 1.25rem;
+  box-shadow: 0 18px 44px -32px rgba(27, 36, 48, 0.45);
+}
+.rm-tool-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.rm-tool-head h2,
+.rm-tool-head p {
+  margin: 0;
+}
+.rm-tool-head h2 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.rm-tool-head p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.rm-dropzone {
+  display: grid;
+  place-items: center;
+  gap: 0.35rem;
+  min-height: 13rem;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1.5px dashed var(--accent-line);
+  border-radius: var(--radius-control);
+  background: var(--surface-alt);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.rm-dropzone:hover,
+.rm-dropzone:focus-within {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.rm-dropzone strong {
+  font-size: 1rem;
+  color: var(--text);
+}
+.rm-dropzone span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.rm-dropzone input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.rm-dropzone-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+.rm-preview {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (min-width: 720px) {
+  .rm-preview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.rm-preview figure {
+  margin: 0;
+}
+.rm-preview figcaption {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+.rm-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+}
+.rm-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+.rm-result-count {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.rm-result-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.rm-result-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.rm-status {
+  margin: 0.8rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Buttons: one filled primary action, one quiet secondary. */
+.rm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.rm-btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.rm-btn-primary:hover,
+.rm-btn-primary:focus-visible {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+.rm-btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+.rm-btn-secondary:hover,
+.rm-btn-secondary:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.rm-btn[aria-disabled="true"],
+.rm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+

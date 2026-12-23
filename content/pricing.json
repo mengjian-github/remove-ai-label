@@ -8,38 +8,6 @@
       "label": "Clean a photo free",
       "href": "/",
       "primary": true
-    },
-    {
-      "label": "Start Pro — $1 first month",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Pro yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro-yearly",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Studio",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio",
-      "provider": "stripe"
-    },
-    {
-      "label": "Start Studio yearly",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "studio-yearly",
-      "provider": "stripe"
     }
   ],
   "sections": [
@@ -49,17 +17,17 @@
       "body": "Remove AI Label is built for photographers and creators who need to inspect, correct or remove metadata on images they own. The core cleaner runs free with no account; the paid plans add larger batch work and saved presets.",
       "items": [
         {
-   "title": "Free",
-   "body": "$0 · clean single images and small batches of JPG, PNG and WebP entirely in your browser. No sign-up, no card."
-  },
-  {
-   "title": "Pro",
-   "body": "$10/month, first month $1 for new customers · $100 billed yearly. Larger local ZIP batches and saved cleaning presets. Coming soon — not on sale yet."
-  },
-  {
-   "title": "Studio",
-   "body": "$20/month · $200 billed yearly. Everything in Pro with higher limits on batch size and monthly use. Coming soon — not on sale yet."
-  }
+          "title": "Free",
+          "body": "$0 · clean single images and small batches of JPG, PNG and WebP entirely in your browser. No sign-up, no card."
+        },
+        {
+          "title": "Pro",
+          "body": "$10/month, first month $1 for new customers · $100 billed yearly. Larger local ZIP batches and saved cleaning presets. Coming soon — not on sale yet."
+        },
+        {
+          "title": "Studio",
+          "body": "$20/month · $200 billed yearly. Everything in Pro with higher limits on batch size and monthly use. Coming soon — not on sale yet."
+        }
       ]
     },
     {
@@ -69,10 +37,10 @@
       "table": {
         "caption": "Plan limits",
         "columns": [
-  "Plan",
-  "Free",
-  "Pro"
- ],
+          "Plan",
+          "Free",
+          "Pro"
+        ],
         "rows": [
           {
             "cells": [
