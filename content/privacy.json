@@ -44,6 +44,11 @@
       "id": "cookies",
       "title": "Cookies",
       "body": "See the cookie policy for what the site sets: essential cookies only, plus Stripe's checkout cookies during payment."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success, byte count and duration) with no image data, no file name and no account link."
     }
   ],
   "faq": [

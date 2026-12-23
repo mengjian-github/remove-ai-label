@@ -1,49 +1,25 @@
 {
   "title": "Refund Policy — Remove AI Label",
-  "description": "How to request a refund from Remove AI Label: write through the contact form with your receipt date; cancelled plans run to the end of the paid period.",
-  "h1": "Refund policy",
-  "heroText": "",
-  "ctas": [
-    {
-      "label": "Request a refund",
-      "href": "/contact/",
-      "primary": true
-    }
-  ],
+  "description": "Refund Policy for Remove AI Label: data practices, commitments, and how to reach the operator.",
+  "h1": "Refund Policy",
+  "heroText": "This page states the refund policy for Remove AI Label. Practices change only after this page is updated.",
+  "ctas": [],
   "sections": [
     {
-      "id": "how-to-request",
-      "title": "How to request a refund",
-      "body": "Write through the form on the contact page and include the plan you bought, the date of the payment, and one line on why you are asking. We review every request against the terms of use and reply by email."
+      "id": "refund",
+      "title": "Refund",
+      "body": "Payments are taken by a hosted payment provider; this site never sees or stores your card details. Prices and any tax that applies are shown at checkout. A subscription is billed in advance for the period you choose and renews until you cancel. You can cancel at any time from your account: no further charge is made, and what you paid for stays available until the end of the period already paid. Refunds: within 14 days of a charge, if you have not used the paid allowance that charge covers, ask through the site's contact options for a full refund. A period or allowance already used is not refunded, except where the law requires it. If a fault of ours keeps a paid feature from working, ask for a refund in proportion. Nothing here limits the rights you have under the consumer law of where you live."
     },
     {
-      "id": "what-happens",
-      "title": "How refunds work",
-      "body": "If we refund a subscription, the charge is returned through Stripe to your original payment method. Cancelling without a refund stops the next renewal and keeps your access until the end of the period you already paid for."
-    },
-    {
-      "id": "renewals",
-      "title": "Accidental renewals",
-      "body": "Tell us as soon as you notice a renewal you did not want. Recent renewals on plans you have barely used are the clearest refund cases; the exact terms of use and the refund decision in your case govern."
-    },
-    {
-      "id": "batch-issues",
-      "title": "When a paid feature fails",
-      "body": "If batch export or a saved preset does not work as the pricing page describes, report it and we will fix it or refund the affected period."
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Refund policy — Remove AI Label",
-    "author": {
-      "@type": "Organization",
-      "name": "Remove AI Label"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Remove AI Label",
-      "url": "https://remove-ai-label.net/"
-    }
+    "@type": "WebPage",
+    "name": "Refund Policy",
+    "dateModified": "2026-12-23"
   }
 }

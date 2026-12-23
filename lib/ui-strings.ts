@@ -12,22 +12,65 @@
 // that does import it ships only these strings, never lib/site-config.json.
 // A new language is then a data change: add its entry below and its pages
 // under /{code}/, and no component changes.
-//
-// The site's to write and extend: the starter ships it empty.
 
-/** Every string the site's code uses, in the primary language. */
+/** Every string the site's own code uses, in the primary language. */
 const primary = {
-  // toolStart: "Start",
-  // toolErrorTooLarge: "This file is over {limit}. Trim it or pick a smaller one.",
+  toolHeading: "Audit a photo",
+  toolSub: "Drop a photo you own. The audit runs here, on your device — nothing is uploaded.",
+  dropLabel: "Choose a photo",
+  dropHint: "or drop it here — JPG, PNG or WebP",
+  dropDrag: "Drop to audit",
+  sampleButton: "Try a tagged sample",
+  remove: "Remove",
+  clear: "Clear",
+  workTitle: "Photo workbench",
+  statusIdle: "Waiting for a photo.",
+  statusReading: "Reading the file's bytes…",
+  statusAudited: "Audit complete — choose the fields to clean.",
+  statusCleaning: "Cleaning the chosen fields…",
+  statusCleaned: "Clean copy ready. Rescanning the export…",
+  statusDone: "Rescan complete — the exported file was re-read from its bytes.",
+  auditTitle: "Audit",
+  auditEmpty: "No audit yet. The list appears after a photo is read.",
+  evidence: "Found in the file",
+  clean: "Unknown or absent",
+  fieldName: "Field",
+  fieldSource: "Where it sits",
+  fieldValue: "What it says",
+  keep: "Keep",
+  chooseClean: "Clean",
+  c2paWarning: "Removing a Content Credentials manifest breaks its cryptographic signature.",
+  attributionWarning: "This field carries a credit or provenance record.",
+  exportButton: "Export clean copy",
+  exportNotReady: "Pick a photo first",
+  download: "Download clean copy",
+  startOver: "Clean another photo",
+  rescanDone: "Rescan complete — Resolution unchanged: {width} × {height}.",
+  rescanWorking: "Rescanning the export…",
+  removedCount: "{count} removed",
+  nothingRemoved: "Nothing removed",
+  removedLabel: "Removed",
+  keptLabel: "Kept",
+  errorUnsupported: "This file type is not supported. Use a JPG, PNG or WebP image.",
+  errorTooLarge: "This photo is over {limit}. Use a smaller file or a JPEG export.",
+  errorRead: "The file could not be read. It may be damaged — try re-exporting it from your editor.",
+  retry: "Try again",
+  progressRead: "Reading file",
+  progressAudit: "Listing tags",
+  progressClean: "Cleaning fields",
+  progressRescan: "Rescanning export",
+  filesChosen: "{count} photo(s) queued — audited one at a time, newest last.",
+  batchNote: "For larger batches, files are processed one by one on your device.",
+  offlineNote: "Works offline once this page has loaded.",
+  localNote: "Runs as browser local processing. Your photo never leaves this device.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;
 export type UiStrings = Record<UiStringKey, string>;
 
 /** Each secondary language, keyed by its locale code ("es", "pt"). Written
- * for that market, not translated word for word: its examples, units and
- * genres are the ones its visitors know. A key left out shows the primary
- * text, which QA reports on that locale's pages. */
+ * for that market, not translated word for word. A key left out shows the
+ * primary text. */
 const translations: Record<string, Partial<UiStrings>> = {
 };
 
