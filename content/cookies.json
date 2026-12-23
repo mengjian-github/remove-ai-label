@@ -1,0 +1,38 @@
+{
+  "title": "Cookie Policy — Remove AI Label",
+  "description": "Remove AI Label sets only essential cookies. No advertising or tracking cookies; Stripe sets its own checkout cookies during payment.",
+  "h1": "Cookie policy",
+  "heroText": "",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-set",
+      "title": "What this site sets",
+      "body": "The site itself sets only cookies that are needed for the site to work, such as keeping a signed-in session on a paid plan. The free cleaner sets none: it runs in your browser and stores nothing about you."
+    },
+    {
+      "id": "stripe-cookies",
+      "title": "During checkout",
+      "body": "When you buy a plan, Stripe may set cookies during the checkout to process the payment securely. Those cookies are Stripe's, governed by its own policies, and they are not used to track you across other sites."
+    },
+    {
+      "id": "no-trackers",
+      "title": "No advertising or tracking",
+      "body": "There are no advertising, analytics or cross-site tracking cookies on Remove AI Label, and no consent banner is needed for the essential cookies described above."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Cookie policy — Remove AI Label",
+    "author": {
+      "@type": "Organization",
+      "name": "Remove AI Label"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Remove AI Label",
+      "url": "https://remove-ai-label.net/"
+    }
+  }
+}

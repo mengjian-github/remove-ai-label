@@ -1,0 +1,839 @@
+{
+  "title": "Remove AI Label — Clean AI Tags from Your Photos in Your Browser",
+  "description": "Drop a photo to see every AI-related tag it carries, choose what to remove, and export a verified clean file. Nothing leaves your browser.",
+  "brandName": "Remove AI Label",
+  "domain": "remove-ai-label.net",
+  "language": "en",
+  "locales": [],
+  "routes": [
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "Remove AI Label — Clean AI Tags from Your Photos in Your Browser",
+    "description": "Remove AI Label checks the AI tags and metadata in your photos, cleans the fields you choose, and rescans the export — free, anonymous, and entirely in your browser.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Remove AI Label",
+    "role": "home",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "ff55d6bd41303a8c6a0578274e3c494f206a7c56208aeee71ddfb879794de944",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:d8b305066ce0c6ef06976f66f653098514428f16ad5912d55878e6619917eeae",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing — Remove AI Label",
+    "description": "Clean photos free in your browser. Pro and Studio add bigger local ZIP batches and saved presets, with $1 for your first month of Pro.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "9b109d10a4fe9cc14b40d105d49eaac864d77592ac149643d86b6687c002b65a",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:996b4429232e1a72d6cf3b7344cb01a00f5dd7faa4a4e768e198cc9637933f2f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — Remove AI Label",
+    "description": "How Remove AI Label handles your images: cleaning runs locally in your browser, nothing is uploaded, and telemetry never carries filenames or metadata.",
+    "index": true,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:20f50c53242dc25828b690122669d4b7f7b8a97249856e491e235459699f48ea",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Use — Remove AI Label",
+    "description": "The terms for using Remove AI Label: your rights to the images you clean, what the tool does not do, and the rules for paid plans.",
+    "index": true,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:9a80c84643899d364ee74284d98d09e9fb27764fcf3c30d13780289a2cb10e08",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/support/",
+    "contentKey": "support",
+    "title": "Support — Remove AI Label",
+    "description": "Help with Remove AI Label: what to check before writing to us, what to include in a support message, and what the tool cannot do.",
+    "index": true,
+    "canonical": "/support/",
+    "navLabel": "Support",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/support/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "6c26664a196a3355386dacd380d9d160e854d3e814000319da1370538aff764b",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:7b8bc36b9b54bdc03c4ec98d3df9c560a8d33fc0fa753995d194767f8dde42d1",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact — Remove AI Label",
+    "description": "Write to Remove AI Label through the message form: a result that looks wrong, a billing question, or a privacy or deletion request.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact — Remove AI Label",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "931cfd5b61a97866cc76c0da8c618db5d908f8ac65b94a3a4fc409e231b0c67d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:aafc93bdff07be7565f1ac3cfd0757b6c252192cfc6352e38779415cb78d3efa",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy — Remove AI Label",
+    "description": "Remove AI Label sets only essential cookies. No advertising or tracking cookies; Stripe sets its own checkout cookies during payment.",
+    "index": true,
+    "canonical": "/cookies/",
+    "navLabel": "Cookie Policy — Remove AI Label",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b75981bb1cc8193681be8ebbc49f84542eceae873a0f46ab6ed1c4c6f2bb9242",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy — Remove AI Label",
+    "description": "How to request a refund from Remove AI Label: write through the contact form with your receipt date; cancelled plans run to the end of the paid period.",
+    "index": true,
+    "canonical": "/refund/",
+    "navLabel": "Refund Policy — Remove AI Label",
+    "routeArchetype": "legal",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:86c9281068d1547b790418d308b69dad200ebafdd770c3712a20f1e2867ec447",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-23"
+  }
+],
+  "nav": [
+  {
+    "label": "Clean a photo",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  },
+  {
+    "label": "Support",
+    "href": "/support/"
+  }
+],
+  "navGroups": [],
+  "navMore": [],
+  "design": {
+  "background": "#e7ebef",
+  "surface": "#ffffff",
+  "text": "#1b2430",
+  "accent": "#b45309",
+  "font": "Inter, ui-sans-serif, system-ui, sans-serif"
+},
+  "visual": {
+  "layoutArchetype": "A single bounded workbench on a paper-cool field: one conten",
+  "navigationModel": "Left mark and wordmark, three page links grouped at a normal",
+  "heroComposition": "One compact single-line H1 at the left content edge, then th",
+  "radiusFamily": "Workbench and plan cards 14px, drop zone 12px, controls and",
+  "buttonGeometry": "One filled amber primary at 52px, one white outlined seconda",
+  "surfaceTreatment": "Flat tonal steps only: paper-cool field #E7EBEF - white work",
+  "backgroundTexture": "No texture, no grid, no grain; the one repeated graphic is t",
+  "dataDisplay": "A two-column audit list: every field name left, its source t",
+  "iconLanguage": "20px grid, 2px rounded strokes, used only for function: choo",
+  "sectionSequence": [
+    "tool-stage-the-workbench-with-the-drop-zone-and-audit-column",
+    "short-answer-under-the-tool",
+    "how-it-works-four-plain-numbered-steps",
+    "what-the-audit-reads-field-rows-with-their-sources",
+    "honest-boundaries-what-this-tool-does-not-do",
+    "faq",
+    "closing-verb-back-to-this-page-s-tool"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "The proof sheet settles 8px upward and fades in over 0.5s wh",
+    "Each field row ticks off its status mark as the rescan confi",
+    "The status line changes words in place without moving the wo"
+  ],
+  "typeScale": 1.45,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 68,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#e7ebef",
+    "surface": "#ffffff",
+    "text": "#1b2430",
+    "accent": "#b45309",
+    "secondary": "#f3f6f8",
+    "gradient": {
+      "angle": 180,
+      "from": "#e1d9d3",
+      "to": "#d8bdaa"
+    },
+    "font": "Inter, ui-sans-serif, system-ui, sans-serif",
+    "headingFont": "Instrument Sans, ui-sans-serif, system-ui, sans-serif"
+  },
+  "variantDefaults": {
+    "hero": "One compact single-line H1 at the left content edge, no lede",
+    "tool": "One bounded white workbench across the content width: drop z",
+    "primary": "52px filled amber #B45309, white 16px 600 label, 9px radius;",
+    "secondary": "44px white with 2px ink #1B2430 border, 9px radius; hover tu",
+    "input": "White fill, 2px ink border, 9px radius, 48px high, 14px side",
+    "table": "One 2px ink rule under the header, even rows tinted with the",
+    "cards": "Default is unframed title-over-one-sentence rows on a shared",
+    "faq": "Single column, question above answer as disclosure rows, no",
+    "actions": "The page's closing section carries one underlined tool-verb",
+    "status": "One live role=status line on the workbench's bottom edge nam",
+    "form": "Fields of one visual family with 2px visible borders, labels",
+    "upload": "Quiet well #F3F6F8 with a 2px dashed ink border, 12px radius"
+  },
+  "aestheticDirection": "proof-sheet green workbench",
+  "customDialect": {
+    "space": {
+      "related": 0.85,
+      "group": 1,
+      "section": 1.35
+    },
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 0.5,
+      "distance": 1.5,
+      "ease": "cubic-bezier(0.2,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Your photo, your tags, your choice.",
+    "lede": "Drop in a photo you own, see every AI-related tag it carries, choose what to clean, and export a file that rescans clean."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
+  "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact single-line tool title at the left content edge,",
+        "emphasis": "lead"
+      },
+      {
+        "type": "tool",
+        "variant": "one bounded white workbench spanning the content width: left",
+        "capability": "image-metadata-audit-clean"
+      },
+      {
+        "type": "statusStrip",
+        "variant": "one live role=status line flush with the workbench's bottom"
+      },
+      {
+        "type": "prose",
+        "variant": "the page's short answer, one paragraph directly under the to",
+        "source": "how-it-works"
+      },
+      {
+        "type": "steps",
+        "variant": "four plain numbered beats, numbers at text size",
+        "source": "how-it-works"
+      },
+      {
+        "type": "cards",
+        "variant": "unframed definition rows: heading above one sentence",
+        "source": "what-the-tool-reads"
+      },
+      {
+        "type": "cards",
+        "variant": "unframed honest-limit rows, heading above one sentence",
+        "source": "boundary-disclosure"
+      },
+      {
+        "type": "table",
+        "variant": "one 2px ink rule under the header, even rows tinted, phones",
+        "source": "what-the-tool-reads"
+      },
+      {
+        "type": "faq",
+        "variant": "single column, question above answer, no boxes, no rules",
+        "source": "faq"
+      },
+      {
+        "type": "actions",
+        "variant": "one closing band carrying a single underlined tool verb link"
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "tool",
+          "capability": "image-metadata-audit-clean"
+        },
+        {
+          "type": "statusStrip"
+        },
+        {
+          "type": "prose",
+          "source": "how-it-works"
+        },
+        {
+          "type": "steps",
+          "source": "how-it-works"
+        },
+        {
+          "type": "cards",
+          "source": "what-the-tool-reads"
+        },
+        {
+          "type": "cards",
+          "source": "boundary-disclosure"
+        },
+        {
+          "type": "table",
+          "source": "what-the-tool-reads"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/pricing/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact page title plus the billing switch",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "variant": "three plan cards side by side, Pro monthly marked recommende",
+          "source": "plans"
+        },
+        {
+          "type": "table",
+          "variant": "grouped feature comparison, recommended column tinted, phone",
+          "source": "comparison"
+        },
+        {
+          "type": "cards",
+          "variant": "unframed rows: yearly saving stated once, computed from the",
+          "source": "annual"
+        },
+        {
+          "type": "cards",
+          "variant": "unframed trust rows, one sentence each",
+          "source": "trust"
+        },
+        {
+          "type": "faq",
+          "source": "faq"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/support/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact page title, no lede above the form",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "source": "before-you-write"
+        },
+        {
+          "type": "cards",
+          "source": "what-to-include"
+        },
+        {
+          "type": "cards",
+          "source": "not-covered"
+        },
+        {
+          "type": "cards",
+          "source": "plans"
+        },
+        {
+          "type": "actions"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  },
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "emphasis": "lead"
+        },
+        {
+          "type": "cards",
+          "source": "write-to-us"
+        },
+        {
+          "type": "cards",
+          "source": "what-to-write"
+        },
+        {
+          "type": "cards",
+          "source": "before-sending"
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
+  "capabilities": [],
+  "toolSpecs": [
+  {
+    "id": "image-metadata-audit-clean",
+    "title": "Photo metadata audit and clean",
+    "jtbd": "Read a photo you choose, list every AI-related and private metadata field it carries as evidence or unknown, write a cleaned copy of the fields you tick (attribution and provenance kept by default), export a new file without touching the or",
+    "inputs": [
+      {
+        "id": "photos",
+        "kind": "file",
+        "label": "Photos",
+        "placeholder": "Drop images here or choose files",
+        "required": true,
+        "multiple": true,
+        "typical": {
+          "kind": "photo",
+          "profile": "a 12 MP phone JPEG, 3-6 MB; JPG, PNG or WebP, up to 30 per batch, single file up to 15 MB"
+        }
+      }
+    ],
+    "output": {
+      "label": "Paired before/after audit and cleaned files",
+      "description": "After Clean selected: a before/after slip pair lists each field found, its source (EXIF, XMP, IPTC, PNG text, C2PA), whether it is evidence or unknown, whether it was cleaned or kept, and a rescan lin"
+    },
+    "acceptance": [
+      {
+        "id": "tagged-sample-audit",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "EXIF"
+          },
+          {
+            "kind": "contains",
+            "value": "C2PA"
+          }
+        ],
+        "files": {
+          "photos": {
+            "name": "tagged-sample.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "upload-clean-rescan",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Rescan"
+          },
+          {
+            "kind": "contains",
+            "value": "Resolution unchanged"
+          }
+        ],
+        "files": {
+          "photos": {
+            "name": "clean-check.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "attribution-kept-by-default",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "Kept"
+          }
+        ],
+        "files": {
+          "photos": {
+            "name": "keep-credit.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      },
+      {
+        "id": "reject-oversized",
+        "given": {},
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "too large"
+          }
+        ],
+        "files": {
+          "photos": {
+            "name": "huge.png",
+            "mimeType": "image/png",
+            "base64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg=="
+          }
+        }
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Parsing, cleaning, export and rescan all run in the visitor's browser after the page loads; no file, filename or metadata is uploaded and none appears in telemetry."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":["file-transform"],"requiresAuth":true,"requiresBilling":false},
+  "publicSalesAllowed": false,
+  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "e3a50ea1d20eae87b71a03fef73e0566275e96d6726bd12d84d1cd6638d3728c",
+  "assetPlan": [
+  {
+    "path": "/images/entities/monthly-use.svg",
+    "subject": "Monthly use",
+    "purpose": "",
+    "alt": "Monthly use",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Monthly use",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/images-per-batch.svg",
+    "subject": "Images per batch",
+    "purpose": "",
+    "alt": "Images per batch",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Images per batch",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/local-zip-batch-export.svg",
+    "subject": "Local ZIP batch export",
+    "purpose": "",
+    "alt": "Local ZIP batch export",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Local ZIP batch export",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/saved-cleaning-presets.svg",
+    "subject": "Saved cleaning presets",
+    "purpose": "",
+    "alt": "Saved cleaning presets",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Saved cleaning presets",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/price.svg",
+    "subject": "Price",
+    "purpose": "",
+    "alt": "Price",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "Price",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": "",
+  "qualityContractVersion": "site-factory-v2.1@2.1.0",
+  "runtimeCapabilityTruth": {
+  "executableCapabilityIds": [
+    "image-metadata-audit-clean"
+  ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Inter:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;700&display=swap"],
+  "ogImage": null,
+  "brandLogo": "/brand/logo.svg",
+  "footerGroups": [
+  {
+    "title": "Product",
+    "links": [
+      {
+        "label": "Clean a photo",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
+    ]
+  },
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Support",
+        "href": "/support/"
+      },
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      }
+    ]
+  },
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie policy",
+        "href": "/cookies/"
+      },
+      {
+        "label": "Refund policy",
+        "href": "/refund/"
+      }
+    ]
+  }
+],
+  "footerNote": "Remove AI Label is an independent site, not affiliated with Instagram, TikTok, Etsy, Adobe, C2PA or any platform that labels images. Estimates and audit output are informational, not legal or compliance advice."
+}

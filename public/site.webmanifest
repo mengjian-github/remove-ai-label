@@ -1,0 +1,16 @@
+{
+  "name": "Remove AI Label",
+  "short_name": "Remove AI Label",
+  "description": "Drop a photo to see every AI-related tag it carries, choose what to remove, and export a verified clean file. Nothing leaves your browser.",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#e7ebef",
+  "theme_color": "#e7ebef",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any"
+    }
+  ]
+}
