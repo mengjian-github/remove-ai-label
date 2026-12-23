@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Section } from "@/components/Layout";
 import { CopySection, PageClosing, PageFaq } from "./SectionParts";
-import type { PageContent } from "@/lib/content";
+import type { FaqItem, PageContent, PolicySection } from "@/lib/content";
 
 /**
  * A policy page (privacy, terms, cookies, refund): the heading, then every
@@ -10,20 +10,41 @@ import type { PageContent } from "@/lib/content";
  */
 export default function PolicyPage({
   copy,
+  h1,
+  heroText,
+  sections,
+  faq,
   activePath,
 }: {
-  copy: PageContent;
+  copy?: PageContent;
+  policyKey?: string;
+  title?: string;
+  description?: string;
+  h1?: string;
+  heroText?: string;
+  updatedLabel?: string;
+  updatedAt?: string;
+  sections?: PolicySection[];
+  faq?: FaqItem[];
   activePath: string;
 }) {
+  const c: PageContent = copy ?? {
+    title,
+    description,
+    h1,
+    heroText,
+    sections: sections ?? [],
+    faq: faq ?? [],
+  };
   return (
     <>
-      <Section id="policy-head" level={1} title={copy.h1} lead={copy.heroText} />
+      <Section id="policy-head" level={1} title={c.h1} lead={c.heroText} />
 
-      {(copy.sections ?? []).map((section) => (
+      {(c.sections ?? []).map((section) => (
         <CopySection key={section.id} section={section} />
       ))}
 
-      <PageFaq faq={copy.faq} />
+      <PageFaq faq={c.faq} />
 
       <PageClosing
         title="Questions about this policy?"

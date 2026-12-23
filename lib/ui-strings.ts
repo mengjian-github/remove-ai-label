@@ -63,6 +63,10 @@ const primary = {
   batchNote: "For larger batches, files are processed one by one on your device.",
   offlineNote: "Works offline once this page has loaded.",
   localNote: "Runs as browser local processing. Your photo never leaves this device.",
+  backToTool: "Back to the audit tool",
+  contactPending: "Sending…",
+  contactOk: "Thank you — your message is in. We reply within one business day.",
+  contactError: "Something went wrong sending your message. Please try again, or write to us by email.",
 } satisfies Record<string, string>;
 
 export type UiStringKey = keyof typeof primary;

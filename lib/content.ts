@@ -195,10 +195,10 @@ export interface PageSection {
   title?: string;
   body?: string;
   lead?: string;
-  items?: PageSectionItem[];
-  steps?: PageSectionItem[];
-  points?: PageSectionItem[];
-  cards?: PageSectionItem[];
+  items?: Array<PageSectionItem | string>;
+  steps?: Array<PageSectionItem | string>;
+  points?: Array<PageSectionItem | string>;
+  cards?: Array<PageSectionItem | string>;
   table?: PageSectionTable;
   action?: { label: string; href: string };
 }
@@ -212,6 +212,7 @@ export interface PageCta {
 export interface PageHero {
   src?: string;
   alt?: string;
+  hint?: string;
 }
 
 export interface PageContent {
@@ -231,17 +232,19 @@ export function resolveHref(href: string): string {
   return href;
 }
 
+/** The youtube-nocookie embed URL for an allowed YouTube URL or id; null when the source is not one. */
+export function youtubeEmbedSrc(src: string): string | null {
+  const match = /(?:youtube(?:-nocookie)?\.com\/embed\/|youtu\.be\/|youtube\.com\/watch\?v=)([\w-]{11})/.exec(src);
+  if (match) return `https://www.youtube-nocookie.com/embed/${match[1]}`;
+  return /^https:\/\/www\.youtube-nocookie\.com\/embed\/[\w-]{11}/.test(src) ? src : null;
+}
+
 /** Content read from a file is already the copy the owner approved. */
 export function sanitizePageContent(content: PageContent): PageContent {
   return content;
 }
 
 /** The route's own identity, used when a content file is missing. */
-export function contentFromRoute(route: Route): PageContent {
-  return { title: route.title, description: route.description, h1: route.title };
-}
-
-/** Internal hrefs pass through; anything else stays as written. */
-export function resolveHref(href: string): string {
-  return href;
+export function contentFromRoute(route?: Route): PageContent {
+  return { title: route?.title, description: route?.description, h1: route?.title };
 }

@@ -10,8 +10,8 @@ export const dynamic = "force-static";
 // the same origin the sitemap advertises. Deliberately primary-language only:
 // locale pages are translations of these same pages, and hreflang (not this
 // map) is how engines pick the language variant.
-function inline(text: string): string {
-  return text.replace(/\s+/g, " ").trim();
+function inline(text?: string): string {
+  return (text ?? "").replace(/\s+/g, " ").trim();
 }
 
 export async function GET(): Promise<Response> {

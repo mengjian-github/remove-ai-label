@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { SiteEvents } from "@/components/Layout";
+import { SiteEvents } from "@/components/SiteEvents";
 import Analytics from "@/components/site/Analytics";
 
 const siteUrl = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://remove-ai-label.net").replace(/\/$/, "");
