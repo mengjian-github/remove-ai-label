@@ -45,6 +45,7 @@ export interface SiteLocale {
   code: string;
   name: string;
   ogLocale?: string;
+  hrefLang?: string;
   routes: Route[];
 }
 
