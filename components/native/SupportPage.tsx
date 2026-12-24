@@ -3,9 +3,7 @@ import { Section, Faq, Closing } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SupportCopy, FaqItem } from "@/lib/content";
 
-type SupportSection = SupportCopy["sections"][number] & {
-  items?: Array<string | { title?: string; body?: string }>;
-};
+type SupportSection = SupportCopy["sections"][number];
 
 export default function SupportPage({
   h1,

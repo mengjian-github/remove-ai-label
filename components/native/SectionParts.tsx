@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { Fragment, type ReactNode } from "react";
 import Link from "next/link";
 import {
   Cards,
@@ -8,7 +8,20 @@ import {
   Section,
   inline,
 } from "@/components/Layout";
-import { resolveHref, type PageSection, type SectionAction } from "@/lib/content";
+import { resolveHref, type PageSection } from "@/lib/content";
+
+export type SectionAction = { label: string; href: string; primary?: boolean };
+
+/** One table cell: a plain string, or a link or emphasis the copy wrote inside it. */
+type CellNode = React.ReactNode;
+
+/** One table cell's content, keeping whatever the copy wrote inside it (a link, a strong, a line break). */
+function cellContent(value: CellNode): CellNode {
+  if (value == null || value === "") return null;
+  if (typeof value === "string" || typeof value === "number") return value;
+  if (Array.isArray(value)) return value.map((part, index) => <Fragment key={index}>{cellContent(part)}</Fragment>);
+  return value;
+}
 
 type Item = { title: string; body: string };
 
@@ -108,15 +121,16 @@ export function CopySection({ section }: { section: PageSection }) {
             <tbody>
               {section.table.rows.map((row, index) => (
                 <tr key={index}>
-                  {row.cells.map((cell, cellIndex) =>
-                    cellIndex === 0 ? (
+                  {row.cells?.map((cell, cellIndex) => {
+                    const content = cellContent(cell);
+                    return cellIndex === 0 ? (
                       <th key={cellIndex} scope="row">
-                        {cell}
+                        {content}
                       </th>
                     ) : (
-                      <td key={cellIndex}>{cell}</td>
-                    ),
-                  )}
+                      <td key={cellIndex}>{content}</td>
+                    );
+                  })}
                 </tr>
               ))}
             </tbody>

@@ -55,6 +55,7 @@ export interface SiteConfig {
   domain: string;
   language: string;
   locales?: SiteLocale[];
+  /** ISO 639-1 tag used for the `hreflang` on alternate links. */
   routes: Route[];
   nav: NavItem[];
   navGroups: Array<{ title: string; links: NavItem[] }>;

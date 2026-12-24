@@ -2,7 +2,7 @@
 
 import { useMemo, useState } from "react";
 import Link from "next/link";
-import { Section, Cta, Quote } from "@/components/Layout";
+import { Section } from "@/components/Layout";
 import { CopySection } from "./SectionParts";
 import { resolveHref, type PageContent } from "@/lib/content";
 
@@ -241,17 +241,6 @@ export default function HomePage({ copy }: { copy: PageContent }) {
         )
       )}
 
-      <Cta
-        title={copy.cta?.title ?? ""}
-        body={copy.cta?.body ?? ""}
-        primary={copy.cta?.primary ? { label: copy.cta.primary.label, href: resolveHref(copy.cta.primary.href) } : undefined}
-        secondary={copy.cta?.secondary ? { label: copy.cta.secondary.label, href: resolveHref(copy.cta.secondary.href) } : undefined}
-      />
-      <Quote
-        name={copy.quote?.name ?? ""}
-        role={copy.quote?.role ?? ""}
-        quote={copy.quote?.text ?? ""}
-      />
     </>
   );
 }
