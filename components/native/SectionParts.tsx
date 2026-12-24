@@ -77,11 +77,11 @@ export function CopySection({ section: raw }: { section: PageSection | AnySectio
   const section = raw as AnySection;
   const items: Item[] | undefined =
     section.items?.map((item) =>
-      typeof item === "string" ? { title: "", body: item } : item,
+      typeof item === "string" ? { title: "", body: item } : { title: item.title ?? "", body: item.body ?? "" },
     );
   const steps: Item[] | undefined =
     section.steps?.map((item) =>
-      typeof item === "string" ? { title: "", body: item } : item,
+      typeof item === "string" ? { title: "", body: item } : { title: item.title ?? "", body: item.body ?? "" },
     );
   const list = items ?? steps;
   const plainList = list && list.every((item) => !item.title);
@@ -90,13 +90,18 @@ export function CopySection({ section: raw }: { section: PageSection | AnySectio
   return (
     <Section id={section.id} title={section.title} lead={section.body}>
       {section.cards?.length ? (
-        <Cards
-          cards={section.cards.map((card) => ({ title: card.title, body: card.body }))}
-        />
+        <div className="rm-list-grid">
+          {section.cards.map((card, index) => (
+            <div className="rm-card" key={index}>
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </div>
+          ))}
+        </div>
       ) : null}
       {section.points?.length ? (
         <Points
-          points={section.points.map((point) => ({ title: point.title, body: point.body }))}
+          items={section.points.map((point) => ({ title: point.title, text: point.body }))}
         />
       ) : null}
       {list?.length ? (
@@ -108,14 +113,14 @@ export function CopySection({ section: raw }: { section: PageSection | AnySectio
           </ul>
         ) : (
           <Points
-            points={list.map((item) => ({ title: item.title, body: item.body }))}
+            items={list.map((item) => ({ title: item.title, text: item.body }))}
           />
         )
       ) : null}
       {section.bullets?.length ? (
         <ul className="rm-quiet-list">
           {section.bullets.map((bullet, index) => (
-            <li key={index}>{inline(bullet)}</li>
+            <li key={index}>{inline(typeof bullet === "string" ? bullet : (bullet.body ?? bullet.title ?? ""))}</li>
           ))}
         </ul>
       ) : null}

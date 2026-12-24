@@ -8,7 +8,7 @@ import type { ContactCopy } from "@/lib/content";
 
 type Status = "idle" | "pending" | "ok" | "error";
 
-type ContactSection = ContactCopy["sections"][number] & {
+type ContactSection = NonNullable<ContactCopy["sections"]>[number] & {
   items?: Array<string | { title?: string; body?: string }>;
 };
 

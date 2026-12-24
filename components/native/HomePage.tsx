@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { Section } from "@/components/Layout";
 import { CopySection } from "./SectionParts";
@@ -17,10 +17,7 @@ export default function HomePage({ copy }: { copy: PageContent }) {
   const [clean, setClean] = useState<boolean>(false);
   const [dragOver, setDragOver] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
-  const inputRef = useMemo<() => HTMLInputElement | null>(
-    () => () => document.getElementById("rm-photo-input") as HTMLInputElement | null,
-    []
-  );
+  const inputRef = useRef<HTMLInputElement | null>(null);
 
   // No image yet: the tool says what to give and what comes back, nothing to
   // prefill. The tool stays on the page and works before any image arrives.
@@ -211,8 +208,8 @@ export default function HomePage({ copy }: { copy: PageContent }) {
         ) : section.id === "steps" ? (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
             <ol className="rm-list rm-list-ordered">
-              {(section.items ?? []).map((item) => (
-                <li key={item}>{item}</li>
+              {(section.items ?? []).map((item, index) => (
+                <li key={index}>{typeof item === "string" ? item : (item.body ?? item.title ?? "")}</li>
               ))}
             </ol>
           </Section>

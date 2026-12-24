@@ -39,6 +39,12 @@ export type PageSection = {
   bullets?: ContentSectionItem[];
   table?: PageSectionTable;
   cta?: SectionCta;
+  /** The homepage feature cards, shaped `{ title, body }` in the copy. */
+  cards?: Array<{ title?: string; body?: string }>;
+  /** A section's own point list, shaped `{ title, body }`. */
+  points?: Array<{ title?: string; body?: string }>;
+  /** A section's own closing action. */
+  action?: SectionCta;
 };
 
 /** A policy page's section (privacy, terms, cookies, refund). */
@@ -52,6 +58,9 @@ export type PageContent = {
   sections?: PageSection[];
   faq?: FaqItem[];
   lastCheckedAt?: string | null;
+  /** A policy page's "last updated" label and date, when the copy writes them. */
+  updatedLabel?: string;
+  updatedAt?: string;
   schema?: unknown;
   hero?: { src?: string; hint?: string };
   /** The homepage hero's lead points, and the "why" section's list, both
@@ -86,6 +95,8 @@ export function toItem(item: ContentSectionItem): { title: string; body: string 
     ? { title: "", body: item }
     : { title: item.title ?? "", body: item.body ?? "" };
 }
+
+export const normalizeItem = toItem;
 
 export function policyCopy(key: string): PolicyCopy {
   return readPageContent(key);

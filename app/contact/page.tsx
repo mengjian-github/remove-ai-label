@@ -16,9 +16,9 @@ export default function Page() {
   return (
     <SiteChrome activePath={activePath} description={copy.description}>
       <ContactPage
-        h1={copy.h1}
-        heroText={copy.heroText}
-        sections={copy.sections}
+        h1={copy.h1 ?? ""}
+        heroText={copy.heroText ?? ""}
+        sections={copy.sections ?? []}
         activePath={activePath}
       />
     </SiteChrome>

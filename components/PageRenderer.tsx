@@ -94,11 +94,13 @@ function latestCheckedAt(content: PageContent): string | null {
   };
   add(content.heroText);
   // Items may be written as plain strings or { title, body } objects.
-  const norm = (list?: Array<PageSectionItem | string>): Array<PageSectionItem> =>
-    (list ?? []).map((item) => (typeof item === "string" ? { body: item } : item));
+  const norm = (list?: Array<PageSectionItem | string>): Array<{ title?: string; body?: string }> =>
+    (list ?? []).map((item) =>
+      typeof item === "string" ? { body: item } : { title: item.title, body: item.body },
+    );
   for (const section of content.sections ?? []) {
     add(section.body);
-    for (const item of norm(section.items)) add(item.body);
+    for (const item of norm(section.items)) add(item.body ?? "");
   }
   const scan = (value: unknown): void => {
     if (Array.isArray(value)) { value.forEach(scan); return; }
@@ -362,7 +364,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
     "@type": "BreadcrumbList",
     itemListElement: [
       breadcrumbListItem(homeRoute?.navLabel || config.brandName, homeUrl, 1),
-      breadcrumbListItem(route.navLabel || content.h1 || pageTitle, canonical, 2),
+      breadcrumbListItem(route.navLabel || content.h1 || pageTitle || "", canonical, 2),
     ],
   } : null;
   // One graph per page (lib/json-ld-graph.ts): the page's own schema first,

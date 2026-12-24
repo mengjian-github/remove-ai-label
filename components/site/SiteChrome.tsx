@@ -2,7 +2,8 @@
 
 import type { ReactNode } from "react";
 import Link from "next/link";
-import { useId, usePathname, useState } from "react";
+import { useId, useState } from "react";
+import { usePathname } from "next/navigation";
 import type { SiteConfig } from "@/lib/site-config";
 import siteConfig, { normalizeRoutePath } from "@/lib/site-config";
 

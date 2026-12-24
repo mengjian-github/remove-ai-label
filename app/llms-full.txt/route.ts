@@ -14,8 +14,10 @@ function inline(text: string | undefined | null): string {
 
 // A section's items and steps may be written as plain strings or as
 // { title, body } objects; normalize before touching their fields.
-function norm(list?: Array<PageSectionItem | string>): Array<PageSectionItem> {
-  return (list ?? []).map((item) => (typeof item === "string" ? { body: item } : item));
+function norm(list?: Array<PageSectionItem | string>): Array<{ title?: string; body?: string }> {
+  return (list ?? []).map((item) =>
+    typeof item === "string" ? { body: item } : { title: item.title, body: item.body },
+  );
 }
 
 export async function GET(): Promise<Response> {

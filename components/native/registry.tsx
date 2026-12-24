@@ -19,13 +19,13 @@ export type NativeRouteProps = {
 };
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
-  "/": HomePage,
-  "/contact/": ContactPage,
-  "/cookies/": PolicyPage,
-  "/privacy/": PolicyPage,
-  "/pricing/": PricingPage,
-  "/refund/": PolicyPage,
-  "/support/": SupportPage,
-  "/terms/": PolicyPage,
+  "/": HomePage as ComponentType<NativeRouteProps>,
+  "/contact/": ContactPage as ComponentType<NativeRouteProps>,
+  "/cookies/": PolicyPage as ComponentType<NativeRouteProps>,
+  "/privacy/": PolicyPage as ComponentType<NativeRouteProps>,
+  "/pricing/": PricingPage as ComponentType<NativeRouteProps>,
+  "/refund/": PolicyPage as ComponentType<NativeRouteProps>,
+  "/support/": SupportPage as ComponentType<NativeRouteProps>,
+  "/terms/": PolicyPage as ComponentType<NativeRouteProps>,
 };
 

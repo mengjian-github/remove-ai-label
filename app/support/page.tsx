@@ -16,10 +16,10 @@ export default function Page() {
   return (
     <SiteChrome activePath={activePath} description={copy.description}>
       <SupportPage
-        h1={copy.h1}
-        heroText={copy.heroText}
-        sections={copy.sections}
-        faq={copy.faq}
+        h1={copy.h1 ?? ""}
+        heroText={copy.heroText ?? ""}
+        sections={copy.sections ?? []}
+        faq={copy.faq ?? []}
         activePath={activePath}
       />
     </SiteChrome>
