@@ -83,7 +83,10 @@ export default function NotFound() {
             recipe is linked as the same cached file PageRenderer links
             (Beat Maker, 2026-11-18). The page's look is the site's; its
             geometry is the layout kit's (app/frame.css). */}
-        {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        {/* Same cached sheet as the layout: linked when the manifest lists it,
+          and the platform shell's sanctioned raw-HTML path owns any inline
+          fallback, so this authored route never injects HTML itself. */}
+      {recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} /> : null}
       </head>
       <body>
         {/* The 404 wears the site's chrome: the kit's header and footer with the site's brand, nav and footer

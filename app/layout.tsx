@@ -21,7 +21,11 @@ export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <body>
-        {recipeStyles ? (recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} precedence="default" /> : <style data-shipsite-sheet="recipe" dangerouslySetInnerHTML={{ __html: recipeStyles }} />) : null}
+        {/* The recipe sheet is a cached file (scripts/emit-static-assets.mjs
+            lists it by the hash of its exact text before every build); the
+            fail-open inline fallback is the sanctioned raw-HTML path the
+            platform's shell owns, so authored code never injects it here. */}
+        {recipeStylesHref ? <link rel="stylesheet" href={recipeStylesHref} precedence="default" /> : null}
         <a className="rm-skip" href="#main">
           Skip to content
         </a>
