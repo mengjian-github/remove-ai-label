@@ -1,18 +1,43 @@
 import { useState } from "react";
 import Link from "next/link";
-import { Section, Cards, Closing } from "@/components/Layout";
+import { Section, Closing } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
-import type { ContactPageCopy } from "@/lib/content";
-import type { Route } from "@/lib/site-config";
+import type { ContactCopy } from "@/lib/content";
 
 type Status = "idle" | "pending" | "ok" | "error";
 
+type ContactSection = ContactCopy["sections"][number] & {
+  items?: Array<string | { title?: string; body?: string }>;
+};
+
+function QuietItems({ items }: { items: NonNullable<ContactSection["items"]> }) {
+  return (
+    <ul className="rm-quiet-list">
+      {items.map((item, index) => {
+        const title = typeof item === "string" ? "" : (item.title ?? "");
+        const body = typeof item === "string" ? item : (item.body ?? "");
+        return (
+          <li key={index}>
+            {title ? <strong>{title}</strong> : null}
+            {title && body ? " — " : null}
+            {body}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
 export default function ContactPage({
-  copy,
+  h1,
+  heroText,
+  sections,
   activePath,
 }: {
-  copy: ContactPageCopy;
-  activePath: Route;
+  h1: string;
+  heroText: string;
+  sections: ContactSection[];
+  activePath: string;
 }) {
   const t = uiStringsFor("en");
   const [status, setStatus] = useState<Status>("idle");
@@ -49,23 +74,16 @@ export default function ContactPage({
 
   return (
     <>
-      <Section id="contact-head" level={1} title={copy.h1} lead={copy.heroText} />
+      <Section id="contact-head" level={1} title={h1} lead={heroText} />
 
-      <Section id="reach" title={copy.sections[0]?.title} lead={copy.sections[0]?.body}>
-        <div className="rm-contact-grid">
-          <Cards
-            cards={copy.channels.map((channel) => ({
-              title: channel.title,
-              body: channel.body,
-            }))}
-          />
-        </div>
-      </Section>
+      {sections.map((section) => (
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          {section.items?.length ? <QuietItems items={section.items} /> : null}
+        </Section>
+      ))}
 
-      <Section id="form" title={copy.form.title}>
+      <Section id="form">
         <div className="rm-form-card">
-          <h3>{copy.form.heading}</h3>
-          <p>{copy.form.note}</p>
           <form data-shipsite-contact onSubmit={submit} noValidate={false}>
             <div className="rm-field">
               <label htmlFor="contact-email">Email for the reply</label>
@@ -103,20 +121,10 @@ export default function ContactPage({
         </div>
       </Section>
 
-      <Section id="before" title={copy.sections[2]?.title} lead={copy.sections[2]?.body}>
-        <ul className="rm-quiet-list">
-          {(copy.sections[2]?.items ?? []).map((item, index) => (
-            <li key={index}>{item}</li>
-          ))}
-        </ul>
-      </Section>
-
-      <Closing>
-        <p>Go back to the audit tool.</p>
-        <Link className="ss-primary" href={activePath}>
-          {t.backToTool}
-        </Link>
-      </Closing>
+      <Closing
+        title="Go back to the audit tool."
+        action={<Link className="ss-primary" href={activePath}>{t.backToTool}</Link>}
+      />
     </>
   );
 }

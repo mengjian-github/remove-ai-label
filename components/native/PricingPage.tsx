@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Section, Plans } from "@/components/Layout";
+import { Section, Plans, PlanCard } from "@/components/Layout";
 import { CopySection, PageClosing } from "./SectionParts";
 import type { PageContent } from "@/lib/content";
 
@@ -17,7 +17,6 @@ export default function PricingPage({
   activePath: string;
 }) {
   const sections = copy.sections ?? [];
-  const period = copy.ctas?.find((cta) => cta.period === "monthly")?.period ?? "monthly";
 
   const tiers = [
     {
@@ -87,8 +86,20 @@ export default function PricingPage({
         }
       />
 
-      <Section id="plans" title="Three plans" lead={period === "monthly" ? undefined : undefined}>
-        <Plans plans={tiers} />
+      <Section id="plans" title="Three plans">
+        <Plans>
+          {tiers.map((tier) => (
+            <PlanCard
+              key={tier.name}
+              name={tier.name}
+              price={tier.price}
+              period={tier.period}
+              terms={tier.note}
+              features={tier.includes}
+              action={tier.action}
+            />
+          ))}
+        </Plans>
       </Section>
 
       {sections

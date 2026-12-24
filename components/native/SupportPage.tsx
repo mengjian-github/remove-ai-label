@@ -1,54 +1,60 @@
 import Link from "next/link";
-import { Section, Points, Faq, Closing } from "@/components/Layout";
+import { Section, Faq, Closing } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
-import type { SupportPageCopy } from "@/lib/content";
-import type { Route } from "@/lib/site-config";
+import type { SupportCopy, FaqItem } from "@/lib/content";
+
+type SupportSection = SupportCopy["sections"][number] & {
+  items?: Array<string | { title?: string; body?: string }>;
+};
 
 export default function SupportPage({
-  copy,
+  h1,
+  heroText,
+  sections,
+  faq,
   activePath,
 }: {
-  copy: SupportPageCopy;
-  activePath: Route;
+  h1: string;
+  heroText: string;
+  sections: SupportSection[];
+  faq: FaqItem[];
+  activePath: string;
 }) {
   const t = uiStringsFor("en");
   return (
     <>
-      <Section id="support-head" level={1} title={copy.h1} lead={copy.heroText} />
-      {copy.sections.map((section) => {
-        const points =
-          section.id === "channels" && section.points ? (
-            <Points
-              points={section.points.map((point) => ({
-                title: point.title,
-                body: point.body,
-              }))}
-            />
-          ) : undefined;
-        const body =
-          section.id === "troubleshooting" && section.items ? (
+      <Section id="support-head" level={1} title={h1} lead={heroText} />
+
+      {sections.map((section) => (
+        <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+          {section.items?.length ? (
             <ul className="rm-quiet-list">
-              {section.items.map((item, index) => (
-                <li key={index}>{item}</li>
-              ))}
+              {section.items.map((item, index) => {
+                const title = typeof item === "string" ? "" : (item.title ?? "");
+                const body = typeof item === "string" ? item : (item.body ?? "");
+                return (
+                  <li key={index}>
+                    {title ? <strong>{title}</strong> : null}
+                    {title && body ? " — " : null}
+                    {body}
+                  </li>
+                );
+              })}
             </ul>
-          ) : undefined;
-        return (
-          <Section key={section.id} id={section.id} title={section.title} aside={points}>
-            {body ?? section.body}
-          </Section>
-        );
-      })}
-      <Faq
-        faq={copy.faq.map((entry) => ({ question: entry.question, answer: entry.answer }))}
-        heading={t.faqHeading}
+          ) : null}
+        </Section>
+      ))}
+
+      {faq.length ? (
+        <Faq
+          items={faq.map((entry) => ({ question: entry.question, answer: entry.answer }))}
+        />
+      ) : null}
+
+      <Closing
+        title={sections[sections.length - 1]?.body ?? ""}
+        action={<Link className="ss-primary" href={activePath}>{t.backToTool}</Link>}
       />
-      <Closing>
-        <p>{copy.closing}</p>
-        <Link className="ss-primary" href={activePath}>
-          {t.backToTool}
-        </Link>
-      </Closing>
     </>
   );
 }

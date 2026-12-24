@@ -1,5 +1,6 @@
 import { absoluteSiteUrl, siteConfig } from "../../lib/site-config";
 import { loadPageContent } from "../../lib/content-loader";
+import type { PageSectionItem } from "../../lib/content";
 
 export const dynamic = "force-static";
 
@@ -11,6 +12,12 @@ function inline(text: string | undefined | null): string {
   return String(text ?? "").replace(/\s+/g, " ").trim();
 }
 
+// A section's items and steps may be written as plain strings or as
+// { title, body } objects; normalize before touching their fields.
+function norm(list?: Array<PageSectionItem | string>): Array<PageSectionItem> {
+  return (list ?? []).map((item) => (typeof item === "string" ? { body: item } : item));
+}
+
 export async function GET(): Promise<Response> {
   const routes = siteConfig.routes.filter((route) => route.index !== false);
   const pages = await Promise.all(routes.map(async (route) => {
@@ -20,9 +27,9 @@ export async function GET(): Promise<Response> {
     for (const section of content.sections ?? []) {
       if (inline(section.title)) lines.push(`## ${inline(section.title)}`, "");
       if (inline(section.body)) lines.push(inline(section.body), "");
-      for (const item of section.items ?? []) lines.push(`- ${inline(item.title)}${inline(item.body) ? `: ${inline(item.body)}` : ""}`);
-      for (const step of section.steps ?? []) lines.push(`- ${inline(step.title)}${inline(step.body) ? `: ${inline(step.body)}` : ""}`);
-      if ((section.items ?? []).length || (section.steps ?? []).length) lines.push("");
+      for (const item of norm(section.items)) lines.push(`- ${inline(item.title)}${inline(item.body) ? `: ${inline(item.body)}` : ""}`);
+      for (const step of norm(section.steps)) lines.push(`- ${inline(step.title)}${inline(step.body) ? `: ${inline(step.body)}` : ""}`);
+      if (norm(section.items).length || norm(section.steps).length) lines.push("");
     }
     if ((content.faq ?? []).length) {
       lines.push(siteConfig.language?.toLowerCase().startsWith("zh") ? "## 常见问题" : "## FAQ", "");

@@ -10,6 +10,8 @@ import type { FaqItem, PageContent, PolicySection } from "@/lib/content";
  */
 export default function PolicyPage({
   copy,
+  title,
+  description,
   h1,
   heroText,
   sections,

@@ -93,11 +93,14 @@ function latestCheckedAt(content: PageContent): string | null {
     }
   };
   add(content.heroText);
+  // Items may be written as plain strings or { title, body } objects.
+  const norm = (list?: Array<PageSectionItem | string>): Array<PageSectionItem> =>
+    (list ?? []).map((item) => (typeof item === "string" ? { body: item } : item));
   for (const section of content.sections ?? []) {
     add(section.body);
     add(section.table?.lastCheckedAt);
     for (const row of section.table?.rows ?? []) add(row.observedAt);
-    for (const item of section.items ?? []) add(item.body);
+    for (const item of norm(section.items)) add(item.body);
   }
   const scan = (value: unknown): void => {
     if (Array.isArray(value)) { value.forEach(scan); return; }
@@ -302,7 +305,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // are the ones rendered here; otherwise the text is inlined.
   const recipeStylesHref = staticAssetHref(recipeStyles);
   const pageTitle = content.title || route.title || content.h1;
-  const pageDescription = (content.description || route.description || content.heroText || content.h1).slice(0, 300);
+  const pageDescription = (content.description || route.description || content.heroText || content.h1 || "").slice(0, 300);
   const synchronizedSchema = synchronizeFaqJsonLd(content.schema, content.faq);
   const faqSchema = content.faq?.length && !synchronizedSchema.hasFaq ? {
     "@context": "https://schema.org",
