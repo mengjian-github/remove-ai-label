@@ -1,8 +1,8 @@
 import type { ComponentType } from "react";
 
-import type { Route, SiteConfig } from "../../lib/site-config";
+import type { PageContent, PolicySection } from "../../lib/content";
 
-import type { PageContent } from "../../lib/content";
+import type { FaqItem } from "../../lib/content";
 
 import HomePage from "./HomePage";
 import ContactPage from "./ContactPage";
@@ -14,13 +14,27 @@ import SupportPage from "./SupportPage";
 // merged per route from each accepted patch; hand edits are overwritten.
 // An unregistered route renders the deterministic composition.
 
+/** Every page component here takes the same props: its own copy, the pieces the app page passes through, and the path it is on. */
 export type NativeRouteProps = {
-  route: Route;
-  content: PageContent;
-  config: SiteConfig;
+  copy?: PageContent;
+  policyKey?: string;
+  title?: string;
+  description?: string;
+  h1?: string;
+  heroText?: string;
+  updatedLabel?: string;
+  updatedAt?: string;
+  sections?: PolicySection[];
+  faq?: FaqItem[];
+  activePath: string;
 };
 
-export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {
+/** What the app route passes: the shared page props plus Next's path params. */
+export type NativePageProps = NativeRouteProps & {
+  params?: Record<string, string>;
+};
+
+export const nativeRoutes: Record<string, ComponentType<NativePageProps>> = {
   "/": HomePage,
   "/contact/": ContactPage,
   "/cookies/": PolicyPage,

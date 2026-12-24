@@ -8,9 +8,15 @@ import {
   Section,
   inline,
 } from "@/components/Layout";
-import { resolveHref, type PageSection, type SectionAction } from "@/lib/content";
+import { resolveHref, type PageSection, type PageSectionItem } from "@/lib/content";
 
 type Item = { title: string; body: string };
+type SectionAction = PageSectionItem["action"];
+
+/** Section items are written as plain strings or { title, body } objects. */
+function toItem(raw: PageSectionItem | string): Item {
+  return typeof raw === "string" ? { title: "", body: raw } : { title: raw.title ?? "", body: raw.body ?? "" };
+}
 
 /**
  * One action from the approved copy, rendered as the site's own button.
@@ -19,7 +25,7 @@ type Item = { title: string; body: string };
  * checkout control.
  */
 export function CopyAction({ action, label }: { action: SectionAction; label?: string }) {
-  const text = label ?? action.label;
+  const text = label ?? action.label ?? "";
   if (action.href) {
     const href = resolveHref(action.href);
     const external = /^https?:\/\//i.test(href);
@@ -48,14 +54,8 @@ function SectionActionRow({ action }: { action: SectionAction }) {
 
 /** The approved section itself: its frozen id, heading, body and any lists. */
 export function CopySection({ section }: { section: PageSection }) {
-  const items: Item[] | undefined =
-    section.items?.map((item) =>
-      typeof item === "string" ? { title: "", body: item } : item,
-    );
-  const steps: Item[] | undefined =
-    section.steps?.map((item) =>
-      typeof item === "string" ? { title: "", body: item } : item,
-    );
+  const items: Item[] | undefined = section.items?.map(toItem);
+  const steps: Item[] | undefined = section.steps?.map(toItem);
   const list = items ?? steps;
   const plainList = list && list.every((item) => !item.title);
   const hasTable = Boolean(section.table);
@@ -63,14 +63,17 @@ export function CopySection({ section }: { section: PageSection }) {
   return (
     <Section id={section.id} title={section.title} lead={section.body}>
       {section.cards?.length ? (
-        <Cards
-          cards={section.cards.map((card) => ({ title: card.title, body: card.body }))}
-        />
+        <Cards>
+          {section.cards.map((card) => (
+            <div key={card.title}>
+              <h3>{card.title}</h3>
+              <p>{card.body}</p>
+            </div>
+          ))}
+        </Cards>
       ) : null}
       {section.points?.length ? (
-        <Points
-          points={section.points.map((point) => ({ title: point.title, body: point.body }))}
-        />
+        <Points items={section.points.map((point) => ({ title: point.title, body: point.body }))} />
       ) : null}
       {list?.length ? (
         plainList ? (
@@ -80,17 +83,8 @@ export function CopySection({ section }: { section: PageSection }) {
             ))}
           </ul>
         ) : (
-          <Points
-            points={list.map((item) => ({ title: item.title, body: item.body }))}
-          />
+          <Points items={list} />
         )
-      ) : null}
-      {section.bullets?.length ? (
-        <ul className="rm-quiet-list">
-          {section.bullets.map((bullet, index) => (
-            <li key={index}>{inline(bullet)}</li>
-          ))}
-        </ul>
       ) : null}
       {hasTable && section.table ? (
         <div className="ss-scroll">
@@ -108,7 +102,9 @@ export function CopySection({ section }: { section: PageSection }) {
             <tbody>
               {section.table.rows.map((row, index) => (
                 <tr key={index}>
-                  {row.cells.map((cell, cellIndex) =>
+                  {row.cells.map((rawCell, cellIndex) => {
+                    const cell = typeof rawCell === "string" ? rawCell : (rawCell.title ?? "");
+                    return
                     cellIndex === 0 ? (
                       <th key={cellIndex} scope="row">
                         {cell}

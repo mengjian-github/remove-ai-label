@@ -1,11 +1,9 @@
 import Link from "next/link";
 import { Section, Faq, Closing } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
-import type { SupportCopy, FaqItem } from "@/lib/content";
+import type { FaqItem, PolicySection } from "@/lib/content";
 
-type SupportSection = SupportCopy["sections"][number] & {
-  items?: Array<string | { title?: string; body?: string }>;
-};
+type SupportSection = PolicySection;
 
 export default function SupportPage({
   h1,
@@ -14,16 +12,16 @@ export default function SupportPage({
   faq,
   activePath,
 }: {
-  h1: string;
-  heroText: string;
-  sections: SupportSection[];
-  faq: FaqItem[];
+  h1?: string;
+  heroText?: string;
+  sections?: PolicySection[];
+  faq?: FaqItem[];
   activePath: string;
 }) {
   const t = uiStringsFor("en");
   return (
     <>
-      <Section id="support-head" level={1} title={h1} lead={heroText} />
+      <Section id="support-head" level={1} title={h1 ?? ""} lead={heroText ?? ""} />
 
       {sections.map((section) => (
         <Section key={section.id} id={section.id} title={section.title} lead={section.body}>

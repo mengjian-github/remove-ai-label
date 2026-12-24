@@ -1,8 +1,8 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import Link from "next/link";
-import { Section, Cta, Quote } from "@/components/Layout";
+import { Section } from "@/components/Layout";
 import { CopySection } from "./SectionParts";
 import { resolveHref, type PageContent } from "@/lib/content";
 
@@ -17,14 +17,24 @@ export default function HomePage({ copy }: { copy: PageContent }) {
   const [clean, setClean] = useState<boolean>(false);
   const [dragOver, setDragOver] = useState<boolean>(false);
   const [error, setError] = useState<string>("");
-  const inputRef = useMemo<() => HTMLInputElement | null>(
-    () => () => document.getElementById("rm-photo-input") as HTMLInputElement | null,
-    []
-  );
+  const inputRef = useRef<HTMLInputElement | null>(null);
+  const pickFile = () => document.getElementById("rm-photo-input")?.click();
 
   // No image yet: the tool says what to give and what comes back, nothing to
   // prefill. The tool stays on the page and works before any image arrives.
   const hasImage = touched;
+  // The home copy's own list, under its section id. Read the items from there.
+  const points: Array<{ title: string; body: string }> = useMemo(() => {
+    const source =
+      copy.sections?.find((section) => section.id === "what-the-tool-reads") ??
+      copy.sections?.[0];
+    const list = source?.items ?? [];
+    return list.map((point) =>
+      typeof point === "string"
+        ? { title: "", body: point }
+        : { title: point.title ?? "", body: point.body ?? "" }
+    );
+  }, [copy.sections]);
   const width = Math.max(1, Math.round(300 / (zoom / 10)));
   const height = Math.max(1, Math.round(400 / (zoom / 10)));
   const label = "Choose a photo";
@@ -36,7 +46,7 @@ export default function HomePage({ copy }: { copy: PageContent }) {
           <h1>{copy.h1}</h1>
           <p className="rm-hero-lead">{copy.heroText}</p>
           <ul className="rm-points">
-            {(copy.points ?? []).map((point) => (
+            {points.map((point) => (
               <li key={point.title}>
                 <strong>{point.title}</strong>
                 <span>{point.body}</span>
@@ -176,7 +186,7 @@ export default function HomePage({ copy }: { copy: PageContent }) {
                 type="button"
                 className="rm-btn rm-btn-quiet"
                 disabled={!clean}
-                onClick={() => inputRef.current?.click()}
+                onClick={pickFile}
               >
                 Download
               </button>

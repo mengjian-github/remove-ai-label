@@ -37,7 +37,6 @@ export interface Route {
   copyContractRef?: string;
   verdict?: string;
   lastModified?: string;
-  [key: string]: unknown;
 }
 
 /** The route table of one translated locale. */
@@ -45,6 +44,7 @@ export interface SiteLocale {
   code: string;
   name: string;
   ogLocale?: string;
+  hrefLang?: string;
   routes: Route[];
 }
 
