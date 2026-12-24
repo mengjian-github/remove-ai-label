@@ -15,9 +15,7 @@ import SupportPage from "./SupportPage";
 // An unregistered route renders the deterministic composition.
 
 export type NativeRouteProps = {
-  route: Route;
-  content: PageContent;
-  config: SiteConfig;
+  [key: string]: unknown;
 };
 
 export const nativeRoutes: Record<string, ComponentType<NativeRouteProps>> = {

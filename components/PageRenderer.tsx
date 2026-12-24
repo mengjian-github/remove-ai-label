@@ -1,6 +1,6 @@
 import type { Route, SiteConfig, SiteLocale } from "../lib/site-config";
 import { absoluteSiteUrl, hreflangAlternates, isPreviewDeployment, localeNav, localeNavGroups, localeNavMore, normalizeRoutePath, ogLocaleFor } from "../lib/site-config";
-import type { PageContent } from "../lib/content";
+import type { PageContent, PageSectionItem } from "../lib/content";
 import { recipeStyles } from "./native/recipe-styles";
 import { staticAssetHref } from "../lib/static-assets";
 import { mergeJsonLdGraph } from "../lib/json-ld-graph";
@@ -98,8 +98,6 @@ function latestCheckedAt(content: PageContent): string | null {
     (list ?? []).map((item) => (typeof item === "string" ? { body: item } : item));
   for (const section of content.sections ?? []) {
     add(section.body);
-    add(section.table?.lastCheckedAt);
-    for (const row of section.table?.rows ?? []) add(row.observedAt);
     for (const item of norm(section.items)) add(item.body);
   }
   const scan = (value: unknown): void => {
@@ -348,8 +346,8 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   const homeRoute = config.routes.find((r) => normalizeRoutePath(r.path) === "/");
   const lastChecked = latestCheckedAt(content);
   const jsonLdCtx = {
-    title: pageTitle,
-    h1: content.h1,
+    title: pageTitle || route.title || "",
+    h1: content.h1 || route.title || "",
     url: canonical,
     date: lastChecked,
     author: config.brandName || null,

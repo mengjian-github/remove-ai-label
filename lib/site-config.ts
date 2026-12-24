@@ -37,7 +37,6 @@ export interface Route {
   copyContractRef?: string;
   verdict?: string;
   lastModified?: string;
-  [key: string]: unknown;
 }
 
 /** The route table of one translated locale. */
@@ -45,6 +44,8 @@ export interface SiteLocale {
   code: string;
   name: string;
   ogLocale?: string;
+  /** ISO 639-1 tag used for the `hreflang` on alternate links. */
+  hrefLang?: string;
   routes: Route[];
 }
 
@@ -55,6 +56,7 @@ export interface SiteConfig {
   domain: string;
   language: string;
   locales?: SiteLocale[];
+  /** ISO 639-1 tag used for the `hreflang` on alternate links. */
   routes: Route[];
   nav: NavItem[];
   navGroups: Array<{ title: string; links: NavItem[] }>;
