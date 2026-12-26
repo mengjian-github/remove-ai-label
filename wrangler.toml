@@ -15,6 +15,13 @@ not_found_handling = "404-page"
 [observability]
 enabled = true
 
+# Top-level binding so the local/miniflare run (`npx wrangler dev` without
+# --env, the build check's backend probe) also has DB for /api/_site/events.
+[[d1_databases]]
+binding = "DB"
+database_name = "remove-ai-label-db-preview"
+database_id = "aabbef9e-da68-4732-840b-f1078c5f29e7"
+
 [version_metadata]
 binding = "CF_VERSION_METADATA"
 
