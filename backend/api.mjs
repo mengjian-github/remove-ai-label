@@ -24,7 +24,7 @@ const STRIPE_PRICE_VAR = {
   "studio-yearly": "STRIPE_PRICE_STUDIO_YEARLY",
 };
 
-const SESSION_COOKIE = "ralsession";
+const SESSION_COOKIE = "shipsite_session";
 const SESSION_DAYS = 30;
 const SIGN_IN_HOSTS = ["https://accounts.google.com", "https://oauth2.googleapis.com"];
 
@@ -80,18 +80,38 @@ async function randomId(prefix) {
 
 // --- D1 helpers -----------------------------------------------------------
 
+async function sha256Hex(text) {
+  const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(text));
+  return [...new Uint8Array(digest)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+// Sessions live in the platform's shipsite_sessions table (lib/shipsite-auth.mjs
+// writes it for broker sign-in; the direct Google callback below writes the same
+// shape when the broker pair is not bound). token_hash is the SHA-256 hex of the
+// shipsite_session cookie token; expires_at is an ISO string.
 async function currentUser(request, env) {
-  const sid = getCookie(request, SESSION_COOKIE);
-  if (!sid || !env.DB) return null;
+  const token = getCookie(request, SESSION_COOKIE);
+  if (!token || !env.DB) return null;
+  const tokenHash = await sha256Hex(token);
   const row = await env.DB.prepare(
-    "SELECT s.id AS sid, s.expires_at, u.id AS user_id, u.email FROM auth_sessions s JOIN auth_users u ON u.id = s.user_id WHERE s.id = ?"
-  ).bind(sid).first();
+    "SELECT id AS sid, user_sub, user_email, expires_at FROM shipsite_sessions WHERE token_hash = ?"
+  ).bind(tokenHash).first();
   if (!row) return null;
-  if (row.expires_at < Date.now()) {
-    await env.DB.prepare("DELETE FROM auth_sessions WHERE id = ?").bind(sid).run();
+  const expires = typeof row.expires_at === "string" ? Date.parse(row.expires_at) : Number(row.expires_at);
+  if (!Number.isFinite(expires) || expires < Date.now()) {
+    await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(row.sid).run();
     return null;
   }
-  return row;
+  return { sid: row.sid, user_sub: row.user_sub, user_id: `usr_${row.user_sub}`, email: row.user_email };
+}
+
+async function insertSession(env, userSub, userEmail) {
+  const token = await randomId("tok");
+  const sid = await randomId("ses");
+  await env.DB.prepare(
+    "INSERT INTO shipsite_sessions (id, token_hash, user_sub, user_email, expires_at) VALUES (?,?,?,?,?)"
+  ).bind(sid, await sha256Hex(token), userSub, userEmail ?? null, new Date(Date.now() + SESSION_DAYS * 86400000).toISOString()).run();
+  return token;
 }
 
 async function grantPlan(env, userId, tierId, source, orderId) {
@@ -215,11 +235,8 @@ async function googleCallback(request, env) {
   });
   const info = await infoRes.json();
   if (!info.sub) return Response.redirect(`${home}?sign_in=google_sign_in_failed`, 302);
-  const userId = `usr_${info.sub}`;
-  await env.DB.prepare("INSERT INTO auth_users (id, email, created_at) VALUES (?,?,?) ON CONFLICT(id) DO UPDATE SET email=excluded.email").bind(userId, info.email ?? null, Date.now()).run();
-  const sid = await randomId("ses");
-  await env.DB.prepare("INSERT INTO auth_sessions (id, user_id, created_at, expires_at) VALUES (?,?,?,?)").bind(sid, userId, Date.now(), Date.now() + SESSION_DAYS * 86400000).run();
-  return new Response(null, { status: 302, headers: { Location: `${home}?signed_in=1`, "Set-Cookie": sessionCookie(sid, SESSION_DAYS * 86400), "Cache-Control": "no-store" } });
+  const token = await insertSession(env, info.sub, info.email ?? null);
+  return new Response(null, { status: 302, headers: { Location: `${home}?signed_in=1`, "Set-Cookie": sessionCookie(token, SESSION_DAYS * 86400), "Cache-Control": "no-store" } });
 }
 
 async function payCheckout(request, env) {
@@ -245,6 +262,16 @@ async function payCheckout(request, env) {
     "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
     "metadata[shipsite_tier_id]": tierId,
     "metadata[order_id]": orderId,
+    "metadata[buyer_user_id]": user.user_id,
+    "metadata[buyer_user_sub]": user.user_sub ?? "",
+    "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+    "subscription_data[metadata][shipsite_tier_id]": tierId,
+    "subscription_data[metadata][order_id]": orderId,
+    "subscription_data[metadata][buyer_user_id]": user.user_id,
+    "subscription_data[metadata][buyer_user_sub]": user.user_sub ?? "",
+    "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
+    "payment_intent_data[metadata][order_id]": orderId,
+    "payment_intent_data[metadata][shipsite_tier_id]": tierId,
   });
   if (!session?.ok) return json({ error: "stripe_checkout_failed", detail: session?.data?.error?.message ?? "unknown" }, 502);
   await env.DB.prepare("INSERT INTO orders (id, user_id, tier_id, tier, status, stripe_session_id, amount_usd, currency, created_at) VALUES (?,?,?,?,?,?,?,?,?)")
@@ -380,14 +407,28 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/auth/google/callback" && method === "GET") return googleCallback(request, env);
     if (path === "/api/auth/me" && method === "GET") {
       const user = await currentUser(request, env);
-      if (!user) return json({ error: "not_signed_in" }, 401);
-      return json({ user: { id: user.user_id, email: user.email } });
+      if (!user) return json({ signedIn: false }, 401, { "Cache-Control": "no-store" });
+      let plan = "free";
+      let subscription = false;
+      const p = await env.DB.prepare("SELECT tier, expires_at FROM plans WHERE user_id = ? ORDER BY created_at DESC LIMIT 1").bind(user.user_id).first();
+      const pExpires = p ? (typeof p.expires_at === "string" ? Date.parse(p.expires_at) : Number(p.expires_at)) : 0;
+      if (p && Number.isFinite(pExpires) && pExpires > Date.now()) {
+        plan = p.tier || "free";
+        subscription = true;
+      }
+      return json({ signedIn: true, user: { email: user.email ?? null, name: null, picture: null }, plan, subscription }, 200, { "Cache-Control": "no-store" });
     }
     if (path === "/api/auth/logout" && method === "POST") {
       const user = await currentUser(request, env);
-      if (!user) return json({ error: "not_signed_in" }, 401);
-      await env.DB.prepare("DELETE FROM auth_sessions WHERE id = ?").bind(user.sid).run();
-      return json({ ok: true }, 200, { "Set-Cookie": sessionCookie("", 0) });
+      if (user) await env.DB.prepare("DELETE FROM shipsite_sessions WHERE id = ?").bind(user.sid).run();
+      const cookies = [
+        sessionCookie("", 0),
+        "shipsite_session_hint=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0",
+      ].join(", ");
+      if (wantsHtml(request)) {
+        return new Response(null, { status: 303, headers: { Location: `${originOf(request)}/`, "Set-Cookie": cookies, "Cache-Control": "no-store" } });
+      }
+      return json({ ok: true }, 200, { "Set-Cookie": cookies });
     }
     if (path === "/api/pay/checkout" && method === "GET") return payCheckout(request, env);
     if (path === "/api/pay/return" && method === "GET") return payReturn(request, env);

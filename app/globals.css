@@ -408,6 +408,34 @@
 }
 
 
+.rm-quiet {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--line);
+  cursor: pointer;
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+.rm-quiet:hover,
+.rm-quiet:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.rm-quiet[aria-disabled="true"],
+.rm-quiet:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
 /* Keep the upload first. Only the metadata workbench uses this layout. */
 .rm-hero:has(.rm-workbench) {
   grid-template-columns: minmax(0, 1fr);

@@ -1,7 +1,7 @@
 "use client";
 
 import { Section, inline } from "@/components/Layout";
-import { CopySection } from "./SectionParts";
+import { CopySection, PageClosing } from "./SectionParts";
 import { resolveHref, type PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { MAX_FILE_BYTES, fmtBytes } from "./photoMeta";
@@ -28,7 +28,7 @@ export default function HomePage({ copy }: { copy: PageContent }) {
             ))}
           </ul>
         </div>
-        <div className="rm-tool-card" data-primary-tool="photo-clean">
+        <div id="tool" className="rm-tool-card" data-primary-tool="photo-clean">
           <AuditTool t={t} maxLabel={maxLabel} />
         </div>
       </section>
@@ -78,6 +78,10 @@ export default function HomePage({ copy }: { copy: PageContent }) {
         )
       )}
 
+      <PageClosing
+        title="Convinced? Start on a tagged sample."
+        action={{ label: "Try a tagged sample", href: "#tool" }}
+      />
     </>
   );
 }
