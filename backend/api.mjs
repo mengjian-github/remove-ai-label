@@ -73,7 +73,7 @@ function getCookie(request, name) {
 }
 
 async function randomId(prefix) {
-  const bytes = crypto.getRandomValues(new Uint8Array(16));
+  const bytes = crypto.getRandomValues(new Uint8Array(8));
   const hex = [...bytes].map((b) => b.toString(16).padStart(2, "0")).join("");
   return `${prefix}_${hex}`;
 }
@@ -343,7 +343,9 @@ async function contactSubmit(request, env) {
   const recent = await env.DB.prepare("SELECT COUNT(*) AS n FROM shipsite_contact_messages WHERE ip = ? AND created_at > ?").bind(ip, hourAgo).first();
   if ((recent?.n ?? 0) >= 5) return json({ error: "rate_limited" }, 429);
   const id = await randomId("msg");
-  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, email, message, ip, created_at) VALUES (?,?,?,?,?)").bind(id, email, message, ip, Date.now()).run();
+  const path = new URL(request.url).pathname;
+  const payload = JSON.stringify({ name: String(body.name ?? "").trim(), email, message });
+  await env.DB.prepare("INSERT INTO shipsite_contact_messages (id, path, payload, email, message, ip, created_at) VALUES (?,?,?,?,?,?,?)").bind(id, path, payload, email, message, ip, Date.now()).run();
   return json({ ok: true });
 }
 
