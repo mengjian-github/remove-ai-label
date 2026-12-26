@@ -252,10 +252,16 @@ async function payCheckout(request, env) {
   if (!priceId) return json({ error: "stripe_not_connected" }, 503);
   const origin = originOf(request);
   const orderId = await randomId("ord");
+  // The page's intro offer ($1 for the first month on Pro monthly) rides on
+  // the checkout as a first-time-customer coupon: the charge is exactly what
+  // the page states, then the full price renews.
+  const introCoupon =
+    tierId === "pro-monthly" ? env.STRIPE_INTRO_PROMO_PRO_MONTHLY : undefined;
   const session = await stripeApi(env, "checkout/sessions", {
     mode: "subscription",
     "line_items[0][price]": priceId,
     "line_items[0][quantity]": 1,
+    ...(introCoupon ? { "discounts[0][promotion_code]": introCoupon } : {}),
     client_reference_id: user.user_id,
     success_url: `${origin}/api/pay/return?order=${orderId}&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/?checkout=cancelled`,

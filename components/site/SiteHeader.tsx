@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useId, useState } from "react";
 import siteConfig from "@/lib/site-config.json";
+import { AccountArea } from "@/components/AccountArea";
 
 export default function SiteHeader({ activePath }: { activePath?: string }) {
   const [open, setOpen] = useState(false);
@@ -28,6 +29,7 @@ export default function SiteHeader({ activePath }: { activePath?: string }) {
             </Link>
           ))}
         </nav>
+        <AccountArea className="rm-header-actions" />
         <button
           type="button"
           className="rm-menu-btn"
@@ -46,6 +48,7 @@ export default function SiteHeader({ activePath }: { activePath?: string }) {
             </Link>
           ))}
           <Link href="/contact/" onClick={() => setOpen(false)}>Contact</Link>
+          <AccountArea layout="list" />
         </nav>
       ) : null}
     </header>
