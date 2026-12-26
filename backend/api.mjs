@@ -3,6 +3,8 @@
 // orders/plans and the contact form live in D1 (binding DB). No image ever
 // reaches this Worker: the tool runs entirely in the visitor's browser.
 
+import { siteEvents } from "./events.mjs";
+
 export const TIERS = {
   "pro-monthly": { tier: "pro", period: "monthly", amount: 10 },
   "pro-yearly": { tier: "pro", period: "yearly", amount: 100 },
@@ -102,6 +104,25 @@ async function grantPlan(env, userId, tierId, source, orderId) {
   await env.DB.prepare(
     "INSERT INTO plans (user_id, tier_id, tier, batch_images_max, expires_at, source, order_id, created_at) VALUES (?,?,?,?,?,?,?,?) ON CONFLICT(user_id) DO UPDATE SET tier_id=excluded.tier_id, tier=excluded.tier, batch_images_max=excluded.batch_images_max, expires_at=excluded.expires_at, source=excluded.source, order_id=excluded.order_id"
   ).bind(userId, tierId, def.tier, LIMITS[def.tier].batch_images_max, expires, source, orderId, Date.now()).run();
+}
+
+// Shared fulfillment sink for already-verified provider events (Stripe
+// webhook and the platform relay both land here via backend/fulfill.mjs).
+// Dedupes by provider order + buyer + tier, refunds by refund id, then grants
+// or revokes the entitlement. Throws on failure; callers answer 5xx.
+export async function shipEntitlement(env, { orderId, buyerUserId, tierId, priceId, amountUsd, currency, livemode, source, refundId }) {
+  if (!env.DB) throw new Error("no_database");
+  if (!TIERS[tierId]) throw new Error(`unknown_tier:${tierId}`);
+  if (refundId) {
+    await env.DB.prepare("DELETE FROM plans WHERE user_id = ? AND order_id = ?").bind(buyerUserId, orderId).run();
+    return { received: true, revoked: true };
+  }
+  const existing = await env.DB.prepare(
+    "SELECT id FROM plans WHERE user_id = ? AND tier_id = ? AND order_id = ?"
+  ).bind(buyerUserId, tierId, orderId).first();
+  if (existing) return { received: true, duplicate: true };
+  await grantPlan(env, buyerUserId, tierId, source || "webhook", orderId);
+  return { received: true, granted: tierId };
 }
 
 // --- Stripe ---------------------------------------------------------------
@@ -233,10 +254,13 @@ async function payCheckout(request, env) {
   return json({ location: session.data.url });
 }
 
+export { stripeKey, stripeApi, verifyStripeSignature };
+
 async function payReturn(request, env) {
   const url = new URL(request.url);
   const orderId = url.searchParams.get("order");
   const sessionId = url.searchParams.get("session_id");
+  // The already-verified Stripe event path shares this gate (backend/fulfill.mjs).
   const key = stripeKey(env);
   if (!orderId || !sessionId || !key) {
     if (wantsHtml(request)) return Response.redirect(`${originOf(request)}/pricing/?checkout=incomplete`, 302);
@@ -270,6 +294,9 @@ async function payReturn(request, env) {
 
 async function payWebhook(request, env) {
   const payload = await request.text();
+  // Verification happens here, on the signed Stripe delivery; fulfillment itself
+  // (backend/fulfill.mjs) is shared with the platform relay and never re-checks
+  // a signature. An already-verified event only.
   const ok = await verifyStripeSignature(request, env, payload);
   if (!ok) return json({ error: "invalid_signature" }, 400);
   let event;
@@ -278,19 +305,15 @@ async function payWebhook(request, env) {
   } catch {
     return json({ error: "invalid_signature" }, 400);
   }
-  if (event.type === "checkout.session.completed") {
-    const data = event.data?.object ?? {};
-    const orderId = data.metadata?.order_id;
-    const tierId = data.metadata?.shipsite_tier_id;
-    const project = data.metadata?.shipsite_project_id;
-    if (orderId && TIERS[tierId] && project === (env.SHIPSITE_PROJECT_ID ?? "")) {
-      const order = await env.DB.prepare("SELECT * FROM orders WHERE id = ?").bind(orderId).first();
-      if (order && order.status !== "paid") {
-        await env.DB.prepare("UPDATE orders SET status = 'paid', stripe_customer_id = ? WHERE id = ?").bind(data.customer ?? null, orderId).run();
-        await grantPlan(env, order.user_id, tierId, "stripe_webhook", orderId);
-      }
-    }
+  const { fulfillStripeEvent } = await import("./fulfill.mjs");
+  let outcome;
+  try {
+    outcome = await fulfillStripeEvent(event, env);
+  } catch (error) {
+    console.error(`stripe-fulfill:${event?.type ?? "unknown"}: ${error?.message ?? error}`);
+    return json({ error: "fulfillment_failed" }, 500);
   }
+  if (outcome === false) return json({ error: "fulfillment_failed" }, 500);
   return json({ received: true });
 }
 
@@ -375,7 +398,7 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env);
     if (path === "/api/pay/status" && method === "GET") return payStatus(request, env);
     if (path === "/api/_site/contact" && method === "POST") return contactSubmit(request, env);
-    if (path === "/api/_site/events" && method === "POST") return json({ ok: true });
+    if (path === "/api/_site/events" && method === "POST") return siteEvents(request, env);
     return json({ error: "not_found" }, 404);
   } catch (error) {
     console.error(`api-error:${path}: ${error?.message ?? error}`);
