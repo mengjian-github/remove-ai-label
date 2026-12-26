@@ -51,7 +51,7 @@ export default function SupportPage({
 
       <Closing
         title={sections[sections.length - 1]?.body ?? ""}
-        action={<Link className="ss-primary" href={activePath}>{t.backToTool}</Link>}
+        action={<Link prefetch={false} className="ss-primary" href={activePath}>{t.backToTool}</Link>}
       />
     </>
   );

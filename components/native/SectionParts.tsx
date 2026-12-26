@@ -50,13 +50,13 @@ export function CopyAction({ action, label }: { action: SectionAction; label?: s
     const href = resolveHref(action.href);
     const external = /^https?:\/\//i.test(href);
     return (
-      <Link className="ss-primary" href={href} rel={external ? "noreferrer" : undefined}>
+      <Link prefetch={false} className="ss-primary" href={href} rel={external ? "noreferrer" : undefined}>
         {text}
       </Link>
     );
   }
   return (
-    <Link className="ss-primary" href="/">
+    <Link prefetch={false} className="ss-primary" href="/">
       {text}
     </Link>
   );
@@ -87,8 +87,24 @@ export function CopySection({ section: raw }: { section: PageSection | AnySectio
   const plainList = list && list.every((item) => !item.title);
   const hasTable = Boolean(section.table);
 
+  const longBody = Boolean(section.body && section.body.length > 280);
   return (
-    <Section id={section.id} title={section.title} lead={section.body}>
+    <Section id={section.id} title={section.title} lead={longBody ? undefined : section.body}>
+      {longBody ? (
+        <div className="rm-prose">
+          <p><CopyText>{section.body}</CopyText></p>
+        </div>
+      ) : null}
+      {steps?.length ? (
+        <ol className="rm-list-grid">
+          {steps.map((item, index) => (
+            <li className="rm-card" key={index}>
+              {item.title ? <h3>{item.title}</h3> : null}
+              <p><CopyText>{item.body}</CopyText></p>
+            </li>
+          ))}
+        </ol>
+      ) : null}
       {section.cards?.length ? (
         <div className="rm-list-grid">
           {section.cards.map((card, index) => (
@@ -104,7 +120,7 @@ export function CopySection({ section: raw }: { section: PageSection | AnySectio
           items={section.points.map((point) => ({ title: point.title, text: point.body }))}
         />
       ) : null}
-      {list?.length ? (
+      {list?.length && !steps?.length ? (
         plainList ? (
           <ul className="rm-quiet-list">
             {list.map((item, index) => (

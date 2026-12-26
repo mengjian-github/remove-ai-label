@@ -125,7 +125,7 @@ export default function ContactPage({
 
       <Closing
         title="Go back to the audit tool."
-        action={<Link className="ss-primary" href={activePath}>{t.backToTool}</Link>}
+        action={<Link prefetch={false} className="ss-primary" href={activePath}>{t.backToTool}</Link>}
       />
     </>
   );

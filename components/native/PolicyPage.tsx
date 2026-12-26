@@ -54,7 +54,7 @@ export default function PolicyPage({
       />
 
       <p className="rm-note" style={{ textAlign: "center" }}>
-        <Link className="rm-quiet-link" href={activePath}>
+        <Link prefetch={false} className="rm-quiet-link" href={activePath}>
           Back to the tool
         </Link>
       </p>

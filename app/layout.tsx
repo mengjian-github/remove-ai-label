@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
 import "./globals.css";
-import { SiteEvents } from "@/components/SiteEvents";
 import Analytics from "@/components/site/Analytics";
 import { recipeStyles } from "@/components/native/recipe-styles";
 import { staticAssetHref } from "@/lib/static-assets";
@@ -37,7 +36,6 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           Skip to content
         </a>
         {children}
-        <SiteEvents />
         <Analytics />
       </body>
     </html>

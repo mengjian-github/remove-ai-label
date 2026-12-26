@@ -1,3 +1,4 @@
+import { CopyText } from "@/components/native/SectionParts";
 "use client";
 
 import { Section, inline } from "@/components/Layout";
@@ -72,6 +73,17 @@ export default function HomePage({ copy }: { copy: PageContent }) {
                 </a>
               ) : null}
             </p>
+          </Section>
+        ) : section.id === "faq" ? (
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            <div className="rm-list-grid">
+              {((copy as unknown as { faq?: Array<{ question: string; answer: string }> }).faq ?? []).map((entry) => (
+                <div className="rm-card" key={entry.question}>
+                  <h3>{entry.question}</h3>
+                  <p><CopyText>{entry.answer}</CopyText></p>
+                </div>
+              ))}
+            </div>
           </Section>
         ) : (
           <CopySection key={section.id} section={section} />
