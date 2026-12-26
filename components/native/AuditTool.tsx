@@ -187,6 +187,7 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
                 <input
                   ref={fileRef}
                   type="file"
+                  name="photos"
                   accept="image/jpeg,image/png,image/webp"
                   aria-label={t.dropLabel}
                   onChange={(event) => {
