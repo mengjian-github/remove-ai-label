@@ -20,7 +20,9 @@
 // script-src is sent for that response, with a console note so the gap is
 // observable.
 const cspManifestCache = new WeakMap();
-import { handleApi } from "./backend/api.mjs";
+import { handleApi, fulfillStripeEvent } from "./backend/api.mjs";
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
 
 // The site's analytics report through its own Content-Security-Policy. A
 // feature that reaches another host (sign-in, payments, a model download)
@@ -203,6 +205,21 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+
+    // The platform's auth broker and Stripe relay mount here, before the
+    // site's own API routes: they claim only their own paths (or
+    // /api/pay/relay) and hand everything else back as null. The site's own
+    // /api/auth/me, /api/auth/logout and /api/pay/webhook stay reachable
+    // below this mount.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+
+    const relayResponse = await handleShipsiteRelay(request, env, {
+      projectId: env.SHIPSITE_PROJECT_ID,
+      fulfill: (event, e) => fulfillStripeEvent(event, e),
+    });
+    if (relayResponse) return relayResponse;
+
     const apiUrl = new URL(request.url);
     if (apiUrl.pathname.startsWith("/api/")) {
       const apiResponse = await handleApi(request, env, ctx);
