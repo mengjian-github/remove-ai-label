@@ -1,0 +1,58 @@
+{
+  "title": "Contact — Remove AI Label",
+  "description": "Write to Remove AI Label through the message form: a result that looks wrong, a billing question, or a privacy or deletion request.",
+  "h1": "Contact Remove AI Label",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "See what to check first",
+      "href": "/support/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "write-to-us",
+      "title": "Send a message",
+      "body": "The form below reaches the site's owner directly. Tell us what you were doing and what you expected, and we will read it and reply."
+    },
+    {
+      "id": "what-to-write",
+      "title": "What to include",
+      "body": "Each kind of message is answered faster with the right details.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "The file type (JPG, PNG or WebP), the tag you expected to find or remove, and what the scan showed."
+        },
+        {
+          "title": "A billing or plan question",
+          "body": "Which plan you are on and the date of the payment, so we can find it in Stripe."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "The email address you used, and what you want deleted or exported. We confirm once it is done."
+        },
+        {
+          "title": "A missing feature",
+          "body": "What you tried to do and the file that would not cooperate."
+        }
+      ]
+    },
+    {
+      "id": "before-sending",
+      "title": "Before you send",
+      "body": "Many questions about how the tool works, its limits and error messages are answered on the support page. Refund requests follow the refund policy and reach us faster with your receipt date included."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "ContactPage",
+    "name": "Contact Remove AI Label",
+    "publisher": {
+      "@type": "Organization",
+      "name": "Remove AI Label",
+      "url": "https://remove-ai-label.net/"
+    }
+  }
+}

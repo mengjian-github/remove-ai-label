@@ -1,0 +1,10 @@
+{
+  "available": [
+    "/images/entities/monthly-use.svg",
+    "/images/entities/images-per-batch.svg",
+    "/images/entities/local-zip-batch-export.svg",
+    "/images/entities/saved-cleaning-presets.svg",
+    "/images/entities/price.svg"
+  ],
+  "missing": []
+}

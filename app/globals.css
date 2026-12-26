@@ -1,0 +1,488 @@
+@import "tailwindcss";
+@import "./frame-theme.css";
+
+/* This site's stylesheet. It is the site's own file: its engineer writes the
+   look here (the :root colour, font, radius and motion values, the base
+   styles, anything else). The geometry is the platform's: app/frame.css
+   (imported first, by app/layout.tsx and components/Layout.tsx) sets the
+   page's lines, the spacing and type scale and the control sizes, and the
+   line above adds its names beside Tailwind's own (p-group, gap-related,
+   text-2, max-w-content; app/frame-theme.css lists them). The block below names Tailwind colour and
+   radius utilities after the site's CSS variables (bg-accent → var(--accent),
+   rounded-control → var(--radius-control), …); a variable the site does not
+   define paints nothing. Rename, extend or delete it as the design needs. */
+:root {
+  /* Recipe tokens. components/native/recipe-styles.ts is the source of truth
+     for this site's palette; these aliases keep app/frame-theme.css's
+     Tailwind names (bg-accent, border-line, …) on the same colour, so the
+     layout kit and the site's own classes never drift apart. */
+  --background: #e7ebef;
+  --surface: #ffffff;
+  --surface-alt: #f3f6f8;
+  --text: #1b2430;
+  --text-muted: #4c5a68;
+  --line: #c9d3db;
+  --accent: #1f5ea8;
+  --accent-ink: #16467e;
+  --on-accent: #ffffff;
+  --accent-soft: #e9f1fa;
+  --accent-line: #8fb6dd;
+  --secondary: #f3f6f8;
+  --secondary-ink: #1b2430;
+  --secondary-soft: #f3f6f8;
+  --secondary-line: #1b2430;
+  --ok: #1d6a45;
+  --ok-ink: #ffffff;
+  --ok-soft: #e3f1ea;
+  --ok-line: #9cc9b3;
+  --warn: #8a5a00;
+  --warn-ink: #ffffff;
+  --warn-soft: #f7ecd8;
+  --warn-line: #d8bc85;
+  --bad: #a02c2c;
+  --bad-ink: #ffffff;
+  --bad-soft: #f7e4e4;
+  --bad-line: #d9a3a3;
+  --radius: 14px;
+  --radius-control: 9px;
+  --font-text: Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-heading: "Instrument Sans", Inter, ui-sans-serif, system-ui, sans-serif;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-alt: var(--surface-alt);
+  --color-foreground: var(--text);
+  --color-muted: var(--text-muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-ink: var(--accent-ink);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-line: var(--accent-line);
+  --color-secondary: var(--secondary);
+  --color-secondary-ink: var(--secondary-ink);
+  --color-secondary-soft: var(--secondary-soft);
+  --color-secondary-line: var(--secondary-line);
+  --color-ok: var(--ok);
+  --color-warn: var(--warn);
+  --color-bad: var(--bad);
+  --color-ok-ink: var(--ok-ink);
+  --color-warn-ink: var(--warn-ink);
+  --color-bad-ink: var(--bad-ink);
+  --color-ok-soft: var(--ok-soft);
+  --color-warn-soft: var(--warn-soft);
+  --color-bad-soft: var(--bad-soft);
+  --color-ok-line: var(--ok-line);
+  --color-warn-line: var(--warn-line);
+  --color-bad-line: var(--bad-line);
+
+  --radius-panel: var(--radius);
+  --radius-control: var(--radius-control);
+}
+
+/* --- The site's own copy blocks ------------------------------------- */
+
+/* The section heading: the recipe's type scale and rhythm, nothing extra. */
+.rm-section-title {
+  margin: 0 0 0.5rem;
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 2.4vw, 1.9rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+/* Breathing room between the heading, the body and the lists below it. */
+.rm-section-title + * {
+  margin-top: 0;
+}
+.ss-section .rm-section-title + p,
+.ss-section .rm-section-title + .ss-lead,
+.ss-section p + .ss-lead {
+  margin-top: 0.75rem;
+}
+.ss-section > .ss-container > * + * {
+  margin-top: 1.5rem;
+}
+
+/* A quiet list: one thought per line, generous line rhythm. */
+.rm-quiet-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.9rem;
+}
+.rm-quiet-list li {
+  position: relative;
+  padding-left: 1.4rem;
+  line-height: 1.65;
+  color: var(--text);
+}
+.rm-quiet-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.7em;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* Section actions sit under the copy they belong to. */
+.rm-action {
+  margin-top: 1.5rem;
+}
+
+/* A table of plan limits: readable rows, status as colour plus a label. */
+.rm-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.975rem;
+}
+.rm-table-caption {
+  text-align: left;
+  font-weight: 600;
+  padding-bottom: 0.6rem;
+  color: var(--text);
+}
+.rm-table th,
+.rm-table td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.8rem 0.9rem;
+  border-bottom: 1px solid var(--line);
+  line-height: 1.5;
+}
+.rm-table thead th {
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+  border-bottom: 1px solid var(--line);
+}
+.rm-table tbody th {
+  font-weight: 600;
+  color: var(--text);
+}
+.rm-note {
+  margin-top: 0.9rem;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* --- The home page's own blocks -------------------------------------- */
+
+.rm-hero {
+  display: grid;
+  gap: 2.5rem;
+  align-items: start;
+  padding: 3.5rem 0 2.5rem;
+}
+@media (min-width: 960px) {
+  .rm-hero {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3rem;
+    padding-top: 4.5rem;
+  }
+}
+.rm-eyebrow {
+  display: inline-block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 0.9rem;
+}
+.rm-h1 {
+  margin: 0 0 0.9rem;
+  font-family: var(--font-heading);
+  font-size: clamp(2rem, 4.4vw, 3.1rem);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  color: var(--text);
+}
+.rm-hero-lead {
+  margin: 0 0 1.4rem;
+  font-size: 1.06rem;
+  line-height: 1.65;
+  color: var(--text-muted);
+  max-width: 34rem;
+}
+.rm-hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+  align-items: center;
+}
+.rm-hero-note {
+  margin: 1rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+.rm-quiet-link {
+  color: var(--accent);
+  font-weight: 500;
+  text-decoration: none;
+}
+.rm-quiet-link:hover,
+.rm-quiet-link:focus-visible {
+  text-decoration: underline;
+}
+
+/* The tool panel: one bounded work area, generous and wide. */
+.rm-tool {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-panel);
+  padding: 1.25rem;
+  box-shadow: 0 18px 44px -32px rgba(27, 36, 48, 0.45);
+}
+.rm-tool-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.5rem;
+  margin-bottom: 0.9rem;
+}
+.rm-tool-head h2,
+.rm-tool-head p {
+  margin: 0;
+}
+.rm-tool-head h2 {
+  font-family: var(--font-heading);
+  font-size: 1.1rem;
+  color: var(--text);
+}
+.rm-tool-head p {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.rm-dropzone {
+  display: grid;
+  place-items: center;
+  gap: 0.35rem;
+  min-height: 13rem;
+  padding: 1.5rem;
+  text-align: center;
+  border: 1.5px dashed var(--accent-line);
+  border-radius: var(--radius-control);
+  background: var(--surface-alt);
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+.rm-dropzone:hover,
+.rm-dropzone:focus-within {
+  background: var(--accent-soft);
+  border-color: var(--accent);
+}
+.rm-dropzone strong {
+  font-size: 1rem;
+  color: var(--text);
+}
+.rm-dropzone span {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.rm-dropzone input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+.rm-dropzone-note {
+  margin: 0.7rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+.rm-preview {
+  display: grid;
+  gap: 1rem;
+  margin-top: 1rem;
+}
+@media (min-width: 720px) {
+  .rm-preview {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+}
+.rm-preview figure {
+  margin: 0;
+}
+.rm-preview figcaption {
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.4rem;
+}
+.rm-preview img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--radius-control);
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+}
+.rm-result {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-control);
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+}
+.rm-result-count {
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--text);
+  font-variant-numeric: tabular-nums;
+}
+.rm-result-note {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+}
+.rm-result-actions {
+  display: flex;
+  gap: 0.6rem;
+  flex-wrap: wrap;
+}
+.rm-status {
+  margin: 0.8rem 0 0;
+  font-size: 0.9rem;
+  color: var(--text-muted);
+}
+
+/* Buttons: one filled primary action, one quiet secondary. */
+.rm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: var(--radius-control);
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: inherit;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+.rm-btn-primary {
+  background: var(--accent);
+  color: var(--on-accent);
+  border-color: var(--accent);
+}
+.rm-btn-primary:hover,
+.rm-btn-primary:focus-visible {
+  background: var(--accent-ink);
+  border-color: var(--accent-ink);
+}
+.rm-btn-secondary {
+  background: var(--surface);
+  color: var(--text);
+  border-color: var(--line);
+}
+.rm-btn-secondary:hover,
+.rm-btn-secondary:focus-visible {
+  border-color: var(--accent);
+  color: var(--accent-ink);
+}
+.rm-btn[aria-disabled="true"],
+.rm-btn:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+
+/* Keep the upload first. Only the metadata workbench uses this layout. */
+.rm-hero:has(.rm-workbench) {
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(20px, 3vw, 32px);
+  padding-block: clamp(24px, 4vw, 56px);
+}
+.rm-hero:has(.rm-workbench) .rm-hero-text { display: contents; }
+.rm-hero:has(.rm-workbench) h1 {
+  margin: 0; text-align: center; font-size: clamp(28px, 5vw, 48px);
+  font-weight: 700; letter-spacing: -.035em; line-height: 1.15; text-wrap: balance;
+}
+.rm-hero:has(.rm-workbench) .rm-hero-lead,
+.rm-hero:has(.rm-workbench) .rm-points {
+  order: 2; margin: 0 auto; max-width: 68ch; line-height: 1.65;
+}
+.rm-hero:has(.rm-workbench) .rm-hero-lead a { text-decoration: underline; color: var(--rm-accent-deep); }
+.rm-hero:has(.rm-workbench) .rm-points:empty { display: none; }
+.rm-tool-card:has(.rm-workbench) { padding: 0; width: 100%; min-width: 0; max-width: 1100px; margin-inline: auto; }
+.rm-hero .rm-workbench { padding: clamp(12px, 2vw, 24px); overflow-wrap: anywhere; }
+.rm-workbench .ss-tool { padding: 0; border: none; }
+.rm-workbench .ss-tool-body { align-items: start; gap: clamp(16px, 3vw, 36px); }
+.rm-workbench .ss-drop { gap: 16px; padding: clamp(16px, 3vw, 40px) 12px; }
+.rm-workbench .ss-file { max-width: 100%; }
+.rm-workbench .rm-dropinner { display: flex; flex-direction: column; align-items: center; gap: 8px; max-width: 100%; }
+.rm-workbench .rm-dropinner > * { margin: 0; }
+.rm-workbench .rm-localnote { margin: 12px 0 0; text-align: center; }
+.rm-workbench .rm-quiet { min-height: 44px; }
+.rm-workbench .rm-status { margin: 0; min-height: 0; font-size: 18px; font-weight: 650; color: var(--rm-ink); }
+.rm-workbench[data-state="idle"] .rm-resultcol { display: none; }
+.rm-workbench[data-state="idle"] .ss-tool-body[data-split] { grid-template-columns: minmax(0, 1fr); gap: 0; }
+.rm-workbench .rm-audit { display: flex; flex-direction: column; gap: 14px; align-items: stretch; margin-top: 10px; }
+.rm-workbench .rm-choices, .rm-workbench .rm-review { padding: 0; margin: 0; list-style: none; }
+.rm-choices li { border-block-end: 1px solid var(--rm-line); }
+.rm-choices label {
+  display: grid; grid-template-columns: 24px minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 4px 12px; align-items: center; padding: 12px 0;
+  font-size: 15px; line-height: 1.45; cursor: pointer;
+}
+.rm-choices label:has(:disabled) { cursor: default; }
+.rm-choices label:has(:focus-visible) { outline: 2px solid var(--rm-accent); outline-offset: 2px; }
+.rm-choices input[type="checkbox"] { width: 19px; height: 19px; margin: 0; accent-color: var(--rm-accent); }
+.rm-key strong, .rm-key span { display: block; }
+.rm-key span { color: var(--rm-ink-2); font-size: 13px; }
+.rm-value, .rm-review { color: var(--rm-ink-2); }
+.rm-workbench .rm-advice { display: grid; gap: 8px; font-size: 15px; font-weight: 600; }
+.rm-advice .rm-share { padding: 10px 12px; background: var(--rm-accent-soft); color: var(--rm-accent-deep); font-weight: 500; }
+.rm-workbench .rm-after { margin-top: 12px; padding-top: 12px; }
+.rm-workbench .rm-review { margin-block: 12px; font-size: 14px; }
+.rm-workbench .rm-review li + li { margin-top: 6px; }
+.rm-workbench .rm-resolution { font-weight: 600; color: var(--rm-ok); }
+.rm-workbench .rm-error { display: grid; gap: 12px; margin-top: 8px; }
+@container ss-form (max-width: 30rem) {
+  .rm-choices label { grid-template-columns: 22px minmax(0, 1fr); gap: 4px 10px; }
+  .rm-value { grid-column: 2; }
+}
+@container ss-tool (min-width: 46rem) {
+  .rm-workbench .ss-tool-body[data-split] { grid-template-columns: minmax(0, 4fr) minmax(0, 7fr); }
+  .rm-workbench[data-state="idle"] .ss-drop { min-height: 290px; justify-content: center; }
+}
+
+.rm-workbench .rm-progress:empty { display: none; }
+.rm-workbench .rm-progress:not(:empty) { height: auto; margin-top: 16px; }
+.rm-workbench .rm-audit .ss-action { align-items: stretch; }
+.rm-workbench .rm-audit .ss-primary { width: 100%; }
+.rm-workbench .rm-audit .ss-primary:disabled { color: #465569; background: #e6ecf2; opacity: 1; }
+.rm-workbench .rm-sample { text-decoration: none; }
+.rm-workbench .ss-file { background: var(--rm-accent); border-color: var(--rm-accent); color: white; }
+.rm-workbench .ss-file:hover { background: var(--rm-accent-deep); }
+.rm-workbench .rm-choices label, .rm-workbench .rm-choices li { min-width: 0; }
+
+.rm-workbench .rm-download {
+  display: inline-flex; align-items: center; justify-content: center; margin: 0;
+  width: 100%; min-height: 44px; padding: 10px 12px; border-radius: var(--rm-radius-control);
+  font-size: 16px; line-height: 1.4; text-align: center; background: var(--rm-accent); color: white;
+}
+.rm-workbench .rm-download:hover { background: var(--rm-accent-deep); }
+.rm-workbench .rm-download:focus-visible { outline: 2px solid var(--rm-accent); outline-offset: 3px; }
+.rm-workbench .rm-filename { display: block; margin-top: 10px; font-size: 15px; font-weight: 500; }

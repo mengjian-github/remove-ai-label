@@ -1,0 +1,74 @@
+{
+  "title": "Privacy Policy — Remove AI Label",
+  "description": "How Remove AI Label handles your images: cleaning runs locally in your browser, nothing is uploaded, and telemetry never carries filenames or metadata.",
+  "h1": "Remove AI Label privacy policy",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Contact us",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "local-processing",
+      "title": "Your images stay on your device",
+      "body": "Remove AI Label works entirely in your browser after the page loads. When you remove metadata, read exif data or strip XMP and png text chunks from a photo, the file is never uploaded to a server; the parsing, editing and export all happen on your own device.",
+      "items": [
+        {
+          "title": "No uploads",
+          "body": "Your photos are read with browser APIs on your device. No copy of the file or its metadata leaves your machine."
+        },
+        {
+          "title": "No telemetry on file content",
+          "body": "We do not record filenames, file contents, tags found, or any image metadata in our logs."
+        },
+        {
+          "title": "No accounts required for the free tool",
+          "body": "The free cleaner needs no sign-up, so no account data is created when you use it."
+        }
+      ]
+    },
+    {
+      "id": "payments",
+      "title": "Payments",
+      "body": "Paid plans are billed through Stripe. We receive your email address and subscription status from Stripe so we can recognise your plan; card numbers and full billing details stay with Stripe under its own privacy policy."
+    },
+    {
+      "id": "messages",
+      "title": "Messages you send us",
+      "body": "When you write through the contact form, we keep your message and reply-to address only to answer you, and delete them on request. Ask us to delete your data through the same form and we will confirm once it is done."
+    },
+    {
+      "id": "cookies",
+      "title": "Cookies",
+      "body": "See the cookie policy for what the site sets: essential cookies only, plus Stripe's checkout cookies during payment."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (success, byte count and duration) with no image data, no file name and no account link."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do you sell or share my data?",
+      "answer": "No. There is no advertising on the tool, and the only third party that receives personal data is Stripe, for payments. Messages sent through the contact form are used only to reply."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Remove AI Label privacy policy",
+    "author": {
+      "@type": "Organization",
+      "name": "Remove AI Label"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Remove AI Label",
+      "url": "https://remove-ai-label.net/"
+    }
+  }
+}

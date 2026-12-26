@@ -1,0 +1,69 @@
+{
+  "title": "Terms of Use — Remove AI Label",
+  "description": "The terms for using Remove AI Label: your rights to the images you clean, what the tool does not do, and the rules for paid plans.",
+  "h1": "Terms of Use",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Read the refund policy",
+      "href": "/refund/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "your-images",
+      "title": "Your images and your responsibility",
+      "body": "Remove AI Label is a tool for photographers and creators working on images they own or are licensed to edit. You are responsible for having the right to modify any file you process and for how you use the result.",
+      "items": [
+        {
+          "title": "Ownership",
+          "body": "Only process images you own or have permission to edit."
+        },
+        {
+          "title": "Disclosure duties",
+          "body": "Some platforms and clients require you to disclose AI involvement in published images. A false ai label on your file, or the absence of one, does not change your duty to follow those rules; this tool does not remove platform-side labels or invisible watermarks, and it never infers authorship."
+        },
+        {
+          "title": "Provenance warnings",
+          "body": "Removing source and credit fields can break a Content Credentials signature (signature invalidation). The tool warns you before this happens; the choice to proceed, and keeping the original file, is yours."
+        }
+      ]
+    },
+    {
+      "id": "the-service",
+      "title": "What the service provides",
+      "body": "The tool inspects EXIF, XMP, IPTC and PNG text metadata and writes cleaned copies. It is provided as is, without warranty that every tag on every file is detected; always keep your originals and check the after-scan before replacing anything."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Subscriptions renew automatically at the price shown on the pricing page until cancelled. You can cancel anytime through the contact form; your plan then runs to the end of the paid period. Refunds follow the refund policy."
+    },
+    {
+      "id": "changes",
+      "title": "Changes to these terms",
+      "body": "We may update these terms as the service changes. The date at the bottom of this page shows the current version, and continued use of the site means you accept it."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Can the tool remove an AI label a platform added to my image?",
+      "answer": "No. Labels a platform applies to published images, and invisible watermarks, are not file metadata; they live on the platform's copy. This tool cleans the metadata inside your own file and cannot change what another service displays."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Terms of Use — Remove AI Label",
+    "author": {
+      "@type": "Organization",
+      "name": "Remove AI Label"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Remove AI Label",
+      "url": "https://remove-ai-label.net/"
+    }
+  }
+}
