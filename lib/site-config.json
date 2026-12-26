@@ -864,6 +864,7 @@
   ],
   "footerNote": "Remove AI Label is an independent site, not affiliated with Instagram, TikTok, Etsy, Adobe, C2PA or any platform that labels images. Estimates and audit output are informational, not legal or compliance advice.",
   "attribution": false,
+  "contactEmail": "hello@remove-ai-label.net",
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
