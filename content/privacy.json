@@ -38,7 +38,21 @@
     {
       "id": "messages",
       "title": "Messages you send us",
-      "body": "When you write through the contact form, we keep your message and reply-to address only to answer you, and delete them on request. Ask us to delete your data through the same form and we will confirm once it is done."
+      "body": "When you write through the contact form, we keep your message and reply-to address only to answer you, and delete them on request. Ask us to delete your data through the same form and we will confirm once it is done.",
+      "items": [
+        {
+          "title": "What we keep",
+          "body": "Your message and its reply-to address, kept only long enough to read it and answer."
+        },
+        {
+          "title": "What we never keep",
+          "body": "Your photos, filenames or tool results — the tool runs in your browser and nothing about your files reaches the server."
+        },
+        {
+          "title": "Deletion on request",
+          "body": "Ask through the same form and we delete the message thread; say so in the first line and we confirm once it is done."
+        }
+      ]
     },
     {
       "id": "cookies",

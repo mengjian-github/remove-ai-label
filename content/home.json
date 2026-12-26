@@ -2,7 +2,7 @@
   "title": "Remove AI Label — Clean AI Tags from Your Photos in Your Browser",
   "description": "Remove AI Label checks the AI tags and metadata in your photos, cleans the fields you choose, and rescans the export — free, anonymous, and entirely in your browser.",
   "h1": "Remove AI Label",
-  "heroText": "Drop in a photo you own and see exactly what AI labels and metadata it carries: EXIF GPS, XMP tags, IPTC source fields, PNG text chunks and C2PA Content Credentials. You choose which fields to clean, export a fresh file, and the tool rescans the actual bytes to show what remains. Everything runs as browser local processing: your images never leave this device, there is no sign-up, and JPG, PNG and WebP work free for single photos and small batches. Your files, filenames and metadata are not part of any telemetry — see the [privacy policy](/privacy/) for how the site handles data.",
+  "heroText": "Drop in a photo you own and see every AI label and metadata tag it carries, each one listed in the audit below. You choose which fields to clean, export a fresh file, and the tool rescans the actual bytes to show what remains. Everything runs as browser local processing: your images never leave this device, there is no sign-up, and JPG, PNG and WebP work free for single photos and small batches. Your files, filenames and metadata are not part of any telemetry — see the [privacy policy](/privacy/) for how the site handles data.",
   "ctas": [
     {
       "label": "Clean a photo now",
@@ -27,7 +27,7 @@
         },
         {
           "title": "Read the audit",
-          "body": "The tool lists every tag it found as evidence with its source field, and marks what it cannot confirm as unknown. It reads EXIF GPS, XMP tags and IPTC metadata, PNG text chunks, and whether Content Credentials are present. It never guesses who made the image."
+          "body": "The tool lists every tag it found as evidence with its source field, and marks what it cannot confirm as unknown. It never guesses who made the image."
         },
         {
           "title": "Choose what to clean",
@@ -46,7 +46,7 @@
     {
       "id": "what-the-tool-reads",
       "title": "What the audit reads",
-      "body": "One pass covers the places an AI label or a privacy leak actually lives in a file.",
+      "body": "One pass covers the places Remove AI Label knows an AI label or a privacy leak actually lives in a file.",
       "items": [
         {
           "title": "EXIF GPS and capture data",
@@ -69,7 +69,25 @@
     {
       "id": "boundary-disclosure",
       "title": "What this tool does not do",
-      "body": "Honest boundaries, stated up front. This is a file-level metadata tool: it edits the tags stored inside your own files. It cannot remove a label a platform already applied to your post, and it cannot detect or remove invisible watermarks or pixel-level AI fingerprints. Platforms such as Instagram apply AI info labels from their own detection and required disclosures, not only from your file's tags — their [transparency pages explain the rules](https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media). It is also not an AI detector: the audit reports evidence and unknowns, never a verdict on authorship. And because Content Credentials are a signed provenance record under the [C2PA Content Credentials specification](https://c2pa.org/specifications), removing one breaks its signature — a real consequence the tool warns you about instead of hiding. If your photos are falsely labeled, cleaning false source tags before you publish is the legitimate use; evading a required disclosure is not, and this site will not sell that."
+      "body": "Honest boundaries, stated up front. This is a file-level metadata tool: it edits the tags stored inside your own files. Four limits matter, and each is stated here rather than buried in an FAQ.",
+      "items": [
+        {
+          "title": "It cannot remove a label a platform already applied.",
+          "body": "Platforms such as Instagram apply AI info labels from their own detection and required disclosures, not only from your file's tags — their [transparency pages explain the rules](https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media)."
+        },
+        {
+          "title": "It is not a watermark or AI-fingerprint remover.",
+          "body": "It cannot detect or remove invisible watermarks or pixel-level AI fingerprints; the audit reports evidence and unknowns, never a verdict on authorship."
+        },
+        {
+          "title": "Cleaning Content Credentials breaks their signature.",
+          "body": "Content Credentials are a signed provenance record under the [C2PA Content Credentials specification](https://c2pa.org/specifications); removing one invalidates it — a real consequence the tool warns you about instead of hiding."
+        },
+        {
+          "title": "The legitimate use is correcting false tags, not evading disclosure.",
+          "body": "If your photos are falsely labeled, cleaning false source tags before you publish is the legitimate use; evading a required disclosure is not, and this site will not sell that."
+        }
+      ]
     },
     {
       "id": "faq",

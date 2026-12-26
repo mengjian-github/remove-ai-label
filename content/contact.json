@@ -42,7 +42,21 @@
     {
       "id": "before-sending",
       "title": "Before you send",
-      "body": "Many questions about how the tool works, its limits and error messages are answered on the support page. Refund requests follow the refund policy and reach us faster with your receipt date included."
+      "body": "",
+      "items": [
+        {
+          "title": "Tool questions first",
+          "body": "How the tool works, its limits and error messages are answered on the [support page](/support/)."
+        },
+        {
+          "title": "Refund requests",
+          "body": "They follow the [refund policy](/refund/) and reach us faster with your receipt date included."
+        },
+        {
+          "title": "Bug reports",
+          "body": "Tell us the browser, the file format and what the audit reported, and paste the result if you can."
+        }
+      ]
     }
   ],
   "schema": {
