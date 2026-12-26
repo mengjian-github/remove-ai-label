@@ -63,7 +63,7 @@ export function accountOf(body: unknown): { user: AccountUser; plan: string; sub
 
 function signedOutOptions(): Promise<Account> {
   const unavailable: Account = { status: "signed-out", signInReady: false, configUnavailable: true };
-  return fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" })
+  return fetch("/api/auth/config", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(4000) })
     .then((response) => response.ok ? response.json() : null).then((body): Account => {
       const signInReady = body?.sign_in_ready === true;
       const email = body?.email_link_ready === true;
@@ -78,7 +78,7 @@ async function readAccount(): Promise<void> {
   const readiness = signedOutOptions();
   if (hasSessionHint()) {
     try {
-      const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store" });
+      const response = await fetch("/api/auth/me", { credentials: "same-origin", headers: { accept: "application/json" }, cache: "no-store", signal: AbortSignal.timeout(4000) });
       const signedIn = response.ok ? accountOf(await response.json().catch(() => null)) : null;
       if (signedIn) { publish({ status: "signed-in", ...signedIn }); return; }
       if (response.status === 401) clearSessionHint();
@@ -100,7 +100,7 @@ export function refreshAccount(): Promise<void> {
 
 /** Ends the session: the Worker clears its cookies, the header shows Sign in again at once. The fetch marker keeps the JSON answer — this is a button that fetches, never a bare link to the API. */
 export async function signOut(): Promise<void> {
-  await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" } }).then((response) => response.body?.cancel()).catch(() => undefined);
+  await fetch("/api/auth/logout", { method: "POST", credentials: "same-origin", headers: { "x-requested-with": "fetch" }, signal: AbortSignal.timeout(5000) }).then((response) => response.body?.cancel()).catch(() => undefined);
   clearSessionHint();
   publish(await signedOutOptions());
 }
