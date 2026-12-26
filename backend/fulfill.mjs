@@ -49,7 +49,7 @@ export async function fulfillStripeEvent(event, env) {
     } else if (obj?.mode === "subscription") {
       const subId = typeof obj.subscription === "string" ? obj.subscription : obj.subscription?.id;
       const tierId = metadata.shipsite_tier_id || metadata.plan || "";
-      const buyer = metadata.buyer_user_sub || obj?.customer_details?.email || "";
+      const buyer = metadata.buyer_user_id || metadata.buyer_user_sub || obj?.customer_details?.email || "";
       const priceCents = Number(first(metadata.price_cents, obj?.amount_total, obj?.amount_subtotal) || 0);
       const currency = String(obj?.currency || metadata.currency || "usd").toLowerCase();
       if (!subId || !tierId || !buyer || !Number.isFinite(priceCents) || priceCents <= 0) {
@@ -139,13 +139,14 @@ export async function fulfillStripeEvent(event, env) {
     // The refund id is the idempotency key, so retries never double-revoke.
     const refundId = String(obj?.latest_refund || obj?.refunds?.data?.[0]?.id || "");
     const chargeId = String(obj?.id || "");
-    const session = chargeId
-      ? await env.DB.prepare("SELECT * FROM orders WHERE stripe_session_id=? OR id=? OR stripe_customer_id=?")
-        .bind(chargeId, chargeId, chargeId).first()
+    const metaOrderId = String(obj?.metadata?.order_id || "");
+    const session = (chargeId || metaOrderId)
+      ? await env.DB.prepare("SELECT * FROM orders WHERE id=? OR stripe_session_id=? OR id=? OR stripe_customer_id=?")
+        .bind(metaOrderId || chargeId, chargeId, chargeId, chargeId).first()
       : null;
     if (!session) return { received: true }; // unrelated charge: acknowledge, no side effects
     const buyer = session.user_id || "";
-    if (!buyer) return { received: true };
+    if (!buyer || !refundId) return { received: true };
     result = await shipEntitlement(env, {
       orderId: session.id, buyerUserId: buyer, tierId: session.tier_id || "", priceId: session.price_id || "",
       amountUsd: Number(session.amount_paid_usd || session.amount_usd || 0), currency: String(session.currency || "usd"),
