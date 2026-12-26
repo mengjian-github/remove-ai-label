@@ -77,6 +77,7 @@ export default function PricingPage({
       <Section
         id="pricing-head"
         level={1}
+        className="rm-display-title"
         title={copy.h1}
         lead={copy.heroText}
         aside={
