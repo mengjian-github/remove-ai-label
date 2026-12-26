@@ -1,8 +1,7 @@
-import { CopyText } from "@/components/native/SectionParts";
 "use client";
 
 import { Section, inline } from "@/components/Layout";
-import { CopySection, PageClosing } from "./SectionParts";
+import { CopySection, CopyText, PageClosing } from "./SectionParts";
 import { resolveHref, type PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { MAX_FILE_BYTES, fmtBytes } from "./photoMeta";
