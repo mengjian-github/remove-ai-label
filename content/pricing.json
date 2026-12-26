@@ -130,7 +130,7 @@
     },
     {
       "question": "How do yearly plans renew?",
-      "answer": "Pro yearly renews at $100 and Studio yearly at $200, every 12 months from your purchase date. Cancel through the contact form before the renewal date to stop the next charge."
+      "answer": "Yearly plans renew every 12 months from your purchase date at the yearly price shown on each plan card. Cancel through the contact form before the renewal date to stop the next charge."
     },
     {
       "question": "Does the free cleaner stay free?",
@@ -189,7 +189,7 @@
             "name": "How do yearly plans renew?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Pro yearly renews at $100 and Studio yearly at $200, every 12 months from your purchase date. Cancel through the contact form before the renewal date to stop the next charge."
+              "text": "Yearly plans renew every 12 months from your purchase date at the yearly price shown on each plan card. Cancel through the contact form before the renewal date to stop the next charge."
             }
           },
           {
