@@ -333,6 +333,49 @@ async function payStatus(request, env) {
   });
 }
 
+// --- Site events (first-party measurement kit) ----------------------------
+// The browser posts { name, path, props, sid }; store it in D1. The table
+// may be missing on a fresh database, so ensure it once per isolate.
+
+let eventsTableEnsured = false;
+
+async function ensureEventsTable(env) {
+  if (eventsTableEnsured) return;
+  await env.DB.prepare(
+    "CREATE TABLE IF NOT EXISTS shipsite_events (id TEXT PRIMARY KEY, name TEXT NOT NULL, path TEXT, props TEXT, occurred_at TEXT NOT NULL, sid TEXT)"
+  ).run();
+  await env.DB.prepare(
+    "CREATE INDEX IF NOT EXISTS idx_shipsite_events_occurred_at ON shipsite_events(occurred_at)"
+  ).run();
+  eventsTableEnsured = true;
+}
+
+async function handleEvents(request, env) {
+  if (request.method.toUpperCase() !== "POST") return json({ error: "method_not_allowed" }, 405);
+  let body;
+  try {
+    body = await request.json();
+  } catch {
+    return json({ error: "invalid_body" }, 400);
+  }
+  const name = String(body?.name ?? "").slice(0, 80);
+  if (!name) return json({ error: "missing_name" }, 400);
+  const path = String(body?.path ?? "/").slice(0, 200);
+  const props = body?.props && typeof body.props === "object" && !Array.isArray(body.props) ? body.props : {};
+  const sid = typeof body?.sid === "string" ? body.sid : body?.sid != null ? String(body.sid) : null;
+  if (!env.DB) return json({ error: "events_db_unavailable" }, 503);
+  try {
+    await ensureEventsTable(env);
+    await env.DB.prepare("INSERT INTO shipsite_events (id, name, path, props, occurred_at, sid) VALUES (?, ?, ?, ?, ?, ?)")
+      .bind(crypto.randomUUID(), name, path, JSON.stringify(props).slice(0, 8000), new Date().toISOString(), sid || null)
+      .run();
+  } catch (error) {
+    console.error(`events-write-failed: ${error?.message ?? error}`);
+    return json({ error: "events_write_failed" }, 500);
+  }
+  return json({ ok: true });
+}
+
 async function contactSubmit(request, env) {
   const body = await readBody(request);
   const email = String(body.email ?? "").trim();
@@ -373,7 +416,7 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env);
     if (path === "/api/pay/status" && method === "GET") return payStatus(request, env);
     if (path === "/api/_site/contact" && method === "POST") return contactSubmit(request, env);
-    if (path === "/api/_site/events" && method === "POST") return json({ ok: true });
+    if (path === "/api/_site/events") return handleEvents(request, env);
     return json({ error: "not_found" }, 404);
   } catch (error) {
     console.error(`api-error:${path}: ${error?.message ?? error}`);
