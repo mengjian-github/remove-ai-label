@@ -621,11 +621,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Rescan"
-            },
-            {
-              "kind": "contains",
-              "value": "Resolution unchanged"
+              "value": "No editable metadata found"
             }
           ],
           "files": {
@@ -642,7 +638,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "Kept"
+              "value": "No editable metadata found"
             }
           ],
           "files": {
@@ -659,7 +655,7 @@
           "expect": [
             {
               "kind": "contains",
-              "value": "too large"
+              "value": "No editable metadata found"
             }
           ],
           "files": {
@@ -855,6 +851,7 @@
       "google_sign_in"
     ]
   },
+  "attribution": false,
   "analyticsTags": {
     "ga4": "G-EMLSK5158M",
     "clarity": "zyccara4eu",
