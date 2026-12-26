@@ -1,0 +1,93 @@
+{
+  "title": "Remove GPS EXIF Metadata for Privacy Before Sharing",
+  "description": "Strip EXIF GPS location fields before sharing, keep quality, orientation and credits, then rescan the export in your browser to prove GPS is gone.",
+  "h1": "How to Remove GPS EXIF Metadata Before Sharing a Photo",
+  "heroText": "Location data does not need to be visible in a photo for it to travel with the file. Inspect the fields, select only location, export a new copy, and rescan that copy before publishing. You can run every step in the [browser-based cleaner](/).",
+  "ctas": [
+    {
+      "label": "Inspect and clean a photo",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": "Short answer: remove the location fields, then check the exported file",
+      "body": "EXIF GPS metadata is location information written into a photo file by a camera, phone, or editing workflow. It commonly centers on latitude and longitude, and can also include related capture fields such as altitude, GPS timestamp, speed, or direction. A field's presence tells you what the file reports; it does not tell you who made the image or prove that the location is accurate. Someone can edit metadata, move an image between devices, or export it without the original camera settings.\n\nIn a JPG, EXIF data is normally carried in a metadata segment inside the file, separate from the compressed picture pixels. Other formats the audit reads have their own containers for metadata, so removing location is not simply a matter of finding a line called “GPS” in a text editor. Renaming a file, changing its extension, or hiding its details panel does not establish that the underlying fields are absent.\n\nThe dependable method is field-level rather than blanket deletion. Use [Remove AI Label](/) to inspect the original, choose only the location fields you want to remove, and export a new image. Then rescan the exported bytes. This is the safest way to remove GPS location from photo metadata while still deciding deliberately what remains. It also lets you strip EXIF location before sharing without treating camera credits, orientation, and unrelated fields as collateral damage.",
+      "items": [
+        {
+          "title": "What you are removing",
+          "body": "Location coordinates and the related GPS capture fields you explicitly select. You are not making a judgment about how the picture was created."
+        },
+        {
+          "title": "Where it hides",
+          "body": "Inside metadata structures carried by JPG, PNG, and WebP files. A clean-looking preview or a detail panel with some rows hidden is not a byte-level inspection."
+        },
+        {
+          "title": "What proves the result",
+          "body": "A fresh audit of the file you actually intend to publish, with its remaining-field list compared against the original report."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: tag the sample, remove location, and rescan",
+      "body": "Use the built-in tagged sample first so you can learn the sequence with a known starting point. Your own photo can then follow the same editable checklist. The important difference is not whether a checkbox looked correct on screen; it is whether the selected fields disappear from a report generated from the new file's bytes.\n\n**Input:** open the built-in tagged sample in the working tool and let the audit finish. The initial report is your baseline. Find the location group and note which GPS fields it contains. Do not assume that every field listed in an EXIF specification is present in this particular sample. Also inspect the attribution or creator fields separately so you can see what should survive your edit.\n\n**Selection:** tick only the location fields you intend to remove. Leave attribution fields selected for preservation rather than choosing a broad “remove everything” action. If the sample also contains device or descriptive fields, make a conscious decision about them, but do not mix that decision into this location-only test. A narrow selection makes the before-and-after comparison easy to read.\n\n**Export and verification output:** save the new copy and immediately run it through the audit as a fresh input. Compare the reports side by side. The expected checked difference is:\n\n| Report area | Original sample | Rescanned export |\n| --- | --- | --- |\n| Selected location fields | Reported by the audit | Not reported in the export's field list |\n| Unselected fields | Reported in their original groups | Reviewed individually; retained fields still appear |\n| Attribution fields left untouched | Present in the baseline | Present after export when preserved by the selection |\n| Image preview | Original dimensions and framing | Same framing, with orientation handled by the export |\n\nThe final row in the interface is only a summary. The stronger evidence is the rescanned list: a field cannot be marked merely “removed in the interface” while surviving in the bytes you download. If a location entry still appears in the rescan report, treat the export as unfinished rather than explaining away the result.\n\n**Try an editable variation:** run the sample again and change only one decision. Instead of preserving every non-location field, select one additional field whose purpose you understand, then export under a different filename. Compare both exports against the same baseline. This shows why a paired report is more useful than a generic claim that a cleaner “removes EXIF”: you can see which change belongs to which selection.\n\n**Troubleshooting a mismatch:** if GPS still appears after export, confirm that you rescanned the downloaded file and not the original tab or original sample. Check that the entry you see is a location field and not a similarly named descriptive field, and review whether another metadata container in the same format reports location separately. If you cannot tell what a field means, leave it out of a blanket cleanup decision and inspect its label and group before trying again.",
+      "items": [
+        {
+          "title": "Before: a baseline you can cite",
+          "body": "Keep the original audit report open while you work. Record the exact field names and groups it reports instead of relying on memory after the selection screen changes."
+        },
+        {
+          "title": "After: evidence from new bytes",
+          "body": "The rescan must be an audit of the exported file. Do not use the pre-export checklist, the original report, or the file's preview as the verification step."
+        },
+        {
+          "title": "The gap to avoid",
+          "body": "“Removed” in an interface describes an instruction or a preview state. “Absent” in a rescanned file describes the artifact you can actually attach, upload, or send."
+        }
+      ]
+    },
+    {
+      "id": "preservation",
+      "title": "Keep orientation, camera credits, and image quality intact",
+      "body": "A privacy edit should not quietly turn into an attribution edit. Attribution and source fields are kept by default, which is why selective cleaning matters more than a one-click wipe. You can still remove a credit you deliberately choose to remove; the default simply prevents an unrelated privacy task from deleting it for you.\n\nThe export preserves resolution, orientation, color, and transparency. Orientation deserves special attention because a portrait image can look correct in one viewer and sideways in another if its orientation information is mishandled. Check the exported preview at the dimensions you expect, and inspect the orientation-related report entry if the original used one. Transparency is relevant when you export a PNG or WebP with an alpha channel: a dark or light checkerboard background should not suddenly appear inside formerly transparent areas.\n\nQuality is best evaluated by checking the file properties and viewing the export at normal size and close up, not by assuming that a smaller byte size means damage or that a larger one proves improvement. Metadata removal itself is not a reason to accept a smaller pixel grid, a changed crop, or altered colors. Compare the original and export with the same viewer settings.\n\nYour original file stays untouched on the device. The cleaner writes a new copy for you to keep, name, and publish. Keep the original as your source archive, give the cleaned copy a filename you will recognize later, and upload only that copy. This avoids the common publishing mistake of doing a careful cleanup and then attaching the file from the camera-import folder instead.",
+      "items": [
+        {
+          "title": "Attribution check",
+          "body": "Before exporting, review creator, copyright, and credit-like entries in the report. Preservation by default is helpful, but your selection is still worth reading."
+        },
+        {
+          "title": "Visual check",
+          "body": "Confirm the portrait or landscape orientation, framing, colors, and any transparent regions in the exported preview before you publish it."
+        }
+      ]
+    },
+    {
+      "id": "format-differences",
+      "title": "JPG, PNG, and WebP do not store location in the same place",
+      "body": "The three formats can carry overlapping kinds of information, but they package it differently. Use each sample's audit report as the authority for what is present in that file. A format specification tells you where a field type *can* live; it does not prove that your particular export contains it.\n\n**JPG:** location is usually discussed in terms of EXIF fields, and EXIF is commonly stored in the JPG's APP1 metadata segment. Related descriptive metadata may also be available to the audit. When you inspect a JPG, distinguish GPS fields from make, model, lens, and capture-time fields. Those latter entries can be sensitive too, but they are not location coordinates and should not be silently lumped into your GPS-only selection.\n\n**PNG:** text metadata can live in PNG text chunks, including compressed or internationalized text forms. EXIF data can also be carried in a PNG through its dedicated metadata chunk. That means a PNG with no obvious EXIF GPS entry is not automatically free of location-like text: a caption, description, or software-written text field could mention a place. Read the audit's text and descriptive groups as well as its EXIF group. Conversely, do not claim that a text chunk proves GPS exists when the report only shows an unrelated caption.\n\n**WebP:** metadata is carried in chunks within the WebP container. EXIF and XMP are the structures to look for when auditing location and descriptive fields. Because WebP is also used for transparency and modern image delivery, check both the metadata report and the exported transparency after cleaning. Do not infer a WebP result from a JPG result merely because you selected the same labels.\n\nTo verify these differences rather than repeat generic advice, run equivalent tests on your own tagged JPG, PNG, and WebP fixtures. For each format, save three things: the original field report, the list of selected fields, and the report from the exported bytes. Then compare group by group. If the location group disappears in JPG but a place name remains in a PNG text field, the two reports have explained something useful: you removed structured coordinates, not every possible textual reference to a place.",
+      "items": [
+        {
+          "title": "A format-specific verification note",
+          "body": "For JPG, check the EXIF location entries. For PNG, check both EXIF and text-bearing entries. For WebP, check the metadata groups reported for that container and confirm transparency separately."
+        },
+        {
+          "title": "What an absent entry means",
+          "body": "If a field never appeared in the original audit, its absence after export is not evidence that cleaning removed it. Use only fields present in the baseline to measure a removal."
+        }
+      ]
+    },
+    {
+      "id": "limits-and-scope",
+      "title": "What removing GPS hides — and what it cannot undo",
+      "body": "Removing GPS fields strips location information from the exported file's metadata bytes. It does not erase location from the world depicted in the image. A street sign, landmark, house number, license plate, reflection, or recognizable interior can still identify a place to a person looking at the pixels. If that matters for your situation, crop, retouch, or choose a different image; metadata cleaning alone cannot solve it.\n\nFile-level cleaning also cannot remove a visible label or badge that a platform has already applied to a post, nor can it rewrite copies you already shared, sent to a client, uploaded to a gallery, or placed in another person's inbox. If a platform generated its own location tag from earlier data, changing a later export does not retroactively edit that platform record. You would need to manage that copy or post through the platform's own controls.\n\nThe same boundary applies to screenshots and derived copies. A screenshot normally has its own file metadata and image pixels, so it should be audited as a separate file rather than assumed to inherit or lose fields according to what happened to its source. Re-exporting an image from another app can also write a new metadata set. Audit the exact artifact at the end of your publishing workflow, after resizing or editing steps that you intend to keep.\n\nFinally, treat every reported field as evidence about the file, never as an authorship judgment. A GPS tag can be copied, altered, or inherited by software; its absence can result from many kinds of export. None of those observations proves that a person took the photo, proves who edited it, or establishes whether AI was involved. The audit's job is narrower and more useful: show you what is readable in the bytes and help you change what you choose."
+    },
+    {
+      "id": "working-path",
+      "title": "The complete working path, locally in your browser",
+      "body": "The full inspect → select → export → rescan job runs locally in your browser. Load the [photo metadata cleaner](/), drop in the built-in tagged sample or one of your own JPG, PNG, or WebP files, and read the baseline report before touching any checkboxes. Select the location entries you want gone, review the attribution fields you intend to keep, and export a new copy. Download it, then feed that download back into the audit as a new input.\n\nFinish with a short publishing checklist: the rescan was performed on the downloaded export; every location field from your selection is absent from its report; any remaining location-like text has been read and accepted deliberately; attribution you wanted is still present; orientation, resolution, color, and transparency look right; and you are about to upload the cleaned filename rather than the original.\n\nPhotos never leave the device during this workflow, and no account is needed for the core single-image and small-batch work. For the reasons behind that design and the boundaries of local handling, read [the privacy page](/privacy/). When you are ready to make the change rather than only read about it, return to the [working tool](/) and run the sample through the rescan once — seeing an original GPS group paired with an export report where that group is gone makes the verification habit stick."
+    }
+  ]
+}

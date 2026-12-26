@@ -237,6 +237,17 @@
       "copyContractRef": "copy:86c9281068d1547b790418d308b69dad200ebafdd770c3712a20f1e2867ec447",
       "verdict": "not_applicable",
       "lastModified": "2026-12-23"
+    },
+    {
+      "path": "/guides/metadata-privacy/",
+      "contentKey": "guides-metadata-privacy",
+      "role": "guide",
+      "title": "Remove GPS EXIF Metadata for Privacy Before Sharing",
+      "description": "Strip EXIF GPS location fields before sharing, keep quality, orientation and credits, then rescan the export in your browser to prove GPS is gone.",
+      "index": true,
+      "navLabel": "Metadata privacy guide",
+      "lastModified": "2026-12-26",
+      "canonical": "/guides/metadata-privacy/"
     }
   ],
   "nav": [
@@ -247,6 +258,10 @@
     {
       "label": "Pricing",
       "href": "/pricing/"
+    },
+    {
+      "label": "Metadata privacy guide",
+      "href": "/guides/metadata-privacy/"
     },
     {
       "label": "Support",
@@ -805,6 +820,10 @@
         {
           "label": "Pricing",
           "href": "/pricing/"
+        },
+        {
+          "label": "Metadata privacy guide",
+          "href": "/guides/metadata-privacy/"
         }
       ]
     },

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import SiteChrome from "@/components/site/SiteChrome";
 import PolicyPage from "@/components/native/PolicyPage";
+import { Section, inline } from "@/components/Layout";
 import { policyCopy } from "@/lib/content";
 
 const copy = policyCopy("privacy");
@@ -26,6 +27,13 @@ export default function Page() {
         sections={copy.sections}
         faq={copy.faq}
         activePath={activePath}
+      />
+      <Section
+        id="related-guides"
+        title="Related guide"
+        lead={inline(
+          "Photos often carry GPS location in their EXIF metadata. [Read how to remove GPS EXIF metadata before sharing a photo](/guides/metadata-privacy/), then rescan the export to prove the location fields are gone.",
+        )}
       />
     </SiteChrome>
   );

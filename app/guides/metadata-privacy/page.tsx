@@ -1,0 +1,32 @@
+import type { Metadata } from "next";
+import SiteChrome from "@/components/site/SiteChrome";
+import GuidesMetadataPrivacyPage from "@/components/native/GuidesMetadataPrivacyPage";
+import { Section, inline } from "@/components/Layout";
+import { loadPageContent } from "@/lib/content-loader";
+
+const activePath = "/guides/metadata-privacy/";
+
+export async function generateMetadata(): Promise<Metadata> {
+  const copy = await loadPageContent("guides-metadata-privacy");
+  return {
+    title: copy.title,
+    description: copy.description,
+    alternates: { canonical: activePath },
+  };
+}
+
+export default async function Page() {
+  const copy = await loadPageContent("guides-metadata-privacy");
+  return (
+    <SiteChrome activePath={activePath} description={copy.description}>
+      <GuidesMetadataPrivacyPage copy={copy} activePath={activePath} />
+      <Section
+        id="related-pages"
+        title="Related page"
+        lead={inline(
+          "How this site handles the files you run here is set out in the [privacy policy](/privacy/).",
+        )}
+      />
+    </SiteChrome>
+  );
+}
