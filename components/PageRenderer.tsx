@@ -270,7 +270,6 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
   // else about the composition contract changes per locale.
   const renderConfig = locale ? { ...config, nav: localeNav(locale), navGroups: localeNavGroups(locale), navMore: localeNavMore(locale) } : config;
   const preview = isPreviewDeployment();
-  const deployedVersionId = process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned";
   // No analytics, ads, sign-in or checkout script, preview notice or skip
   // link is stamped here (owner 2026-11-20): the site's own code adds each
   // with the owner's connected accounts (.shipsite/plan/owner-accounts.md),
@@ -389,8 +388,7 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
         {/* charset, viewport, title and description come from Next metadata
             (generateMetadata, same fallback chain as pageTitle/pageDescription);
             emitting them here too doubled every one of them (2026-10-10). */}
-        <meta name="shipsite-version" content={deployedVersionId} />
-        {isHome && typeof config.googleSiteVerification === "string" && /^[A-Za-z0-9_-]{8,200}$/.test(config.googleSiteVerification)
+            {isHome && typeof config.googleSiteVerification === "string" && /^[A-Za-z0-9_-]{8,200}$/.test(config.googleSiteVerification)
           ? <meta name="google-site-verification" content={config.googleSiteVerification} />
           : null}
         <link rel="canonical" href={canonical} />

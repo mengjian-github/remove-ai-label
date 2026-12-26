@@ -856,6 +856,9 @@
     ]
   },
   "analyticsTags": {
+    "ga4": "G-EMLSK5158M",
+    "clarity": "zyccara4eu",
+    "gtm": "GTM-5ZGC5CTX",
     "plausible": {
       "src": "https://plausible.shipsolo.io/js/script.js",
       "domain": "remove-ai-label.net"

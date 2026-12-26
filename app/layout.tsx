@@ -15,6 +15,12 @@ export const metadata: Metadata = {
   title: { default: "%s", template: "%s | Remove AI Label" },
   openGraph: { type: "website", siteName: "Remove AI Label", url: siteUrl },
   twitter: { card: "summary_large_image" },
+  // The version stamp the PageRenderer used to emit in its own head: the
+  // native entry pages (app/page.tsx and friends) render inside SiteChrome
+  // without PageRenderer, so the marker lives here where every route gets it.
+  other: {
+    "shipsite-version": process.env.NEXT_PUBLIC_SHIPSITE_VERSION_ID ?? "unversioned",
+  },
 };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
