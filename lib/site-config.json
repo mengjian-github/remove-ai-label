@@ -841,6 +841,15 @@
       ]
     },
     {
+      "title": "Account",
+      "links": [
+        {
+          "label": "Manage or cancel subscription",
+          "href": "/api/pay/portal"
+        }
+      ]
+    },
+    {
       "title": "Legal",
       "links": [
         {

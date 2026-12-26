@@ -39,7 +39,7 @@ const MONTHLY_TIERS: Tier[] = [
       "Saved presets for repeat jobs",
       "Before and after reports",
     ],
-    product: "pro-monthly",
+    product: "pro",
   },
   {
     name: "Studio",
@@ -52,7 +52,7 @@ const MONTHLY_TIERS: Tier[] = [
       "Saved presets and batch history",
       "Priority support",
     ],
-    product: "studio-monthly",
+    product: "studio",
   },
 ];
 
@@ -63,7 +63,7 @@ const ANNUAL_TIERS: Tier[] = [
     period: "per year",
     note: "Two months free against monthly billing.",
     includes: MONTHLY_TIERS[1].includes,
-    product: "pro-yearly",
+    product: "pro-annual",
   },
   {
     name: "Studio",
@@ -71,7 +71,7 @@ const ANNUAL_TIERS: Tier[] = [
     period: "per year",
     note: "Two months free against monthly billing.",
     includes: MONTHLY_TIERS[2].includes,
-    product: "studio-yearly",
+    product: "studio-annual",
   },
 ];
 
@@ -178,6 +178,12 @@ export default function PricingPage({
             </div>
           ))}
         </Plans>
+        <p className="rm-note">
+          <a href="/api/pay/portal" data-shipsite-billing-portal>
+            Manage or cancel subscription
+          </a>{" "}
+          — opens the Stripe billing portal for your Pro or Studio plan.
+        </p>
       </Section>
 
       {sections
