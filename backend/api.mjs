@@ -4,6 +4,11 @@
 // reaches this Worker: the tool runs entirely in the visitor's browser.
 
 export const TIERS = {
+  pro: { tier: "pro", period: "monthly", amount: 10 },
+  "pro-annual": { tier: "pro", period: "yearly", amount: 100 },
+  studio: { tier: "studio", period: "monthly", amount: 20 },
+  "studio-annual": { tier: "studio", period: "yearly", amount: 200 },
+  // Aliases kept for older links and metadata already in the wild.
   "pro-monthly": { tier: "pro", period: "monthly", amount: 10 },
   "pro-yearly": { tier: "pro", period: "yearly", amount: 100 },
   "studio-monthly": { tier: "studio", period: "monthly", amount: 20 },
@@ -18,11 +23,38 @@ export const LIMITS = {
 };
 
 const STRIPE_PRICE_VAR = {
+  pro: "STRIPE_PRICE_PRO_MONTHLY",
+  "pro-annual": "STRIPE_PRICE_PRO_YEARLY",
+  studio: "STRIPE_PRICE_STUDIO_MONTHLY",
+  "studio-annual": "STRIPE_PRICE_STUDIO_YEARLY",
   "pro-monthly": "STRIPE_PRICE_PRO_MONTHLY",
   "pro-yearly": "STRIPE_PRICE_PRO_YEARLY",
   "studio-monthly": "STRIPE_PRICE_STUDIO_MONTHLY",
   "studio-yearly": "STRIPE_PRICE_STUDIO_YEARLY",
 };
+
+// A visitor's click opens these routes as a browser navigation; the site's own
+// fetch calls answer JSON. isBrowserNav tells the two apart.
+function isBrowserNav(request) {
+  return (
+    wantsHtml(request) ||
+    (request.headers.get("Sec-Fetch-Mode") ?? "") === "navigate"
+  );
+}
+
+function signInRedirect(request, returnTo) {
+  const url = `${originOf(request)}/api/auth/google/start?returnTo=${encodeURIComponent(returnTo)}`;
+  return new Response(null, { status: 302, headers: { Location: url, "Cache-Control": "no-store" } });
+}
+
+// A returnTo is safe when it is a local path: one leading slash, not "//".
+function safeReturnTo(value) {
+  if (typeof value !== "string") return null;
+  if (!value.startsWith("/") || value.startsWith("//") || value.includes("\\")) return null;
+  return value;
+}
+
+const OAUTH_RETURN_COOKIE = "shipsite_oauth_return";
 
 const SESSION_COOKIE = "shipsite_session";
 const SESSION_DAYS = 30;
@@ -196,6 +228,7 @@ async function googleStart(request, env) {
   }
   const state = await randomId("st");
   const redirectUri = `${originOf(request)}/api/auth/google/callback`;
+  const wanted = safeReturnTo(new URL(request.url).searchParams.get("returnTo"));
   const url = new URL("https://accounts.google.com/o/oauth2/v2/auth");
   url.searchParams.set("client_id", env.GOOGLE_CLIENT_ID);
   url.searchParams.set("redirect_uri", redirectUri);
@@ -205,6 +238,11 @@ async function googleStart(request, env) {
   url.searchParams.set("prompt", "select_account");
   if (env.DB) await env.DB.prepare("INSERT INTO auth_states (id, created_at) VALUES (?,?)").bind(state, Date.now()).run();
   const headers = { Location: url.toString(), "Cache-Control": "no-store" };
+  if (wanted) {
+    // Remember where the visitor was headed (checkout, portal) across the
+    // Google round trip; googleCallback reads and clears it.
+    headers["Set-Cookie"] = `shipsite_oauth_return=${encodeURIComponent(wanted)}; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=600`;
+  }
   return new Response(null, { status: 302, headers });
 }
 
@@ -236,15 +274,40 @@ async function googleCallback(request, env) {
   const info = await infoRes.json();
   if (!info.sub) return Response.redirect(`${home}?sign_in=google_sign_in_failed`, 302);
   const token = await insertSession(env, info.sub, info.email ?? null);
-  return new Response(null, { status: 302, headers: { Location: `${home}?signed_in=1`, "Set-Cookie": sessionCookie(token, SESSION_DAYS * 86400), "Cache-Control": "no-store" } });
+  // Carry the visitor back to where they were headed (e.g. checkout) across
+  // sign-in; the cookie was set on /api/auth/google/start.
+  let returnTo = null;
+  const cookies = request.headers.get("Cookie") ?? "";
+  const match = cookies.match(/(?:^|;\s*)shipsite_oauth_return=([^;]+)/);
+  if (match) {
+    try {
+      returnTo = safeReturnTo(decodeURIComponent(match[1]));
+    } catch {
+      returnTo = null;
+    }
+  }
+  const clearReturn = "shipsite_oauth_return=; Path=/; HttpOnly; Secure; SameSite=Lax; Max-Age=0";
+  const dest = `${originOf(request)}${returnTo ?? "/?signed_in=1"}`;
+  const headers = new Headers({
+    Location: dest,
+    "Cache-Control": "no-store",
+  });
+  headers.append("Set-Cookie", sessionCookie(token, SESSION_DAYS * 86400));
+  headers.append("Set-Cookie", clearReturn);
+  return new Response(null, { status: 302, headers });
 }
 
 async function payCheckout(request, env) {
   const user = await currentUser(request, env);
-  if (!user) return json({ error: "not_signed_in" }, 401);
   const key = stripeKey(env);
-  if (!key) return json({ error: "stripe_not_connected" }, 503);
   const tierId = new URL(request.url).searchParams.get("plan") ?? "pro-monthly";
+  if (!user) {
+    if (wantsHtml(request) || request.headers.get("Sec-Fetch-Mode") === "navigate") {
+      return Response.redirect(`${originOf(request)}/api/auth/google/start?returnTo=${encodeURIComponent(`/api/pay/checkout?plan=${tierId}`)}`, 302);
+    }
+    return json({ error: "not_signed_in" }, 401);
+  }
+  if (!key) return json({ error: "stripe_not_connected" }, 503);
   const def = TIERS[tierId];
   if (!def) return json({ error: "unknown_plan" }, 400);
   const priceVar = STRIPE_PRICE_VAR[tierId];
@@ -256,7 +319,7 @@ async function payCheckout(request, env) {
   // the checkout as a first-time-customer coupon: the charge is exactly what
   // the page states, then the full price renews.
   const introCoupon =
-    tierId === "pro-monthly" ? env.STRIPE_INTRO_PROMO_PRO_MONTHLY : undefined;
+    tierId === "pro" || tierId === "pro-monthly" ? env.STRIPE_INTRO_PROMO_PRO_MONTHLY : undefined;
   const session = await stripeApi(env, "checkout/sessions", {
     mode: "subscription",
     "line_items[0][price]": priceId,
@@ -282,6 +345,10 @@ async function payCheckout(request, env) {
   if (!session?.ok) return json({ error: "stripe_checkout_failed", detail: session?.data?.error?.message ?? "unknown" }, 502);
   await env.DB.prepare("INSERT INTO orders (id, user_id, tier_id, tier, status, stripe_session_id, amount_usd, currency, created_at) VALUES (?,?,?,?,?,?,?,?,?)")
     .bind(orderId, user.user_id, tierId, def.tier, "pending", session.data.id, def.amount, "usd", Date.now()).run();
+  if (wantsHtml(request) || request.headers.get("Sec-Fetch-Mode") === "navigate") {
+    // A browser click goes straight to Stripe's hosted checkout.
+    return Response.redirect(session.data.url, 302);
+  }
   return json({ location: session.data.url });
 }
 
@@ -360,16 +427,29 @@ async function payPlan(request, env) {
 
 async function payPortal(request, env) {
   const user = await currentUser(request, env);
-  if (!user) return json({ error: "not_signed_in" }, 401);
+  if (!user) {
+    if (wantsHtml(request) || request.headers.get("Sec-Fetch-Mode") === "navigate") {
+      return Response.redirect(`${originOf(request)}/api/auth/google/start?returnTo=${encodeURIComponent("/api/pay/portal")}`, 302);
+    }
+    return json({ error: "not_signed_in" }, 401);
+  }
   const key = stripeKey(env);
   if (!key) return json({ error: "stripe_not_connected" }, 503);
   const order = await env.DB.prepare("SELECT stripe_customer_id FROM orders WHERE user_id = ? AND stripe_customer_id IS NOT NULL ORDER BY created_at DESC LIMIT 1").bind(user.user_id).first();
-  if (!order?.stripe_customer_id) return json({ error: "no_subscription" }, 409);
+  if (!order?.stripe_customer_id) {
+    if (wantsHtml(request) || request.headers.get("Sec-Fetch-Mode") === "navigate") {
+      return Response.redirect(`${originOf(request)}/pricing/`, 302);
+    }
+    return json({ error: "no_subscription" }, 409);
+  }
   const portal = await stripeApi(env, "billing_portal/sessions", {
     customer: order.stripe_customer_id,
     return_url: `${originOf(request)}/pricing/`,
   });
   if (!portal?.ok) return json({ error: "stripe_portal_failed" }, 502);
+  if (wantsHtml(request) || request.headers.get("Sec-Fetch-Mode") === "navigate") {
+    return Response.redirect(portal.data.url, 302);
+  }
   return json({ location: portal.data.url });
 }
 

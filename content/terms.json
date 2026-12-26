@@ -38,7 +38,7 @@
     {
       "id": "paid-plans",
       "title": "Paid plans",
-      "body": "Subscriptions renew automatically at the price shown on the pricing page until cancelled. You can cancel anytime through the contact form; your plan then runs to the end of the paid period. Refunds follow the refund policy."
+      "body": "Subscriptions renew automatically at the price shown on the pricing page until cancelled. You can manage or cancel your subscription anytime yourself, via the \u201cManage or cancel subscription\u201d link on the pricing page (and in your account menu), which opens the Stripe billing portal. Your plan then runs to the end of the paid period. Refunds follow the refund policy."
     },
     {
       "id": "changes",
