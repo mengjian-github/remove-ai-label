@@ -1,0 +1,78 @@
+{
+  "title": "Support — Remove AI Label",
+  "description": "Help with Remove AI Label: what to check before writing to us, what to include in a support message, and what the tool cannot do.",
+  "h1": "Remove AI Label support",
+  "heroText": "",
+  "ctas": [
+    {
+      "label": "Write to support",
+      "href": "/contact/",
+      "primary": true
+    },
+    {
+      "label": "Open the tool",
+      "href": "/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "before-you-write",
+      "title": "Check these first",
+      "body": "Most reports we receive fall into one of the cases below, and each has a quick check that usually explains the result.",
+      "items": [
+        {
+          "title": "A file is rejected",
+          "body": "The tool accepts JPG, PNG and WebP. Animated images, corrupted files and files above the size limit are refused safely — try re-exporting the image first."
+        },
+        {
+          "title": "Tags reappear after cleaning",
+          "body": "Re-save or synchronise the file in another app and it may write exif data back. Run the tool again on the new file and read the after-scan."
+        },
+        {
+          "title": "Tag types you may see",
+          "body": "EXIF (camera and GPS data), XMP and iptc metadata (source and credit fields), and png text chunks on PNG files. The tool lists what it finds and what it removed."
+        },
+        {
+          "title": "A credit or signature disappeared",
+          "body": "Removing provenance fields can trigger signature invalidation of Content Credentials. The tool warns before optional removals and keeps your original file — always export a new copy, never overwrite."
+        }
+      ]
+    },
+    {
+      "id": "what-to-include",
+      "title": "What to include in a message",
+      "body": "So we can reproduce a problem, tell us the file type, the tags you expected to see or remove, and what the tool showed instead. For a plan or billing question, add the date of your receipt. Because processing is local to your browser, never send us the image itself unless we ask for it."
+    },
+    {
+      "id": "not-covered",
+      "title": "What we cannot help with",
+      "body": "We cannot remove labels or watermarks a platform applied to published images, restore metadata that has already been removed and overwritten, or give legal advice on disclosure rules. Requests on those topics get a short explanation, not a fix."
+    },
+    {
+      "id": "plans",
+      "title": "Plan questions",
+      "body": "If the paid plans are not working as described on the pricing page — a batch limit, a preset, a subscription — write through the contact form and we will correct it or refund per the refund policy."
+    }
+  ],
+  "faq": [
+    {
+      "question": "How fast do you reply?",
+      "answer": "We read every message and reply as soon as we can, usually within a few days. Billing and privacy requests are handled first."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Remove AI Label support",
+    "author": {
+      "@type": "Organization",
+      "name": "Remove AI Label"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "Remove AI Label",
+      "url": "https://remove-ai-label.net/"
+    }
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "title": "Remove AI Label — Clean AI Tags from Your Photos in Your Browser",
+  "description": "Remove AI Label checks the AI tags and metadata in your photos, cleans the fields you choose, and rescans the export — free, anonymous, and entirely in your browser.",
+  "h1": "Remove AI Label",
+  "heroText": "Drop in a photo you own and see exactly what AI labels and metadata it carries: EXIF GPS, XMP tags, IPTC source fields, PNG text chunks and C2PA Content Credentials. You choose which fields to clean, export a fresh file, and the tool rescans the actual bytes to show what remains. Everything runs as browser local processing: your images never leave this device, there is no sign-up, and JPG, PNG and WebP work free for single photos and small batches. Your files, filenames and metadata are not part of any telemetry — see the [privacy policy](/privacy/) for how the site handles data.",
+  "ctas": [
+    {
+      "label": "Clean a photo now",
+      "href": "/",
+      "primary": true
+    },
+    {
+      "label": "See Pro batch plans",
+      "href": "/pricing/",
+      "primary": false
+    }
+  ],
+  "sections": [
+    {
+      "id": "how-it-works",
+      "title": "How it works",
+      "body": "The whole job is one pass: inspect, choose, export, verify. Nothing is uploaded at any step, so it also works offline once the page has loaded.",
+      "steps": [
+        {
+          "title": "Drop your images",
+          "body": "Add one photo or a small batch in a single drop. JPG, PNG and WebP are accepted, and a built-in tagged sample is there if you want to see the audit before using your own files."
+        },
+        {
+          "title": "Read the audit",
+          "body": "The tool lists every tag it found as evidence with its source field, and marks what it cannot confirm as unknown. It reads EXIF GPS, XMP tags and IPTC metadata, PNG text chunks, and whether Content Credentials are present. It never guesses who made the image."
+        },
+        {
+          "title": "Choose what to clean",
+          "body": "Every field starts off. Attribution and provenance fields are kept by default, and the tool warns before any choice would strip a signature or a credit, so nothing you need is removed by accident."
+        },
+        {
+          "title": "Export a clean copy",
+          "body": "You get a new file, not an overwrite. The original stays on your device untouched, and resolution, orientation, color and transparency are preserved exactly."
+        },
+        {
+          "title": "Rescan the result",
+          "body": "The tool re-reads the exported bytes in a paired before/after audit and shows the tags that remain, so the result is proven on the file you will actually publish."
+        }
+      ]
+    },
+    {
+      "id": "what-the-tool-reads",
+      "title": "What the audit reads",
+      "body": "One pass covers the places an AI label or a privacy leak actually lives in a file.",
+      "items": [
+        {
+          "title": "EXIF GPS and capture data",
+          "body": "Location, camera and timestamp fields — the classic metadata privacy leak in photos posted straight from a phone or camera card."
+        },
+        {
+          "title": "XMP tags and IPTC metadata",
+          "body": "The source fields generative tools like Photoshop's generative fill write into, including the history entries platforms read when they label content."
+        },
+        {
+          "title": "PNG text chunks",
+          "body": "PNG stores metadata in its own text records; a JPG-only cleaner misses them, so they are read and cleaned here too."
+        },
+        {
+          "title": "C2PA Content Credentials",
+          "body": "The tool checks whether a Content Credentials manifest is present and reports it as a fact. Cleaning it can invalidate the cryptographic signature — the audit tells you before you choose."
+        }
+      ]
+    },
+    {
+      "id": "boundary-disclosure",
+      "title": "What this tool does not do",
+      "body": "Honest boundaries, stated up front. This is a file-level metadata tool: it edits the tags stored inside your own files. It cannot remove a label a platform already applied to your post, and it cannot detect or remove invisible watermarks or pixel-level AI fingerprints. Platforms such as Instagram apply AI info labels from their own detection and required disclosures, not only from your file's tags — their [transparency pages explain the rules](https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media). It is also not an AI detector: the audit reports evidence and unknowns, never a verdict on authorship. And because Content Credentials are a signed provenance record under the [C2PA Content Credentials specification](https://c2pa.org/specifications), removing one breaks its signature — a real consequence the tool warns you about instead of hiding. If your photos are falsely labeled, cleaning false source tags before you publish is the legitimate use; evading a required disclosure is not, and this site will not sell that."
+    },
+    {
+      "id": "faq",
+      "title": "Frequently asked questions",
+      "body": "Questions photographers actually ask before trusting a metadata tool with their files. If yours is not here, the [support page](/support/) collects the rest."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is Remove AI Label free to use?",
+      "answer": "Yes. Checking, cleaning and exporting JPG, PNG and WebP photos is free and anonymous, with no sign-up, for single images and small batches. The paid Pro plan adds working with larger local ZIP batches and saved field presets — the details and prices are on the [pricing page](/pricing/)."
+    },
+    {
+      "question": "Do my photos get uploaded anywhere?",
+      "answer": "No. The tool works entirely with browser local processing: after the page loads, every read, clean, export and rescan happens on your own device, and it keeps working offline. Filenames, file contents and metadata never enter this site's telemetry. The [privacy policy](/privacy/) has the full detail."
+    },
+    {
+      "question": "What exactly does the audit show me?",
+      "answer": "It lists each tag it found — EXIF GPS, XMP tags, IPTC metadata, PNG text chunks, and whether Content Credentials are present — grouped into evidence it can point to and unknowns it cannot confirm. Nothing is inferred: the audit never claims to know whether an image is AI-generated."
+    },
+    {
+      "question": "Why does my photo still show an AI info label on Instagram after cleaning?",
+      "answer": "Because platforms label content using their own detection and your own disclosure settings, not only the tags in your file. Removing metadata from the file you upload cannot undo a label Instagram or another platform has already applied or assigns itself. Check the platform's disclosure rules before publishing."
+    },
+    {
+      "question": "Will cleaning change how my image looks?",
+      "answer": "No. Exported files keep their resolution, orientation, color and transparency bit-exact. Only the metadata fields you explicitly selected are removed, the original file is kept untouched, and the rescan proves what the exported file actually carries. If any result looks wrong, tell the site through the [contact form](/contact/)."
+    },
+    {
+      "question": "Can I use it on someone else's photo?",
+      "answer": "The tool is built for images you own or have the right to publish. Cleaning metadata from files you do not control, or using it to hide how content was made where a platform requires a disclosure, is not what this site is for — the [terms of use](/terms/) set that out plainly."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareApplication",
+        "@id": "https://remove-ai-label.net/#app",
+        "name": "Remove AI Label",
+        "url": "https://remove-ai-label.net/",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web browser",
+        "description": "Checks AI labels and metadata in photos, cleans the fields you choose, and rescans the export. Runs entirely in the browser; files are never uploaded.",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "@id": "https://remove-ai-label.net/#faq",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is Remove AI Label free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Checking, cleaning and exporting JPG, PNG and WebP photos is free and anonymous, with no sign-up, for single images and small batches. The paid Pro plan adds working with larger local ZIP batches and saved field presets."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Do my photos get uploaded anywhere?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. The tool works entirely with browser local processing: after the page loads, every read, clean, export and rescan happens on your own device, and it keeps working offline. Filenames, file contents and metadata never enter this site's telemetry."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "What exactly does the audit show me?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "It lists each tag it found — EXIF GPS, XMP tags, IPTC metadata, PNG text chunks, and whether Content Credentials are present — grouped into evidence it can point to and unknowns it cannot confirm. Nothing is inferred: the audit never claims to know whether an image is AI-generated."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Why does my photo still show an AI info label on Instagram after cleaning?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Because platforms label content using their own detection and your own disclosure settings, not only the tags in your file. Removing metadata from the file you upload cannot undo a label Instagram or another platform has already applied or assigns itself."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Will cleaning change how my image looks?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Exported files keep their resolution, orientation, color and transparency bit-exact. Only the metadata fields you explicitly selected are removed, the original file is kept untouched, and the rescan proves what the exported file actually carries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I use it on someone else's photo?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "The tool is built for images you own or have the right to publish. Cleaning metadata from files you do not control, or using it to hide how content was made where a platform requires a disclosure, is not what this site is for."
+            }
+          }
+        ]
+      }
+    ]
+  }
+}
