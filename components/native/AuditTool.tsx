@@ -183,6 +183,17 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
 
   const fieldList = useMemo(() => audit?.fields ?? [], [audit]);
 
+  // A photo with nothing to review needs no decision: run the verified clean
+  // copy (with its rescan) straight away instead of waiting for a click.
+  const autoDone = useRef(false);
+  useEffect(() => {
+    if (stage === "audited" && audit && audit.fields.length === 0 && items.length && !error && !autoDone.current) {
+      autoDone.current = true;
+      void exportClean();
+    }
+    if (stage === "idle") autoDone.current = false;
+  }, [stage, audit, items.length, error, exportClean]);
+
   return (
     <div
       data-capability="image-metadata-audit-clean"
