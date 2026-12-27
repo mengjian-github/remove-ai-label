@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Section, Plans, PlanCard } from "@/components/Layout";
+import RestorePurchase from "./RestorePurchase";
 import { CopySection, PageClosing } from "./SectionParts";
 import type { PageContent } from "@/lib/content";
 
@@ -141,6 +142,7 @@ export default function PricingPage({
             }
           />
         </Plans>
+        <RestorePurchase />
         <p className="rm-note" style={{ marginTop: "1.25rem" }}>
           Already subscribed?{" "}
           <a href="/api/pay/portal" data-shipsite-billing-portal>

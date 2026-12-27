@@ -260,17 +260,18 @@ async function googleCallback(request, env) {
 
 async function payCheckout(request, env) {
   const user = await currentUser(request, env);
-  if (!user) {
-    // JSON callers keep the machine answer; a visitor opening the link lands
-    // on the sign-in flow and comes back to this exact checkout.
-    if (isJsonOnlyRequest(request)) return json({ error: "not_signed_in" }, 401);
-    return signInRedirectFor(request, new URL(request.url).pathname + new URL(request.url).search);
-  }
+  // Guest checkout stays open: sign-in is never required to buy. A signed-in
+  // buyer's order binds to their user id; a guest's binds to the email the
+  // payment provider collects on its own page, which fulfillment stores.
+  const buyerUserId = user?.user_id ?? "guest";
   const key = stripeKey(env);
   if (!key) return json({ error: "stripe_not_connected" }, 503);
   const tierId = new URL(request.url).searchParams.get("plan") ?? "";
   const def = TIERS[tierId];
   if (!def) return json({ error: "unknown_plan" }, 400);
+  const checkoutUrl = new URL(request.url);
+  const requestedPeriod = checkoutUrl.searchParams.get("interval") || checkoutUrl.searchParams.get("period");
+  if (requestedPeriod && requestedPeriod !== def.period) return json({ error: "wrong_interval" }, 400);
   const priceVar = STRIPE_PRICE_VAR[tierId];
   const priceId = env[priceVar];
   if (!priceId) return json({ error: "stripe_not_connected" }, 503);
@@ -285,26 +286,31 @@ async function payCheckout(request, env) {
     ...(tierId === "pro" && env.STRIPE_PROMO_PRO_MONTHLY
       ? { "discounts[0][promotion_code]": env.STRIPE_PROMO_PRO_MONTHLY }
       : {}),
-    client_reference_id: user.user_id,
+    client_reference_id: buyerUserId,
     success_url: `${origin}/api/pay/return?order=${orderId}&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/?checkout=cancelled`,
     "metadata[shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
     "metadata[shipsite_tier_id]": tierId,
     "metadata[order_id]": orderId,
-    "metadata[buyer_user_id]": user.user_id,
-    "metadata[buyer_user_sub]": user.user_sub ?? "",
+    "metadata[buyer_user_id]": buyerUserId,
+    "metadata[buyer_user_sub]": user?.user_sub ?? "",
     "subscription_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
     "subscription_data[metadata][shipsite_tier_id]": tierId,
     "subscription_data[metadata][order_id]": orderId,
-    "subscription_data[metadata][buyer_user_id]": user.user_id,
-    "subscription_data[metadata][buyer_user_sub]": user.user_sub ?? "",
-    "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
-    "payment_intent_data[metadata][order_id]": orderId,
-    "payment_intent_data[metadata][shipsite_tier_id]": tierId,
+    "subscription_data[metadata][buyer_user_id]": buyerUserId,
+    "subscription_data[metadata][buyer_user_sub]": user?.user_sub ?? "",
   });
-  if (!session?.ok) return json({ error: "stripe_checkout_failed", detail: session?.data?.error?.message ?? "unknown" }, 502);
-  await env.DB.prepare("INSERT INTO orders (id, user_id, tier_id, tier, status, stripe_session_id, amount_usd, currency, created_at) VALUES (?,?,?,?,?,?,?,?,?)")
-    .bind(orderId, user.user_id, tierId, def.tier, "pending", session.data.id, def.amount, "usd", Date.now()).run();
+  if (!session?.ok) {
+    // A browser navigation that clicks a buy link must never get raw JSON;
+    // the page's own fetch calls keep the JSON error.
+    if (!isJsonOnlyRequest(request)) {
+      console.error("stripe_checkout_failed", session?.data?.error?.message ?? "unknown");
+      return Response.redirect(`${origin}/pricing/?checkout=unavailable`, 302);
+    }
+    return json({ error: "stripe_checkout_failed", detail: session?.data?.error?.message ?? "unknown" }, 502);
+  }
+  await env.DB.prepare("INSERT INTO orders (id, user_id, customer_email, tier_id, tier, status, stripe_session_id, amount_usd, currency, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)")
+    .bind(orderId, buyerUserId, user?.email ?? null, tierId, def.tier, "pending", session.data.id, def.amount, "usd", Date.now()).run();
   if (request.headers.get("x-shipsite-checkout") === "inline-v1") return json({ redirect: session.data.url, location: session.data.url });
   if (!isJsonOnlyRequest(request)) return new Response(null, { status: 302, headers: { Location: session.data.url, "Cache-Control": "no-store" } });
   return json({ location: session.data.url });
@@ -337,8 +343,8 @@ async function payReturn(request, env) {
   const project = data.metadata?.shipsite_project_id;
   const tierId = data.metadata?.shipsite_tier_id;
   if (paid && project === (env.SHIPSITE_PROJECT_ID ?? "") && TIERS[tierId] && order.status !== "paid") {
-    await env.DB.prepare("UPDATE orders SET status = 'paid', stripe_customer_id = ?, amount_paid_usd = ? WHERE id = ?")
-      .bind(data.customer ?? null, (data.amount_total ?? 0) / 100, orderId).run();
+    await env.DB.prepare("UPDATE orders SET status = 'paid', stripe_customer_id = ?, customer_email = COALESCE(?, customer_email), amount_paid_usd = ? WHERE id = ?")
+      .bind(data.customer ?? null, data.customer_details?.email ?? null, (data.amount_total ?? 0) / 100, orderId).run();
     await grantPlan(env, order.user_id, tierId, "stripe_return", orderId);
   }
   const status = paid ? "paid" : order.status === "paid" ? "paid" : "pending";
@@ -346,6 +352,31 @@ async function payReturn(request, env) {
     return Response.redirect(`${originOf(request)}${status === "paid" ? "/?payment=success" : "/pricing/?checkout=processing"}`, 302);
   }
   return json({ status });
+}
+
+// POST /api/pay/restore — a signed-in visitor asks this site to re-apply the
+// entitlement their paid orders carry, on any device. The match happens here,
+// server-side: only the Google-verified session's own identity (user id, or
+// the email the buyer checked out with as a guest) against orders this site's
+// fulfillment marked paid. A return URL, a query parameter or a client-supplied
+// email never grants anything; grants go through the same idempotent
+// shipEntitlement sink as the webhook, so a retry cannot double-grant.
+async function payRestore(request, env) {
+  const user = await currentUser(request, env);
+  if (!user) return json({ error: "not_signed_in" }, 401);
+  if (!env.DB) return json({ error: "db_unavailable" }, 503);
+  const email = (user.email ?? "").toLowerCase();
+  if (!email) return json({ error: "no_verified_email" }, 409);
+  const rows = await env.DB.prepare(
+    "SELECT id, tier_id FROM orders WHERE status = 'paid' AND tier_id IS NOT NULL AND (user_id = ? OR lower(user_id) = ? OR lower(COALESCE(customer_email, '')) = ?)"
+  ).bind(user.user_id, email, email).all();
+  const restored = [];
+  for (const order of rows.results ?? []) {
+    if (!TIERS[order.tier_id]) continue;
+    await shipEntitlement(env, { orderId: order.id, buyerUserId: user.user_id, tierId: order.tier_id, source: "restore" });
+    restored.push(order.tier_id);
+  }
+  return json({ ok: true, restored }, 200, { "Cache-Control": "no-store" });
 }
 
 async function payWebhook(request, env) {
@@ -379,6 +410,10 @@ async function payPlan(request, env) {
   if (user && env.DB) {
     const row = await env.DB.prepare("SELECT tier FROM plans WHERE user_id = ? AND expires_at > ? ORDER BY expires_at DESC LIMIT 1").bind(user.user_id, Date.now()).first();
     if (row?.tier) tier = row.tier;
+    else if (user.email) {
+      const paid = await env.DB.prepare("SELECT tier_id FROM orders WHERE status = 'paid' AND tier_id IS NOT NULL AND lower(COALESCE(customer_email, '')) = lower(?) ORDER BY created_at DESC LIMIT 1").bind(user.email).first();
+      if (paid?.tier_id && TIERS[paid.tier_id]) tier = paid.tier_id;
+    }
   }
   return json({ tier, signed_in: Boolean(user), ...LIMITS[tier], plans: { free: { ...LIMITS.free, price_usd: 0 }, pro: { ...LIMITS.pro, price_usd: 10 }, studio: { ...LIMITS.studio, price_usd: 20 } } });
 }
@@ -471,6 +506,7 @@ export async function handleApi(request, env, ctx) {
     if (path === "/api/pay/plan" && method === "GET") return payPlan(request, env);
     if (path === "/api/pay/portal" && method === "GET") return payPortal(request, env);
     if (path === "/api/pay/status" && method === "GET") return payStatus(request, env);
+    if (path === "/api/pay/restore" && method === "POST") return payRestore(request, env);
     if (path === "/api/_site/contact" && method === "POST") return contactSubmit(request, env);
     if (path === "/api/_site/events") return handleEvents(request, env);
     return json({ error: "not_found" }, 404);
