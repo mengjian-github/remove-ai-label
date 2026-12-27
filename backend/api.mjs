@@ -299,11 +299,16 @@ async function payCheckout(request, env) {
     "subscription_data[metadata][order_id]": orderId,
     "subscription_data[metadata][buyer_user_id]": buyerUserId,
     "subscription_data[metadata][buyer_user_sub]": user?.user_sub ?? "",
-    "payment_intent_data[metadata][shipsite_project_id]": env.SHIPSITE_PROJECT_ID ?? "",
-    "payment_intent_data[metadata][order_id]": orderId,
-    "payment_intent_data[metadata][shipsite_tier_id]": tierId,
   });
-  if (!session?.ok) return json({ error: "stripe_checkout_failed", detail: session?.data?.error?.message ?? "unknown" }, 502);
+  if (!session?.ok) {
+    // A browser navigation that clicks a buy link must never get raw JSON;
+    // the page's own fetch calls keep the JSON error.
+    if (!isJsonOnlyRequest(request)) {
+      console.error("stripe_checkout_failed", session?.data?.error?.message ?? "unknown");
+      return Response.redirect(`${origin}/pricing/?checkout=unavailable`, 302);
+    }
+    return json({ error: "stripe_checkout_failed", detail: session?.data?.error?.message ?? "unknown" }, 502);
+  }
   await env.DB.prepare("INSERT INTO orders (id, user_id, customer_email, tier_id, tier, status, stripe_session_id, amount_usd, currency, created_at) VALUES (?,?,?,?,?,?,?,?,?,?)")
     .bind(orderId, buyerUserId, user?.email ?? null, tierId, def.tier, "pending", session.data.id, def.amount, "usd", Date.now()).run();
   if (request.headers.get("x-shipsite-checkout") === "inline-v1") return json({ redirect: session.data.url, location: session.data.url });
