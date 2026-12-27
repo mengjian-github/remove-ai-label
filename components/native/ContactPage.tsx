@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Section, Closing } from "@/components/Layout";
+import { Section, Closing, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { ContactCopy } from "@/lib/content";
 
@@ -20,9 +20,9 @@ function QuietItems({ items }: { items: NonNullable<ContactSection["items"]> }) 
         const body = typeof item === "string" ? item : (item.body ?? "");
         return (
           <li key={index}>
-            {title ? <strong>{title}</strong> : null}
+            {title ? <strong>{inline(title)}</strong> : null}
             {title && body ? " — " : null}
-            {body}
+            {inline(body)}
           </li>
         );
       })}

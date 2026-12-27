@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Section, Faq, Closing } from "@/components/Layout";
+import { Section, Faq, Closing, inline } from "@/components/Layout";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { SupportCopy, FaqItem } from "@/lib/content";
 
@@ -32,9 +32,9 @@ export default function SupportPage({
                 const body = typeof item === "string" ? item : (item.body ?? "");
                 return (
                   <li key={index}>
-                    {title ? <strong>{title}</strong> : null}
+                    {title ? <strong>{inline(title)}</strong> : null}
                     {title && body ? " — " : null}
-                    {body}
+                    {inline(body)}
                   </li>
                 );
               })}
