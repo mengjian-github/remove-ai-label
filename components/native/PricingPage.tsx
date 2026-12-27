@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { Section, Plans, PlanCard } from "@/components/Layout";
 import RestorePurchase from "./RestorePurchase";
-import { CopySection, PageClosing } from "./SectionParts";
+import { CopySection, PageClosing, PageFaq } from "./SectionParts";
 import type { PageContent } from "@/lib/content";
 
 /**
@@ -156,9 +156,15 @@ export default function PricingPage({
 
       {sections
         .filter((section) => section.id !== "plans")
-        .map((section) => (
-          <CopySection key={section.id} section={section} />
-        ))}
+        .map((section) =>
+          section.id === "faq" && copy.faq?.length ? (
+            <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+              <PageFaq faq={copy.faq} />
+            </Section>
+          ) : (
+            <CopySection key={section.id} section={section} />
+          ),
+        )}
 
       <PageClosing
         title="Start with the free plan"
