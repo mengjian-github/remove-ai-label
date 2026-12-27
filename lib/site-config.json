@@ -248,12 +248,27 @@
       "navLabel": "Metadata privacy guide",
       "lastModified": "2026-12-26",
       "canonical": "/guides/metadata-privacy/"
+    },
+    {
+      "path": "/batch-ai-label-cleaner/",
+      "contentKey": "batch-ai-label-cleaner",
+      "role": "tool_variant",
+      "title": "Batch AI Label Cleaner — Clean 10 Photos in Your Browser",
+      "description": "Clean and verify AI labels and metadata on up to 10 photos at once — field-by-field audit, per-file export check, all local in your browser. JPG, PNG, WebP.",
+      "index": true,
+      "navLabel": "Batch cleaner",
+      "lastModified": "2026-12-27",
+      "canonical": "/batch-ai-label-cleaner/"
     }
   ],
   "nav": [
     {
       "label": "Clean a photo",
       "href": "/"
+    },
+    {
+      "label": "Batch cleaner",
+      "href": "/batch-ai-label-cleaner/"
     },
     {
       "label": "Pricing",
@@ -816,6 +831,10 @@
         {
           "label": "Clean a photo",
           "href": "/"
+        },
+        {
+          "label": "Batch cleaner",
+          "href": "/batch-ai-label-cleaner/"
         },
         {
           "label": "Pricing",

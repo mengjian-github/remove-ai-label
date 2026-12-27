@@ -1,0 +1,123 @@
+{
+  "title": "Batch AI Label Cleaner — Clean 10 Photos in Your Browser",
+  "description": "Clean and verify AI labels and metadata on up to 10 photos at once — field-by-field audit, per-file export check, all local in your browser. JPG, PNG, WebP.",
+  "h1": "Batch AI Label Cleaner",
+  "heroText": "Drop up to 10 JPG, PNG, or WebP photos in one selection, with each file up to 15 MB. Choose the fields to clean, export new copies, and check each export locally in your browser.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "try-the-sample",
+      "title": "Try a sample before adding your batch",
+      "body": "Use the built-in tagged sample in the tool above to see a complete audit on a photo with a known starting point. It is faster than learning the interface on your own files and gives you a reference for what a real before/after rescan looks like. Run it with the sample's field selection first, then change one selection and run it again. You will see that the output follows your choices rather than applying an invisible “strip everything” rule.\n\nThe sample opens with its audit report already tied to the fields inside that file. Read the report by group instead of treating every metadata entry as an AI label. A photo can carry AI-related declarations in XMP, a Content Credentials or C2PA structure, descriptive text, camera information, orientation, and creator or credit fields at the same time. Those entries do not have the same job. The audit shows them separately so you can decide what belongs in your cleanup.\n\nFor this first run, keep the sample's attribution and orientation fields out of the removal selection. Select the AI-label-related XMP fields and the C2PA or Content Credentials entries offered by the audit. Where the interface warns that removing content-credential data affects a signed structure, read that warning before exporting: you are choosing to remove a container-level declaration, not merely hiding a badge in the preview.\n\n**Input:** one built-in tagged sample, audited before any export. **Output:** a newly exported image plus its own rescan report. **Verification difference:** the original report remains your baseline, while the post-export report is generated from the exported file's bytes. A checkbox or status message is not the proof; the second report is.\n\nOnce that sequence is clear, use the same pattern for your batch. Apply one field selection to the group only after checking that the fields mean roughly what you want them to mean in each photo. The tool audits files individually, so a field absent from one photo is not a failure and does not need to be invented or reported as removed. Each photo's result reflects what was actually present and what actually remained.",
+      "items": [
+        {
+          "title": "What to look for in the first audit",
+          "body": "Find the AI-related entries, then find the credit and orientation entries nearby. Knowing which rows are meant to survive makes the later comparison much easier than reading only a removed count."
+        },
+        {
+          "title": "What changes after export",
+          "body": "The exported copy gets a fresh audit. Selected target entries should be absent from its field list; entries you deliberately kept should still be reported with their values."
+        },
+        {
+          "title": "How to edit the example",
+          "body": "Run the sample a second time and add one different field to your selection. Compare both exports against the same baseline so you can attribute the difference to your extra choice, not to chance."
+        }
+      ]
+    },
+    {
+      "id": "batch-workflow",
+      "title": "The batch workflow in three steps",
+      "body": "**1. Choose fields for the whole batch.** Add your photos in one drop or file selection and let each file finish its initial audit. Review the field choices shown for the batch, then tick only the AI-label and metadata fields you want removed. Start narrow: AI-related XMP declarations are a different choice from creator credits, captions, copyright notices, or camera orientation. A shared selection is convenient, but it is still your explicit instruction and not a recommendation to erase every metadata group.\n\n**2. Export a clean copy of each photo.** Export the batch and use the individual results rather than assuming one success covers every file. Each photo produces its own new file, associated with the photo it came from. Keep the downloaded copies in a destination you can identify before you begin comparing reports. If your browser asks where to save files, choose a folder that will not be confused with the originals you supplied.\n\n**3. Open each file's own before/after rescan.** Open the comparison for the first photo, then repeat for every other export you intend to use. The left side, or baseline portion, describes the source audit. The right side, or export portion, comes from rescanning the new file. Check your target fields on that second list, then check the fields you meant to preserve. Repeat that verification per file; do not let a clean result on photo one stand in for photo seven.\n\nThis per-file ending matters because a batch is an input convenience, not a single indivisible artifact. Two photos can contain different metadata containers or slightly different XMP structures. Their exports can therefore have different remaining-field lists even when you used the same selection. The paired report lets you explain that difference instead of treating it as mysterious batch behavior.",
+      "items": [
+        {
+          "title": "Choose narrowly",
+          "body": "Select the declarations you actually want gone. Leave credits, source information, and orientation untouched unless you have a separate reason to remove them."
+        },
+        {
+          "title": "Export deliberately",
+          "body": "Save the new copies somewhere distinct and keep track of which export belongs to which source photo before opening the comparisons."
+        },
+        {
+          "title": "Verify every copy",
+          "body": "Use each file's own rescan to confirm both sides of the result: selected targets are absent, and retained fields are still present."
+        }
+      ]
+    },
+    {
+      "id": "verified-example",
+      "title": "A verified before/after example you can reproduce",
+      "body": "The table below describes the expected checked output for the sample batch's labeled photo when you make the same narrow selection. It is written as field behavior rather than as a promise about a screenshot: your proof is the rescan generated on this page from the file you just exported. Reproduce it by running the tagged sample, selecting the AI-label, XMP, and C2PA targets shown in its audit, leaving credit and orientation unselected, exporting, and opening that export's rescan.\n\n| Field or group in the audit | Before: tagged source | After: rescanned export |\n| --- | --- | --- |\n| AI-label declaration reported in XMP, such as DigitalSourceType | Present in the source field list | Not reported after the selected removal |\n| Other selected XMP label fields | Present where reported by the baseline | Absent from the export's XMP field list |\n| Selected C2PA / Content Credentials fields | Present in the baseline audit | Not reported in the export's rescan |\n| Credit field, such as Artist or Creator | Present with its sample credit value | Still present with the same credit value |\n| Orientation field | Present with its original orientation value | Still reported; orientation is preserved |\n\nThe important distinction in row one is between a field and its visual effect. You are verifying that a metadata entry no longer appears in the exported file. You are not asking the table to certify how any website, social platform, or image viewer will classify the picture after upload. Those are separate systems with their own decisions.\n\nThe XMP row also deserves a precise reading. Removing the selected XMP label fields does not necessarily mean that an XMP container cannot exist in the file. Other XMP properties can remain, and that is expected when you chose a field-level edit. Judge the result by the specific entries named in the report rather than by whether a broad format label still appears somewhere in a details panel.\n\n**Checked output:** target declarations absent from the rescan, retained credit and orientation entries still reported, and the exported picture maintaining its framing and orientation. **Editable variation:** keep the same source report, add one non-target descriptive field to the removal selection, and export another copy. In the new rescan, only that additional choice should explain the extra missing field. If an unselected credit disappears, stop and inspect the selection rather than treating the result as a successful batch clean.\n\nIf your result differs from the table, first confirm that you are viewing the rescan belonging to this export and not the sample's baseline. Next, check whether you are looking at a field group label rather than the exact field name. Finally, repeat the export and rescan without changing the selection. A mismatch that persists is a reason to leave that file unpublished until you understand it, not a reason to rely on the export button's status message.",
+      "items": [
+        {
+          "title": "Reproduce the baseline",
+          "body": "Run the tagged sample and record the exact target names reported by its audit before changing the shared selection."
+        },
+        {
+          "title": "Reproduce the export",
+          "body": "Select only the AI-label-related targets used in the table, keep credit and orientation unselected, and export the sample copy."
+        },
+        {
+          "title": "Reproduce the check",
+          "body": "Open that copy's rescan and compare exact field names. Do not substitute the pre-export checklist for the downloaded file's audit."
+        }
+      ]
+    },
+    {
+      "id": "support-boundaries",
+      "title": "Batch limits and the ZIP question, stated plainly",
+      "body": "The limits in the drop area are hard boundaries for this page: one batch holds up to ten photos, each file can be up to 15 MB, and the accepted formats are JPG, PNG, and WebP. This page exports individual clean copies. It does not create a ZIP archive, save reusable field presets, or accept video. Other formats such as HEIC, RAW, or PDF are outside its input support, so convert or choose a supported photo rather than renaming the extension.\n\nIf you arrived through a search for “ai label remover pro batch zip presets,” you are probably asking whether a larger workflow can be packaged and repeated instead of handled photo by photo here. The honest answer is that those exact jobs are not features of this free batch page. ZIP packaging and saved field presets belong to the Pro offering; they are not hidden buttons or unlocked by cleaning a batch repeatedly. You will not get them by searching the interface for a collapsed setting.\n\nThat distinction does not make the per-file audit a second-class result. For the batch sizes and formats this page accepts, you still get field selection, local export, and a rescan for each file. What you give up here is packaging and repetition convenience, not the evidence step. If your real requirement is an archive download or reusing one named selection across many sessions, choose a workflow built for those requirements rather than trying to simulate them with browser downloads.\n\nLocal processing also has a practical boundary: your browser and device memory are doing the work. A group of large images can demand more memory than the same count of smaller ones. If a browser tab becomes unresponsive, work with a smaller group and export before adding more files. That is a device constraint, not a reason to upload the originals to a remote cleaning service.",
+      "items": [
+        {
+          "title": "No ZIP on this page",
+          "body": "Download and organize the exported copies as individual files. Pro is the tier associated with local ZIP batch packaging."
+        },
+        {
+          "title": "No saved presets on this page",
+          "body": "Review the field selection for each new batch. Saved presets belong to Pro rather than to this tool variant."
+        },
+        {
+          "title": "No video or unsupported formats",
+          "body": "Use supported still-image files only. Video and formats outside the stated JPG, PNG, and WebP support are not silently converted."
+        }
+      ]
+    },
+    {
+      "id": "why-selective",
+      "title": "Why only the selected fields are deleted",
+      "body": "Metadata removal is an edit, not a purity contest. A blanket wipe treats a creator credit, a copyright notice, a portrait's orientation, and an unwanted AI declaration as though they were the same kind of data. They are not. Deleting all of them may produce a short metadata report while creating a different problem: lost attribution, incorrect display orientation, or missing information you intended to keep.\n\nThis cleaner's default is therefore preservation. Credits, orientation, and non-target metadata stay unless you explicitly select them. Your chosen targets are the instruction sent to the export step; everything outside that selection is meant to remain. The rescan then checks that intention against the exported file instead of asking you to trust the default on faith.\n\nSelective removal is especially useful when several people touch the same photos before publication. A photographer may care about credit, a studio may care about orientation and captions, and the person responding to a platform notice may care about a specific XMP declaration. A shared batch selection can express the narrow intersection of those needs. It cannot read minds, so review it before export rather than assuming “AI” in a label makes every metadata field fair to delete.\n\nDefault preservation does not prevent you from making a deliberate broader edit. If you genuinely want to remove a caption or creator field from your own photo, you can select it after reading what it contains. The difference is accountability: that field is gone because you asked for it, not because it happened to share a metadata family with the target you meant to clean.\n\nFor background on how location and other privacy fields differ from AI-related declarations, the guide to [metadata privacy and location fields](/guides/metadata-privacy/) explains why a narrow removal is safer than stripping an entire group. Use that distinction when building a batch selection that must satisfy both disclosure and privacy goals.",
+      "items": [
+        {
+          "title": "Preserved by default",
+          "body": "Attribution, credit, orientation, and fields outside your selection are not treated as cleanup collateral."
+        },
+        {
+          "title": "Removed by choice",
+          "body": "Only explicitly selected target entries are instructions to remove. Review those entries by name and group before exporting."
+        },
+        {
+          "title": "Checked after the edit",
+          "body": "The rescan verifies preservation as well as removal. A field you kept should still be visible in the new file's report."
+        }
+      ]
+    },
+    {
+      "id": "troubleshooting",
+      "title": "Troubleshooting a batch that does not look clean",
+      "body": "Start with the comparison, not with repeated exports. Open the failing photo's own report and ask three questions: Was the field you see selected for removal? Does its exact name match a target entry, or is it a different field in the same group? And are you reading the exported copy's rescan rather than the original audit?\n\nIf an XMP label remains, inspect other metadata groups for a similarly named declaration and review the field's displayed group before choosing it. Do not respond by selecting credit, orientation, or every descriptive field unless you independently want those gone. A broader removal that happens to hide your mistake makes the output harder to understand.\n\nIf C2PA or Content Credentials entries remain, check whether you selected every C2PA-related entry you intended to remove and whether the audit displayed a structural warning. These entries can describe a signed container rather than one isolated line. Re-run the sample to separate a selection mistake on your photo from a problem with the general workflow: the sample gives you a stable baseline that your own files do not.\n\nIf credit or orientation disappears, compare the saved selection with your intended list and export again with the unwanted box cleared. Preserve the source photo you supplied so you can repeat from the same baseline. If orientation looks wrong in one application but correct in another, check the exported file in a second viewer before concluding that the pixel data was rotated; orientation tags and viewer behavior can produce misleading previews.\n\nWhen comparing two batch members, do not expect identical reports just because they received the same selection. One may never have contained C2PA data, while another may carry extra XMP properties that were not targets. Judge success against each baseline's fields and your stated selection. That per-file reasoning is slower than reading a green summary, but it is the part that tells you whether the files are ready to use."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Is my original photo ever modified?",
+      "answer": "No. Cleaning produces new exported copies and never writes the changes back into the source file you supplied. Keep that source file available while you check the exports; it is also the file you should use if you want to repeat a run with a different field selection."
+    },
+    {
+      "question": "Will cleaning a file remove an AI label shown by a platform?",
+      "answer": "Not necessarily. This tool can change metadata inside the photo file. It cannot change a label, badge, disclosure, or classification stored on a platform's own servers. A platform may apply that label from account information, upload settings, pixel analysis, or metadata read before you cleaned the file. Cleaning a file also is not proof of whether a picture is AI-generated, and you remain responsible for following the platform's disclosure rules."
+    },
+    {
+      "question": "What happens when one file fails or is unsupported?",
+      "answer": "A failure stops that file's processing, not the whole batch. An unsupported format or file that cannot be read does not receive a clean export and must not be treated as verified. The untouched source you supplied remains available for retry or replacement. Fix that file's format or size issue, or handle it separately, then check the other files by their own export and rescan results rather than assuming they all succeeded."
+    }
+  ]
+}
