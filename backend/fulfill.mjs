@@ -83,6 +83,7 @@ export async function fulfillStripeEvent(event, env) {
         result = { received: true };
       } else {
         const orderId = metadata.order_id || String(obj.id || "");
+        const paidEmail = String(obj?.customer_details?.email || "").toLowerCase();
         await env.DB.prepare(`INSERT INTO orders (id, user_id, tier_id, tier, status, stripe_session_id, stripe_customer_id,
           amount_usd, amount_paid_usd, currency, livemode, project_id, created_at)
           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?)
@@ -91,6 +92,14 @@ export async function fulfillStripeEvent(event, env) {
             amountUsd, amountUsd, currency, event.livemode === true ? 1 : 0,
             orderProject || (env.SHIPSITE_PROJECT_ID || ""), Math.floor(Date.now() / 1000))
           .run();
+        // A guest's pending row was created at checkout with a placeholder
+        // buyer; the provider now gives the verified paid email. Bind the
+        // order to it (never infer it from a last pending row: this is the
+        // session's own order id) so the same entitlement restores by email.
+        if (paidEmail && paidEmail.includes("@")) {
+          await env.DB.prepare("UPDATE orders SET user_id = CASE WHEN user_id = 'guest' OR user_id = '' THEN ? ELSE user_id END, customer_email = COALESCE(?, customer_email) WHERE id = ?")
+            .bind(paidEmail, paidEmail, orderId).run();
+        }
         result = await shipEntitlement(env, {
           orderId, buyerUserId: buyer, tierId, priceId: metadata.shipsite_price_id || "",
           amountUsd, currency, livemode: event.livemode === true,
