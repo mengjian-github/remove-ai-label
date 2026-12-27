@@ -4,10 +4,10 @@
 // reaches this Worker: the tool runs entirely in the visitor's browser.
 
 export const TIERS = {
-  "pro-monthly": { tier: "pro", period: "monthly", amount: 10 },
-  "pro-yearly": { tier: "pro", period: "yearly", amount: 100 },
-  "studio-monthly": { tier: "studio", period: "monthly", amount: 20 },
-  "studio-yearly": { tier: "studio", period: "yearly", amount: 200 },
+  "pro": { tier: "pro", period: "monthly", amount: 10 },
+  "pro-annual": { tier: "pro", period: "yearly", amount: 100 },
+  "studio": { tier: "studio", period: "monthly", amount: 20 },
+  "studio-annual": { tier: "studio", period: "yearly", amount: 200 },
 };
 
 // Entitlements the pricing contract states (prd.md pricing contract).
@@ -18,10 +18,10 @@ export const LIMITS = {
 };
 
 const STRIPE_PRICE_VAR = {
-  "pro-monthly": "STRIPE_PRICE_PRO_MONTHLY",
-  "pro-yearly": "STRIPE_PRICE_PRO_YEARLY",
-  "studio-monthly": "STRIPE_PRICE_STUDIO_MONTHLY",
-  "studio-yearly": "STRIPE_PRICE_STUDIO_YEARLY",
+  "pro": "STRIPE_PRICE_PRO_MONTHLY",
+  "pro-annual": "STRIPE_PRICE_PRO_YEARLY",
+  "studio": "STRIPE_PRICE_STUDIO_MONTHLY",
+  "studio-annual": "STRIPE_PRICE_STUDIO_YEARLY",
 };
 
 const SESSION_COOKIE = "shipsite_session";
@@ -39,6 +39,25 @@ function html(body, status = 200) {
 function wantsHtml(request) {
   const accept = request.headers.get("Accept") ?? "";
   return accept.includes("text/html");
+}
+
+// A call the page itself makes (fetch/XHR) wants JSON; a visitor opening the
+// address by clicking a link is browser navigation and must land on a page.
+function isJsonOnlyRequest(request) {
+  if ((request.headers.get("Sec-Fetch-Mode") ?? "") === "cors") return true;
+  const accept = request.headers.get("Accept") ?? "";
+  return accept.includes("application/json") && !accept.includes("text/html");
+}
+
+// Send a signed-out browser to the existing Google sign-in flow and back to
+// exactly where the visitor was heading (same plan, same offer).
+function signInRedirectFor(request, returnToPath) {
+  const origin = originOf(request);
+  const back = new URL(returnToPath, origin).href;
+  return new Response(null, {
+    status: 302,
+    headers: { Location: `/api/auth/google/start?returnTo=${encodeURIComponent(back)}`, "Cache-Control": "no-store" },
+  });
 }
 
 function originOf(request) {
@@ -241,10 +260,15 @@ async function googleCallback(request, env) {
 
 async function payCheckout(request, env) {
   const user = await currentUser(request, env);
-  if (!user) return json({ error: "not_signed_in" }, 401);
+  if (!user) {
+    // JSON callers keep the machine answer; a visitor opening the link lands
+    // on the sign-in flow and comes back to this exact checkout.
+    if (isJsonOnlyRequest(request)) return json({ error: "not_signed_in" }, 401);
+    return signInRedirectFor(request, new URL(request.url).pathname + new URL(request.url).search);
+  }
   const key = stripeKey(env);
   if (!key) return json({ error: "stripe_not_connected" }, 503);
-  const tierId = new URL(request.url).searchParams.get("plan") ?? "pro-monthly";
+  const tierId = new URL(request.url).searchParams.get("plan") ?? "";
   const def = TIERS[tierId];
   if (!def) return json({ error: "unknown_plan" }, 400);
   const priceVar = STRIPE_PRICE_VAR[tierId];
@@ -258,7 +282,7 @@ async function payCheckout(request, env) {
     "line_items[0][quantity]": 1,
     // Intro offer ($1 first month on Pro monthly): the platform's own first-time
     // promotion code, restricted to a customer's first purchase on Stripe.
-    ...(tierId === "pro-monthly" && env.STRIPE_PROMO_PRO_MONTHLY
+    ...(tierId === "pro" && env.STRIPE_PROMO_PRO_MONTHLY
       ? { "discounts[0][promotion_code]": env.STRIPE_PROMO_PRO_MONTHLY }
       : {}),
     client_reference_id: user.user_id,
@@ -281,6 +305,8 @@ async function payCheckout(request, env) {
   if (!session?.ok) return json({ error: "stripe_checkout_failed", detail: session?.data?.error?.message ?? "unknown" }, 502);
   await env.DB.prepare("INSERT INTO orders (id, user_id, tier_id, tier, status, stripe_session_id, amount_usd, currency, created_at) VALUES (?,?,?,?,?,?,?,?,?)")
     .bind(orderId, user.user_id, tierId, def.tier, "pending", session.data.id, def.amount, "usd", Date.now()).run();
+  if (request.headers.get("x-shipsite-checkout") === "inline-v1") return json({ redirect: session.data.url, location: session.data.url });
+  if (!isJsonOnlyRequest(request)) return new Response(null, { status: 302, headers: { Location: session.data.url, "Cache-Control": "no-store" } });
   return json({ location: session.data.url });
 }
 
@@ -354,12 +380,15 @@ async function payPlan(request, env) {
     const row = await env.DB.prepare("SELECT tier FROM plans WHERE user_id = ? AND expires_at > ? ORDER BY expires_at DESC LIMIT 1").bind(user.user_id, Date.now()).first();
     if (row?.tier) tier = row.tier;
   }
-  return json({ tier, signed_in: Boolean(user), ...LIMITS[tier] });
+  return json({ tier, signed_in: Boolean(user), ...LIMITS[tier], plans: { free: { ...LIMITS.free, price_usd: 0 }, pro: { ...LIMITS.pro, price_usd: 10 }, studio: { ...LIMITS.studio, price_usd: 20 } } });
 }
 
 async function payPortal(request, env) {
   const user = await currentUser(request, env);
-  if (!user) return json({ error: "not_signed_in" }, 401);
+  if (!user) {
+    if (isJsonOnlyRequest(request)) return json({ error: "not_signed_in" }, 401);
+    return signInRedirectFor(request, "/api/pay/portal");
+  }
   const key = stripeKey(env);
   if (!key) return json({ error: "stripe_not_connected" }, 503);
   const order = await env.DB.prepare("SELECT stripe_customer_id FROM orders WHERE user_id = ? AND stripe_customer_id IS NOT NULL ORDER BY created_at DESC LIMIT 1").bind(user.user_id).first();
@@ -369,6 +398,7 @@ async function payPortal(request, env) {
     return_url: `${originOf(request)}/pricing/`,
   });
   if (!portal?.ok) return json({ error: "stripe_portal_failed" }, 502);
+  if (!isJsonOnlyRequest(request)) return new Response(null, { status: 302, headers: { Location: portal.data.url, "Cache-Control": "no-store" } });
   return json({ location: portal.data.url });
 }
 

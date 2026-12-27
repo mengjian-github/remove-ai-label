@@ -78,9 +78,9 @@ export default function PricingPage({
             action={
               <a
                 className="ss-primary"
-                href="/api/pay/checkout?plan=pro-monthly"
+                href="/api/pay/checkout?plan=pro"
                 data-shipsite-checkout
-                data-product="pro-monthly"
+                data-product="pro"
               >
                 Get Pro
               </a>
@@ -96,9 +96,9 @@ export default function PricingPage({
             action={
               <a
                 className="ss-primary"
-                href="/api/pay/checkout?plan=studio-monthly"
+                href="/api/pay/checkout?plan=studio"
                 data-shipsite-checkout
-                data-product="studio-monthly"
+                data-product="studio"
               >
                 Get Studio
               </a>
@@ -114,9 +114,9 @@ export default function PricingPage({
             action={
               <a
                 className="ss-primary"
-                href="/api/pay/checkout?plan=pro-yearly"
+                href="/api/pay/checkout?plan=pro-annual"
                 data-shipsite-checkout
-                data-product="pro-yearly"
+                data-product="pro-annual"
               >
                 Get Pro
               </a>
@@ -132,15 +132,22 @@ export default function PricingPage({
             action={
               <a
                 className="ss-primary"
-                href="/api/pay/checkout?plan=studio-yearly"
+                href="/api/pay/checkout?plan=studio-annual"
                 data-shipsite-checkout
-                data-product="studio-yearly"
+                data-product="studio-annual"
               >
                 Get Studio
               </a>
             }
           />
         </Plans>
+        <p className="rm-note" style={{ marginTop: "1.25rem" }}>
+          Already subscribed?{" "}
+          <a href="/api/pay/portal" data-shipsite-billing-portal>
+            Manage or cancel your subscription
+          </a>{" "}
+          in the billing portal.
+        </p>
       </Section>
 
       {sections
