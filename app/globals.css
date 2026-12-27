@@ -169,6 +169,7 @@ main :where(section + section) {
 /* A table of plan limits: readable rows, status as colour plus a label. */
 .rm-table {
   width: 100%;
+  min-width: 34rem;
   border-collapse: collapse;
   font-size: 0.975rem;
 }
@@ -196,8 +197,6 @@ main :where(section + section) {
 .rm-table tbody th {
   font-weight: 600;
   color: var(--text);
-  /* Row labels ("Monthly use") stay on one line, even on a 390px phone. */
-  white-space: nowrap;
 }
 .rm-note {
   margin-top: 0.9rem;
