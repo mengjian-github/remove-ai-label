@@ -110,7 +110,7 @@
           { "cells": ["Pro", "$10/mo — $120 a year", "$100 once a year", "$100 — about 17% less"] },
           { "cells": ["Studio", "$20/mo — $240 a year", "$200 once a year", "$200 — about 17% less"] }
         ],
-        "note": "Yearly plans renew every 12 months from the purchase date. Cancel before the renewal to stop the next charge."
+        "note": "Yearly plans renew from the purchase date. Cancel before the renewal to stop the next charge."
       }
     },
     {

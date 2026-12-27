@@ -189,20 +189,20 @@ function BillingTimeline() {
       <svg
         viewBox="0 0 960 200"
         role="img"
-        aria-label="Yearly billing timeline: purchase, 12 months covered, then renewal every 12 months from the purchase date."
+        aria-label="Yearly billing timeline: purchase, annual term covered, then renewal from the purchase date."
         style={{ display: "block", width: "100%", height: "auto" }}
       >
         <line x1="120" y1="44" x2="840" y2="44" stroke="var(--rm-line-strong)" strokeWidth="2" />
         <line x1="120" y1="44" x2="560" y2="44" stroke="var(--rm-accent)" strokeWidth="4" />
         <rect x="120" y="26" width="440" height="36" rx="18" fill="var(--rm-accent-soft)" />
         <text x="340" y="50" textAnchor="middle" fontSize="16" fontWeight="600" fill="var(--rm-ink)">
-          12 months covered — billed once a year
+          Annual term — billed once a year
         </text>
         {[
           { x: 120, title: "Purchase", line1: "Charged for the year", line2: "from the purchase date" },
           { x: 340, title: "Annual term", line1: "About 17% less than", line2: "paying monthly" },
-          { x: 560, title: "Cancel window", line1: "Cancel before the", line2: "renewal date" },
-          { x: 840, title: "Renewal", line1: "Renews every 12 months", line2: "from purchase date" },
+          { x: 560, title: "Cancel window", line1: "Before the", line2: "renewal date" },
+          { x: 840, title: "Renewal", line1: "Renews annually", line2: "from purchase date" },
         ].map((node) => (
           <g key={node.title}>
             <circle cx={node.x} cy="44" r="10" fill="var(--rm-surface)" stroke="var(--rm-accent)" strokeWidth="3" />
@@ -218,9 +218,6 @@ function BillingTimeline() {
           </g>
         ))}
       </svg>
-      <figcaption className="rm-note" style={{ marginTop: 12 }}>
-        Yearly billing at a glance: one charge covers 12 months from the purchase date, and cancelling before renewal stops the next charge.
-      </figcaption>
     </figure>
   );
 }
