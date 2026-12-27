@@ -196,6 +196,8 @@ main :where(section + section) {
 .rm-table tbody th {
   font-weight: 600;
   color: var(--text);
+  /* Row labels ("Monthly use") stay on one line, even on a 390px phone. */
+  white-space: nowrap;
 }
 .rm-note {
   margin-top: 0.9rem;
@@ -562,6 +564,9 @@ main :where(section + section) {
 .rm-fixed .rm-key span {
   color: var(--text-muted);
 }
+.rm-fixed-fold { margin-block: 0.75rem; }
+.rm-fixed-fold summary { cursor: pointer; font-size: 0.9rem; color: var(--text-muted); padding: 0.4rem 0; }
+.rm-fixed-fold ul { list-style: none; margin: 0.5rem 0 0; padding: 0; display: grid; gap: 0.45rem; }
 .rm-queue-select {
   display: flex;
   align-items: center;

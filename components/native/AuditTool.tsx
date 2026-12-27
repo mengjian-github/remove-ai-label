@@ -253,23 +253,12 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
               <div className="rm-audit" role="region" aria-label={t.auditTitle}>
                 {audit.emptySources.length>0?<p className="rm-localnote">No fields detected in {audit.emptySources.join(", ")}.</p>:null}
                 {fieldList.length ? (
+                  <>
                   <ul className="rm-choices">
                     {fieldList.map(field => {
                       const locked = protectedField(field);
                       const blocked = sharedFields.includes(field);
-                      const reason = field.provenance ? t.keepProvenance : field.attribution ? t.keepCredit : t.keep;
-                      if (locked || blocked) {
-                        // Protected fields are information, not a control: shown as plain rows.
-                        return (
-                          <li key={field.id} className="rm-fixed">
-                            <span className="rm-key">
-                              <strong>{field.name}</strong>
-                              <span>{field.source} · {reason}</span>
-                            </span>
-                            <span className="rm-value">{field.value}</span>
-                          </li>
-                        );
-                      }
+                      if (locked || blocked) return null;
                       return (
                         <li key={field.id}>
                           <label>
@@ -287,6 +276,27 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
                       );
                     })}
                   </ul>
+                  {(() => {
+                    const fixed = fieldList.filter(f => protectedField(f) || sharedFields.includes(f));
+                    if (!fixed.length) return null;
+                    return (
+                      <details className="rm-fixed-fold">
+                        <summary>Protected fields kept ({fixed.length})</summary>
+                        <ul>
+                          {fixed.map(field => (
+                            <li key={"fixed-" + field.id} className="rm-fixed">
+                              <span className="rm-key">
+                                <strong>{field.name}</strong>
+                                <span>{field.source} · kept</span>
+                              </span>
+                              <span className="rm-value">{field.value}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </details>
+                    );
+                  })()}
+                  </>
                 ) : <button type="button" className="rm-quiet" onClick={reset}>{t.startOver}</button>}
                 {fieldList.some(f => f.provenance) ? <p className="rm-warn">{t.c2paWarning}</p> : null}
                 {plan && fieldList.length > 0 ? (
