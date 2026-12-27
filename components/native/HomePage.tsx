@@ -6,6 +6,7 @@ import { resolveHref, type PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { MAX_FILE_BYTES, fmtBytes } from "./photoMeta";
 import AuditTool from "./AuditTool";
+import WorkedExample from "./WorkedExample";
 
 const t = uiStringsFor("en");
 const maxLabel = fmtBytes(MAX_FILE_BYTES);
@@ -18,6 +19,7 @@ export default function HomePage({ copy }: { copy: PageContent }) {
       <section className="rm-hero">
         <div className="rm-hero-text">
           <h1>{copy.h1}</h1>
+          {copy.heroHint ? <p className="rm-hero-hint">{String(copy.heroHint)}</p> : null}
           <p className="rm-hero-lead">{inline(copy.heroText)}</p>
           <ul className="rm-points">
             {(copy.points ?? []).map((point) => (
@@ -34,7 +36,9 @@ export default function HomePage({ copy }: { copy: PageContent }) {
       </section>
 
       {sections.map((section) =>
-        section.id === "features" ? (
+        section.id === "worked-example" ? (
+          <WorkedExample key={section.id} />
+        ) : section.id === "features" ? (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
             <ul className="rm-list-grid rm-list-grid-wide">
               {(section.cards ?? []).map((card) => (

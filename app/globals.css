@@ -577,3 +577,28 @@ main :where(section + section) {
   flex: 1;
   min-width: 0;
 }
+
+/* --- Homepage hero hint + worked example ------------------------------ */
+
+.rm-hero-hint {
+  font-size: var(--text-small, 0.9375rem);
+  color: var(--color-fg-muted, var(--muted, inherit));
+  margin: var(--space-2) 0 0;
+}
+
+.rm-we-steps {
+  list-style: decimal;
+  padding-left: 1.25rem;
+  margin: var(--space-3) 0 0;
+  display: grid;
+  gap: var(--space-2);
+}
+.rm-we-step {
+  max-width: 72ch;
+}
+.rm-we-check {
+  color: var(--ok, var(--color-ok, inherit));
+}
+.rm-we-kept {
+  color: var(--muted, var(--color-fg-muted, inherit));
+}
