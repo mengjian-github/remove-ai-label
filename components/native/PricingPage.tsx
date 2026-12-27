@@ -4,10 +4,11 @@ import { CopySection, PageClosing } from "./SectionParts";
 import type { PageContent } from "@/lib/content";
 
 /**
- * Pricing: the three plans side by side with their period switch, then every
- * approved section of content/pricing.json in order — limits table, the
- * first-month offer, what the paid plans change, and the FAQ questions as
- * rows. Nothing is sold from this page while the site launches free first.
+ * Pricing: the three plans side by side with the kit's monthly / annual
+ * switch, then every approved section of content/pricing.json in order —
+ * limits table, the first-month offer, what the paid plans change, and the
+ * FAQ questions as rows. Both period sets stay in the HTML; the switch's
+ * radios and each card's data-billing attribute decide which set shows.
  */
 export default function PricingPage({
   copy,
@@ -18,58 +19,23 @@ export default function PricingPage({
 }) {
   const sections = copy.sections ?? [];
 
-  const tiers = [
-    {
-      name: "Free",
-      price: "$0",
-      period: "forever",
-      note: "Every photo, on your own device.",
-      includes: [
-        "Up to 10 photos per batch on your device",
-        "Full metadata audit before and after",
-        "Export a clean copy or keep the original",
-        "Works offline once the page has loaded",
-      ],
-      action: (
-        <Link className="ss-primary" href={activePath}>
-          Clean a photo free
-        </Link>
-      ),
-    },
-    {
-      name: "Pro",
-      price: "$10",
-      period: "per month",
-      note: "$1 for your first month, then $10. Annual billing is $100.",
-      includes: [
-        "200 photo cleanups a month",
-        "ZIP batches of up to 200 photos",
-        "Saved presets for repeat jobs",
-        "Before and after reports",
-      ],
-      action: (
-        <span className="rm-tier-soon" aria-disabled="true">
-          Coming soon
-        </span>
-      ),
-    },
-    {
-      name: "Studio",
-      price: "$20",
-      period: "per month",
-      note: "For larger batches. Annual billing is $200.",
-      includes: [
-        "500 photo cleanups a month",
-        "ZIP batches of up to 500 photos",
-        "Saved presets and batch history",
-        "Priority support",
-      ],
-      action: (
-        <span className="rm-tier-soon" aria-disabled="true">
-          Coming soon
-        </span>
-      ),
-    },
+  const freeIncludes = [
+    "Up to 10 photos per batch on your device",
+    "Full metadata audit before and after",
+    "Export a clean copy or keep the original",
+    "Works offline once the page has loaded",
+  ];
+  const proIncludes = [
+    "200 photo cleanups a month",
+    "ZIP batches of up to 200 photos",
+    "Saved presets for repeat jobs",
+    "Before and after reports",
+  ];
+  const studioIncludes = [
+    "500 photo cleanups a month",
+    "ZIP batches of up to 500 photos",
+    "Saved presets and batch history",
+    "Priority support",
   ];
 
   return (
@@ -82,25 +48,106 @@ export default function PricingPage({
         lead={copy.heroText}
         aside={
           <p className="rm-note">
-            Free is the plan this site launches with. Pro and Studio open later.
+            Free stays free. Pro and Studio check out through Stripe — card
+            details never reach this site.
           </p>
         }
       />
 
       <Section id="plans" title="Three plans">
-        <Plans>
-          {tiers.map((tier) => (
-            <PlanCard
-              key={tier.name}
-              name={tier.name}
-              price={tier.price}
-              period={tier.period}
-              terms={tier.note}
-              features={tier.includes}
-              action={tier.action}
-            />
-          ))}
+        <Plans periods={{ month: "Monthly", year: "Annual" }}>
+          <PlanCard
+            name="Free"
+            price="$0"
+            period="forever"
+            terms="Every photo, on your own device."
+            features={freeIncludes}
+            action={
+              <Link className="ss-primary" href={activePath}>
+                Clean a photo free
+              </Link>
+            }
+          />
+          <PlanCard
+            name="Pro"
+            price="$10"
+            period="per month"
+            terms="$1 for your first month, then $10. Annual billing is $100."
+            features={proIncludes}
+            billing="month"
+            action={
+              <a
+                className="ss-primary"
+                href="/api/pay/checkout?plan=pro"
+                data-shipsite-checkout
+                data-product="pro"
+              >
+                Get Pro
+              </a>
+            }
+          />
+          <PlanCard
+            name="Studio"
+            price="$20"
+            period="per month"
+            terms="For larger batches. Annual billing is $200."
+            features={studioIncludes}
+            billing="month"
+            action={
+              <a
+                className="ss-primary"
+                href="/api/pay/checkout?plan=studio"
+                data-shipsite-checkout
+                data-product="studio"
+              >
+                Get Studio
+              </a>
+            }
+          />
+          <PlanCard
+            name="Pro"
+            price="$100"
+            period="per year"
+            terms="Same plan, billed once a year — for anyone cleaning images every month."
+            features={proIncludes}
+            billing="year"
+            action={
+              <a
+                className="ss-primary"
+                href="/api/pay/checkout?plan=pro-annual"
+                data-shipsite-checkout
+                data-product="pro-annual"
+              >
+                Get Pro
+              </a>
+            }
+          />
+          <PlanCard
+            name="Studio"
+            price="$200"
+            period="per year"
+            terms="Same plan, billed once a year — for teams running large batches year-round."
+            features={studioIncludes}
+            billing="year"
+            action={
+              <a
+                className="ss-primary"
+                href="/api/pay/checkout?plan=studio-annual"
+                data-shipsite-checkout
+                data-product="studio-annual"
+              >
+                Get Studio
+              </a>
+            }
+          />
         </Plans>
+        <p className="rm-note" style={{ marginTop: "1.25rem" }}>
+          Already subscribed?{" "}
+          <a href="/api/pay/portal" data-shipsite-billing-portal>
+            Manage or cancel your subscription
+          </a>{" "}
+          in the billing portal.
+        </p>
       </Section>
 
       {sections
