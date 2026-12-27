@@ -693,9 +693,9 @@
       "file-transform"
     ],
     "requiresAuth": true,
-    "requiresBilling": false
+    "requiresBilling": true
   },
-  "publicSalesAllowed": false,
+  "publicSalesAllowed": true,
   "runtimePrivacy": {
     "analytics": "aggregate",
     "requiresConsent": false
@@ -865,13 +865,6 @@
   "footerNote": "Remove AI Label is an independent site, not affiliated with Instagram, TikTok, Etsy, Adobe, C2PA or any platform that labels images. Estimates and audit output are informational, not legal or compliance advice.",
   "attribution": false,
   "contactEmail": "hello@remove-ai-label.net",
-  "freeFirstLaunch": {
-    "reason": "no_domain",
-    "deferred": [
-      "own_domain",
-      "google_sign_in"
-    ]
-  },
   "analyticsTags": {
     "ga4": "G-EMLSK5158M",
     "clarity": "zyccara4eu",

@@ -256,6 +256,11 @@ async function payCheckout(request, env) {
     mode: "subscription",
     "line_items[0][price]": priceId,
     "line_items[0][quantity]": 1,
+    // Intro offer ($1 first month on Pro monthly): the platform's own first-time
+    // promotion code, restricted to a customer's first purchase on Stripe.
+    ...(tierId === "pro-monthly" && env.STRIPE_PROMO_PRO_MONTHLY
+      ? { "discounts[0][promotion_code]": env.STRIPE_PROMO_PRO_MONTHLY }
+      : {}),
     client_reference_id: user.user_id,
     success_url: `${origin}/api/pay/return?order=${orderId}&session_id={CHECKOUT_SESSION_ID}`,
     cancel_url: `${origin}/pricing/?checkout=cancelled`,
