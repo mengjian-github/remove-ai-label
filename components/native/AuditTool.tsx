@@ -49,13 +49,8 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
   const fileRef = useRef<HTMLInputElement>(null);
   const generation = useRef(0);
   const downloadRef = useRef<HTMLAnchorElement>(null);
-  useEffect(() => {
-    if (!clean || exports.length!==1) return;
-    const frame = requestAnimationFrame(() => downloadRef.current?.click());
-    return () => {
-      cancelAnimationFrame(frame);
-    };
-  }, [clean,exports]);
+  // No automatic download: an auto-triggered download can collide with a
+  // navigation and fail it. The visible Download link is the only path.
 
   const reset = useCallback(() => {
     ++generation.current;
@@ -235,8 +230,12 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
             </Dropzone>
             <p className="rm-localnote">{t.localNote} Choose up to 10 photos, 15 MB each.</p>
             {items.length>1?<div className="rm-queue" role="group" aria-label="Review each photo">
-              {items.map((item,i)=><button type="button" key={i} aria-pressed={i===active} onClick={()=>showEntry(i)}
-                disabled={stage==="working-export"}>{i+1}. {item.file.name} · {removalPlan(item.result,item.choices).removed.length} selected</button>)}
+              <label className="rm-queue-select">
+                Photo
+                <select value={active} disabled={stage==="working-export"} onChange={(e)=>showEntry(Number(e.target.value))}>
+                  {items.map((item,i)=><option key={i} value={i}>{i+1}. {item.file.name} · {removalPlan(item.result,item.choices).removed.length} selected</option>)}
+                </select>
+              </label>
             </div>:null}
           </div>
         }
@@ -259,16 +258,28 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
                       const locked = protectedField(field);
                       const blocked = sharedFields.includes(field);
                       const reason = field.provenance ? t.keepProvenance : field.attribution ? t.keepCredit : t.keep;
+                      if (locked || blocked) {
+                        // Protected fields are information, not a control: shown as plain rows.
+                        return (
+                          <li key={field.id} className="rm-fixed">
+                            <span className="rm-key">
+                              <strong>{field.name}</strong>
+                              <span>{field.source} · {reason}</span>
+                            </span>
+                            <span className="rm-value">{field.value}</span>
+                          </li>
+                        );
+                      }
                       return (
                         <li key={field.id}>
                           <label>
                             <input type="checkbox" checked={selected.has(field.id)}
-                              disabled={locked || stage === "working-export"}
+                              disabled={stage === "working-export"}
                               onChange={() => toggle(field.id, locked)}
-                              aria-label={formatMessage(t.fieldChoice, { action: locked ? reason : t.chooseClean, source: field.source, name: field.name })} />
+                              aria-label={formatMessage(t.fieldChoice, { action: t.chooseClean, source: field.source, name: field.name })} />
                             <span className="rm-key">
                               <strong>{field.name}</strong>
-                              <span>{field.source}{locked ? " · " + reason : blocked ? " · " + t.keep : ""}</span>
+                              <span>{field.source}</span>
                             </span>
                             <span className="rm-value">{field.value}</span>
                           </label>

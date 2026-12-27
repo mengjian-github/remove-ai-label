@@ -38,7 +38,32 @@
     {
       "id": "paid-plans",
       "title": "Paid plans",
-      "body": "Subscriptions renew automatically at the price shown on the pricing page until cancelled. You can cancel anytime through the contact form; your plan then runs to the end of the paid period. Refunds follow the refund policy."
+      "body": "Subscriptions renew automatically at the price shown on the pricing page until cancelled. You can cancel anytime through the contact form; your plan then runs to the end of the paid period. Refunds follow the refund policy.",
+      "table": {
+        "columns": [
+          "Plan",
+          "What it adds",
+          "Price"
+        ],
+        "rows": [
+          [
+            "Free",
+            "Single photos and small batches, all in the browser",
+            "$0"
+          ],
+          [
+            "Pro",
+            "Bigger local batches and saved cleaning presets",
+            "$10 / month"
+          ],
+          [
+            "Studio",
+            "Everything in Pro at higher limits",
+            "$25 / month"
+          ]
+        ],
+        "note": "Paid plans are announced on the pricing page; until launch the tool is free."
+      }
     },
     {
       "id": "changes",

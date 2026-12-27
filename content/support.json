@@ -23,19 +23,19 @@
       "items": [
         {
           "title": "A file is rejected",
-          "body": "The tool accepts JPG, PNG and WebP. Animated images, corrupted files and files above the size limit are refused safely — try re-exporting the image first."
+          "body": "JPG, PNG and WebP only. Animated, corrupted or oversized files are refused safely — try re-exporting the image first."
         },
         {
           "title": "Tags reappear after cleaning",
-          "body": "Re-save or synchronise the file in another app and it may write exif data back. Run the tool again on the new file and read the after-scan."
+          "body": "Another app may write exif data back when it re-saves the file. Run the tool again on the new file and read the after-scan."
         },
         {
           "title": "Tag types you may see",
-          "body": "EXIF (camera and GPS data), XMP and iptc metadata (source and credit fields), and png text chunks on PNG files. The tool lists what it finds and what it removed."
+          "body": "EXIF (camera and GPS data), XMP and IPTC source fields, and PNG text chunks — see the [EXIF tag inventories](https://exiftool.org/tag-names/). The tool lists what it finds and what it removed."
         },
         {
           "title": "A credit or signature disappeared",
-          "body": "Removing provenance fields can trigger signature invalidation of Content Credentials. The tool warns before optional removals and keeps your original file — always export a new copy, never overwrite."
+          "body": "Optional removals can invalidate [Content Credentials](https://c2pa.org/specifications/). The tool warns before them and keeps your original file — always export a new copy."
         }
       ]
     },
@@ -47,7 +47,27 @@
     {
       "id": "not-covered",
       "title": "What we cannot help with",
-      "body": "We cannot remove labels or watermarks a platform applied to published images, restore metadata that has already been removed and overwritten, or give legal advice on disclosure rules. Requests on those topics get a short explanation, not a fix."
+      "body": "We cannot remove labels or watermarks a platform applied to published images, restore metadata that has already been removed and overwritten, or give legal advice on disclosure rules. Requests on those topics get a short explanation, not a fix.",
+      "table": {
+        "head": [
+          "Request",
+          "What you get"
+        ],
+        "rows": [
+          [
+            "Remove a label or watermark a platform applied to a published image",
+            "A short explanation, not a fix"
+          ],
+          [
+            "Restore metadata already removed and overwritten",
+            "A short explanation, not a fix"
+          ],
+          [
+            "Legal advice on disclosure rules",
+            "A short explanation, not a fix"
+          ]
+        ]
+      }
     },
     {
       "id": "plans",
