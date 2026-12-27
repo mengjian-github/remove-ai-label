@@ -139,7 +139,7 @@
     },
     {
       "question": "How do yearly plans renew?",
-      "answer": "Yearly plans renew every 12 months from your purchase date at the yearly price shown on each plan card. Cancel through the contact form before the renewal date to stop the next charge."
+      "answer": "See the note under the billing table above: it covers when a yearly plan renews and how to cancel before the next charge."
     },
     {
       "question": "Does the free cleaner stay free?",
@@ -198,7 +198,7 @@
             "name": "How do yearly plans renew?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yearly plans renew every 12 months from your purchase date at the yearly price shown on each plan card. Cancel through the contact form before the renewal date to stop the next charge."
+              "text": "See the note under the billing table above: it covers when a yearly plan renews and how to cancel before the next charge."
             }
           },
           {
