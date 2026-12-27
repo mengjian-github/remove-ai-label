@@ -71,9 +71,13 @@ export default function PricingPage({
           />
           <PlanCard
             name="Pro"
-            price="$10"
-            period="per month"
-            terms="$1 for your first month, then $10. Annual billing is $100."
+            price="$1"
+            period={
+              <>
+                first month · <del>$10</del>
+              </>
+            }
+            terms="then $10/mo after your first month. Annual billing is $100."
             features={proIncludes}
             billing="month"
             action={
@@ -110,7 +114,6 @@ export default function PricingPage({
             price="$100"
             period="per year"
             terms="Same plan, billed once a year — for anyone cleaning images every month."
-            features={proIncludes}
             billing="year"
             action={
               <a
@@ -128,7 +131,6 @@ export default function PricingPage({
             price="$200"
             period="per year"
             terms="Same plan, billed once a year — for teams running large batches year-round."
-            features={studioIncludes}
             billing="year"
             action={
               <a

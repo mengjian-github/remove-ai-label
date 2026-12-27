@@ -102,7 +102,16 @@
     {
       "id": "annual",
       "title": "Yearly billing",
-      "body": "Every paid plan also comes billed every 12 months, about 17% less than paying monthly. The yearly prices sit on each plan card above, next to the plan they belong to."
+      "body": "Every paid plan also comes billed every 12 months, about 17% less than paying monthly. The yearly prices sit on each plan card above, next to the plan they belong to.",
+      "table": {
+        "caption": "Monthly vs yearly billing",
+        "columns": ["Plan", "Paying monthly", "Billed yearly", "You pay"],
+        "rows": [
+          { "cells": ["Pro", "$10/mo — $120 a year", "$100 once a year", "$100 — about 17% less"] },
+          { "cells": ["Studio", "$20/mo — $240 a year", "$200 once a year", "$200 — about 17% less"] }
+        ],
+        "note": "Yearly plans renew every 12 months from the purchase date. Cancel before the renewal to stop the next charge."
+      }
     },
     {
       "id": "trust",
