@@ -24,7 +24,7 @@ export default async function Page() {
         id="related-pages"
         title="Related page"
         lead={inline(
-          "How this site handles the files you run here is set out in the [privacy policy](/privacy/). For cleaning many photos in one pass, see the [batch AI label cleaner](/batch-ai-label-cleaner/).",
+          "How this site handles the files you run here is set out in the [privacy policy](/privacy/). For cleaning many photos in one pass, see the [batch AI label cleaner](/batch-ai-label-cleaner/). For the fields that carry AI labels and how to check them, see the [AI label detection guide](/guides/ai-label-detection/).",
         )}
       />
     </SiteChrome>

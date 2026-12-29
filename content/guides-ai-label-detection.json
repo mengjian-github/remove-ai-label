@@ -1,0 +1,94 @@
+{
+  "title": "AI Label Detection Metadata: Fields & How to Check",
+  "description": "How AI labels are detected in photo metadata: the C2PA, XMP, IPTC and PNG text fields that carry them, and how to check your own photos with a local audit.",
+  "h1": "How to Detect AI Labels in Photo Metadata",
+  "heroText": "AI labels in a file are detected by reading its metadata carriers, not by guessing from pixels. This guide maps those carriers, shows you how to record an audit reproducibly, and explains what a rescan can—and cannot—prove. When you are ready to inspect a photo, use the [local audit](/) in your browser.",
+  "ctas": [
+    {
+      "label": "Check a photo locally",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": "Short answer: read the carriers, then check the actual file",
+      "body": "AI label detection in metadata works by reading named places where software can write provenance or generation information: C2PA Content Credentials manifests, XMP tags and their history entries, IPTC digital-source fields, and text chunks in PNG files. EXIF capture fields and format-specific containers also belong in an audit because they provide context, even when they do not explicitly name AI generation. Detecting these carriers is different from judging the pixels: a metadata check reports what is written inside the file and whether the relevant evidence can be read.\n\n“Checking” a photo therefore means inspecting its structures and field names, recording what is present, and distinguishing a found label from an unknown or unreadable area. A browser-based audit can perform that reading locally on your own device, so the image does not need to be uploaded to a server for you to see its reported metadata. The same approach works in reverse: after making an edit, you inspect the new file’s bytes rather than trusting the settings screen that produced it.",
+      "items": [
+        {
+          "title": "Evidence, not a verdict",
+          "body": "A reported field is evidence about the file’s metadata. It is not an independent examination of how the picture was made."
+        },
+        {
+          "title": "Named locations",
+          "body": "Useful checks say where they looked—manifest, XMP, IPTC, EXIF, or PNG text—instead of returning only a generic clean or AI score."
+        }
+      ]
+    },
+    {
+      "id": "field-map",
+      "title": "Field-by-field map: where AI labels live and how each is found",
+      "body": "A complete field map separates containers from the claims inside them. C2PA is a provenance manifest structure, while XMP, IPTC, EXIF, and PNG text are carriers that can hold related descriptions. The same intended claim can be expressed differently, and one file can contain several carriers at once. Detection should report each location independently so that removing one entry is not mistaken for removing every possible disclosure.\n\nFor C2PA, an audit looks for a Content Credentials manifest associated with the file and reports its presence separately from its signature status. Presence answers “is a manifest here?” Signature validation asks a narrower technical question about the signed provenance data. For XMP, read the property names and values, then inspect history or provenance-related entries as well: a current description and a recorded editing event are different evidence. IPTC checks concentrate on digital-source properties, where the value’s meaning matters alongside the property name. EXIF checks list camera and capture fields for context; ordinary exposure or model data does not itself identify generative software.\n\nPNG needs explicit text-chunk inspection. tEXt and iTXt are storage locations, not claim names: software may put a tool name, prompt-related note, or other producer information inside them. A detector that only queries familiar XMP property names can overlook a declaration stored as plain text. Conversely, an unfamiliar keyword in a text chunk should be reported as text to interpret, not automatically promoted to proof of AI generation.\n\nFormat changes where you look and how much remains after an export. JPG commonly carries EXIF and other metadata segments and can also carry XMP, IPTC, and Content Credentials, so a JPG report should not be reduced to camera settings. PNG adds its chunk structure, making tEXt and iTXt checks essential alongside any embedded XMP or C2PA data. WebP is a container with its own metadata chunks; support in a viewer’s details panel may lag behind what is actually embedded. Do not infer absence in any format from a missing row in an operating-system dialog."
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: run the tagged sample and record a paired audit",
+      "body": "Use the built-in tagged sample so your baseline contains known test material, then make the worksheet below part of your own run. Because sample contents and displayed labels belong to the version you are running, copy the exact field names and values from its audit rather than substituting examples from an article. This keeps the walkthrough reproducible without pretending that a predicted reading is an observed one.\n\n**1. Establish the baseline.** Open the tagged sample in the [working audit](/) and wait for its report to finish. Before selecting anything, record the filename or sample identifier and every reported group. Expand the groups that are collapsed. For C2PA, copy both the manifest finding and its signature-status wording. For XMP and IPTC, copy complete property names and values; for PNG text, record the chunk keyword as well as the text the audit exposes. Keep any separate EXIF rows in a context column so they are not accidentally counted as explicit AI labels.\n\n**2. Make a narrow, editable selection.** Start with the explicit AI-label entries you can identify in the report. Leave creator, credit, and other attribution fields out of this test. Write down your selected entries before exporting. If you want to test a carrier-level hypothesis, run a second variation later—for example, compare removing an XMP property with removing the text chunk that separately names a producer—rather than changing several decisions at once.\n\n**3. Export and preserve the baseline.** Save the new file with a distinct name and keep the original sample unchanged. Do not rename the download to resemble the original or drag the original file back into the rescan slot. The baseline and candidate reports should refer to different files, even when their previews look identical.\n\n**4. Rescan the export as a new input.** Drop the downloaded file into a fresh audit and wait for completion. Copy its findings into the right-hand column using the exact labels shown there. “Not listed” means the audit’s fresh report does not list that entry for the exported bytes; it should not be typed into the worksheet merely because you cleared a checkbox earlier.\n\nUse this table as the record, replacing every instruction in brackets with what your run reports:",
+      "items": [
+        {
+          "title": "Reading the paired difference",
+          "body": "A convincing removal row has a specific entry in the baseline and that same entry absent from the export’s fresh report. Rows for retained fields should still match where you expected them to survive."
+        },
+        {
+          "title": "Troubleshooting a surviving entry",
+          "body": "Confirm the downloaded file was rescanned, check that the name is identical rather than merely similar, and look for the same claim in another carrier. An XMP property and a PNG text declaration are separate rows even if they describe the same software."
+        },
+        {
+          "title": "Troubleshooting an unexpected change",
+          "body": "If a field you intended to preserve disappears or a signature-status message changes, stop and inspect your selection and export warnings. Treat that as a finding about the export, not as a cosmetic difference between reports."
+        }
+      ]
+    },
+    {
+      "id": "why-tools-disagree",
+      "title": "Why two detection tools can report different results",
+      "body": "Disagreement often begins with coverage. A cleaner or viewer built around JPG metadata may enumerate EXIF and a familiar set of XMP or IPTC properties while never enumerating PNG tEXt and iTXt chunks. It can then report nothing in a file that still carries a readable text declaration. Before comparing conclusions, compare the tool’s format support and its stated list of carriers; “checked metadata” is not a precise scope by itself.\n\nA second difference is layering. Better reports separate affirmative evidence from unknowns: a found digital-source value is evidence of that claim, whereas an unreadable container, an unsupported structure, or a field a tool did not inspect belongs in a different category from “absent.” A simple checker may flatten both into a green clean result. Look for reports that show what was actually examined and avoid treating a blank list as proof that every possible carrier was readable.\n\nC2PA adds a signature question that a plain field scanner may not answer. One tool can say a manifest exists, another can add that its signature is valid, invalid, or not verifiable in that environment, and a third can omit C2PA entirely. Those are different observations, not necessarily contradictory ones. Likewise, a signature failure is a statement about validating signed provenance; it should not be silently rewritten as proof that a particular AI claim is false.\n\nFinally, platforms need not read the same fields as a generic EXIF viewer. A publishing service can build its label decision around selected provenance, source, or account signals while your desktop details panel shows only camera properties. Matching an EXIF viewer is therefore not a reliable model of a platform’s label logic."
+    },
+    {
+      "id": "recheck-after-export",
+      "title": "Re-check after export: prove it on the file you will publish",
+      "body": "Verification has to follow the file lifecycle, not the interface’s checklist. Keep the original report for comparison, then export and download the candidate. Open a fresh audit for that downloaded file so its input is the new byte sequence. The meaningful comparison is a paired report: entries present before the edit set against entries actually found after it.\n\nCheck three things in that pair. First, every label you selected for removal should be absent under the same carrier and field name. Second, entries you meant to keep should be accounted for, rather than assumed safe because the preview still looks right. Third, review signature-status messages and any unknown or unreadable findings instead of focusing only on explicit AI labels.\n\nIf the exported report still contains a declaration, repeat from that finding: identify its carrier, revisit whether that carrier was included in your selection, and export again. Do not publish the earlier download on the strength of a successful-looking confirmation message. The file attached to your post, sent to a client, or uploaded to a store is the artifact that needs the clean report."
+    },
+    {
+      "id": "boundaries",
+      "title": "Boundaries: what metadata inspection cannot establish",
+      "body": "An empty metadata set does not prove that a photograph was made by a human. Metadata can be absent because software never wrote it, because an editor or messaging service stripped it, or because a prior export discarded it. Pixels are not examined by this kind of audit, and the tool does not turn missing fields into an authorship verdict. Conversely, a found producer or digital-source field describes a file claim that can be edited; report it as evidence of what the file carries, not as infallible provenance.\n\nA label displayed by a platform is separate from metadata inside your file. A service may keep its own classification, associate a label with an account or asset record, or apply a visible badge after upload. File-level metadata cleanup changes only what is in the exported file. It cannot remove that platform-side label, a badge already attached to an existing post, or an invisible watermark embedded in the pixels.\n\nThere is also a provenance cost to editing signed material. Cleaning or altering content associated with a C2PA manifest can invalidate its signature. An invalid signature can weaken trust in the remaining provenance even where some metadata is still readable. That is why manifest presence, signature validity, and the decision to remove entries deserve separate attention, and why the export warnings should be read before you save.",
+      "items": [
+        {
+          "title": "Keep the three questions separate",
+          "body": "What does the file contain? Is signed provenance still valid? What label, if any, does a platform display? A single answer to the first cannot settle the other two."
+        }
+      ]
+    },
+    {
+      "id": "next-step",
+      "title": "Check your own photos with the local audit",
+      "body": "Drop a JPG, PNG, or WebP into the [browser-based audit](/), let it finish reading, and start with the report rather than preselected deletions. A short rule for your first pass: write down what you intend to remove, keep attribution by default, and judge the result from the rescan of your download.\n\nLocation, device, and coordinate entries need a separate privacy pass; the [metadata privacy guide](/guides/metadata-privacy/) covers that selection without treating every descriptive field as an AI label. When you have several images to process and review together, use the [batch AI label cleaner](/batch-ai-label-cleaner/) rather than repeating a single-file walkthrough by hand."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Why do two AI metadata checkers report different fields?",
+      "answer": "They may inspect different containers, expose different groups, or use different labels for the same underlying finding. Compare whether each one enumerates PNG text chunks, XMP history, IPTC source values, and C2PA manifests, and whether it distinguishes an unread area from an absent field. A property present in a raw dump but hidden in a summarized report is another common source of mismatch."
+    },
+    {
+      "question": "Does missing metadata mean the photo is not AI-generated?",
+      "answer": "No. It means the inspection found no metadata evidence for that conclusion within what it could read. Absence cannot distinguish a human photograph from a generated image whose provenance data was never written or was later removed."
+    },
+    {
+      "question": "Will cleaning metadata remove the AI label shown by a platform?",
+      "answer": "Not as a general guarantee. Cleaning can change metadata carried by a newly exported upload, but an existing platform badge or classification may be stored and enforced by the service itself. Follow that service’s own disclosure or appeal process for the displayed label."
+    }
+  ]
+}

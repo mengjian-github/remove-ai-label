@@ -259,6 +259,17 @@
       "navLabel": "Batch cleaner",
       "lastModified": "2026-12-27",
       "canonical": "/batch-ai-label-cleaner/"
+    },
+    {
+      "path": "/guides/ai-label-detection/",
+      "contentKey": "guides-ai-label-detection",
+      "role": "guide",
+      "title": "AI Label Detection Metadata: Fields & How to Check",
+      "description": "How AI labels are detected in photo metadata: the C2PA, XMP, IPTC and PNG text fields that carry them, and how to check your own photos with a local audit.",
+      "index": true,
+      "navLabel": "AI label detection",
+      "lastModified": "2026-12-29",
+      "canonical": "/guides/ai-label-detection/"
     }
   ],
   "nav": [
@@ -277,6 +288,10 @@
     {
       "label": "Metadata privacy guide",
       "href": "/guides/metadata-privacy/"
+    },
+    {
+      "label": "AI label detection",
+      "href": "/guides/ai-label-detection/"
     },
     {
       "label": "Support",
@@ -843,6 +858,10 @@
         {
           "label": "Metadata privacy guide",
           "href": "/guides/metadata-privacy/"
+        },
+        {
+          "label": "AI label detection",
+          "href": "/guides/ai-label-detection/"
         }
       ]
     },
