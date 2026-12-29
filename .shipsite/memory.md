@@ -8,7 +8,8 @@ One line per entry: `- date · what — why: reason (from where)`.
 An owner decision that relays your words reads `- date · intent — owner's words: "…" — examples, not rules: … — why: …`: your words kept verbatim, the intent in one sentence, and what you named only as an example.
 
 ## Owner decisions
-_(none yet)_
+- 2026-12-28 · 站点的权益恢复与支付履约只认本站、同单、同档和已付事件的回调：首个合法回调恢复权益，未付或测试回执不开通，并保留历史权益、去重、失败重试和全退撤权。 — owner's words: "只认本站、同单、同档和已付事件，首个合法回调能恢复权益，未付或测试回执不得开通，保留历史权益、去重、失败重试和全退撤权。" — why: 操作者要求把本地额度、购买恢复与支付履约修正合入六文件改动，且恢复逻辑必须严格防未付与测试回执误开通。 (from owner)
+- 2026-12-28 · 站点保留当前定价、旧订阅、首页、隐私信息、本地免费处理与原文件大小上限，不随这次改动变更。 — owner's words: "保留当前定价、旧订阅、首页、隐私信息、本地免费处理与原文件大小上限。" — why: 操作者明确要求在合入修正时保留这些现有决定。 (from owner)
 
 ## Never do
 _(none yet)_
