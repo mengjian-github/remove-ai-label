@@ -393,9 +393,9 @@ function asField(f: Omit<MetaField, "id" | "basis"> & { basis?: MetaBasis }, ind
 
 /* ----------------------------------------------------------------- audit -- */
 
-export async function auditFile(file: File): Promise<Audit> {
-  if (file.size > MAX_FILE_BYTES) {
-    throw new MetaError("too-large", `${file.name} is too large — ${fmtKB(file.size)}; the audit handles single files up to 15 MB`);
+export async function auditFile(file: File, maxMb:15|50=15): Promise<Audit> {
+  if (file.size > (maxMb===50 ? 50 * 1024 * 1024 : MAX_FILE_BYTES)) {
+    throw new MetaError("too-large", `${file.name} is too large — ${fmtKB(file.size)}; the audit handles single files up to ${maxMb} MB`);
   }
   const bytes = new Uint8Array(await file.arrayBuffer());
   const sig = ascii(bytes, 0, 4);

@@ -23,13 +23,15 @@ export function RestorePurchase() {
         window.location.href = `/api/auth/google/start?returnTo=${encodeURIComponent("/pricing?restore=1")}`;
         return;
       }
+      if (res.status === 409) {setState("none");setDetail("No unique verified purchase was found. Check the email on your receipt.");return;}
       if (!res.ok) {
         setState("error");
         setDetail("We could not check for purchases right now. Please try again.");
         return;
       }
-      if (data.restored || data.ok || data.granted) {
+      if (data.restored === true) {
         setState("restored");
+        window.dispatchEvent(new Event("audit:restored"));
         setDetail(`Your ${data.tier || data.plan || "paid"} plan is active on this account.`);
       } else {
         setState("none");

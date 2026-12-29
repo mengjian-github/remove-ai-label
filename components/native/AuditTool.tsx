@@ -20,6 +20,12 @@ import type { UiStrings } from "@/lib/ui-strings";
 import { formatMessage } from "@/lib/ui-strings";
 import { Dropzone, Fields, Field, PrimaryAction, ToolFrame } from "@/components/Layout";
 
+import {BASIC,checkAccess,confirmBatch,createArchives,type Access,type Archive} from "./batchAccess";
+type Recipe={name:string;fields:string[]};
+type Recent={key:string;count:number;at:string};
+const choiceKey=(f:MetaField)=>JSON.stringify([f.source,f.name]);
+const validRecipe=(r:Recipe)=>typeof r?.name==="string"&&Array.isArray(r.fields)&&r.fields.every(f=>typeof f==="string");
+
 type Stage = "idle" | "working" | "audited" | "working-export" | "done" | "error";
 
 export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: string }) {
@@ -31,10 +37,57 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
   const [items,setItems]=useState<Entry[]>([]);
   const [active,setActive]=useState(0);
   const [exports,setExports]=useState<CopyResult[]>([]);
+
+  const [demo,setDemo]=useState(false);
+  const [access,setAccess]=useState<Access>(BASIC);
+  const [packages,setPackages]=useState<Archive[]>([]);
+  const [useExtras,setUseExtras]=useState(true);
+  const [batchKey,setBatchKey]=useState("");
+  const [saved,setSaved]=useState<Recipe[]>([]);
+  const [recent,setRecent]=useState<Recent[]>([]);
+  const [notice,setNotice]=useState("");
+  const [presetName,setPresetName]=useState("");
+  const saveKey=access.ref?"audit-v1-"+access.ref:"";
+  const paid=access.tier!=="free";
+  const canUseBasic=items.length<=10&&items.every(e=>e.file.size<=MAX_FILE_BYTES);
+  const premium=paid && !demo && (!canUseBasic || useExtras);
+  const check=useRef(0);
+  const refresh=useCallback(async()=>{
+    const id=++check.current;
+    const next=await checkAccess();
+    if(id===check.current)setAccess(next);
+    return next;
+  },[]);
+  useEffect(()=>{
+    const sync=()=>void refresh();
+    const shown=(event:PageTransitionEvent)=>{if(event.persisted)sync()};
+    const visible=()=>{if(document.visibilityState==="visible")sync()};
+    sync();
+    window.addEventListener("pageshow",shown);
+    document.addEventListener("visibilitychange",visible);
+    window.addEventListener("audit:restored",sync);
+    return ()=>{
+      ++check.current;
+      window.removeEventListener("pageshow",shown);
+      document.removeEventListener("visibilitychange",visible);
+      window.removeEventListener("audit:restored",sync);
+    };
+  },[refresh]);
+  useEffect(()=>{
+    setPresetName("");setNotice("");setSaved([]);setRecent([]);
+    if(!saveKey)return;
+    try{
+      const recipes=JSON.parse(localStorage.getItem(saveKey)||"[]");
+      if(Array.isArray(recipes))setSaved(recipes.filter(validRecipe));
+      const recent=JSON.parse(localStorage.getItem(saveKey+"-recent")||"[]");
+      if(Array.isArray(recent)&&access.tier==="studio")setRecent(recent.filter(r=>r&&Number.isInteger(r.count)&&typeof r.at==="string"));
+    }catch{setNotice("Device storage is unavailable. You can still download copies.")}
+  },[saveKey,access.tier]);
+
   const urls=useRef<string[]>([]);
   const discard=useCallback(()=>{
     for(const url of urls.current) URL.revokeObjectURL(url);
-    urls.current=[];
+    urls.current=[];setPackages([]);
     setExports([]);
     setClean(null);
     setRescan(null);
@@ -63,19 +116,21 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
     setFileName("");
   }, [t,discard]);
 
-  const runAudit = useCallback(async (files:File[])=>{
+  const runAudit = useCallback(async (files:File[],example=false)=>{
+    setDemo(example);
     const current=++generation.current;
     setItems([]);setActive(0);setSelected(new Set());setAudit(null);
     discard();setError(null);setFileName("");setStage("working");setStatus(t.statusReading);
     let at=0;
     try {
-      if(files.length>10) throw Error("batch");
+      if(files.length>access.limit) throw Error("batch");
+      setBatchKey(crypto.randomUUID());setUseExtras(!example);
       const list:Entry[]=[];
       for (const file of files) {
         if(current!==generation.current)return;
         setFileName(file.name);
         if(files.length>1)setStatus("Reading photo "+(at+1)+" of "+files.length);
-        const result=await auditFile(file);
+        const result=await auditFile(file,access.mb);
         const initial=removalPlan(result,new Set(result.fields.map(f=>f.id)));
         list.push({file,result,choices:new Set(initial.removed.map(f=>f.id))});
         at++;
@@ -86,13 +141,13 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
     } catch(err) {
       if(current!==generation.current)return;
       const code=err instanceof MetaError?err.code:"corrupt";
-      const message=files.length>10?"Choose up to 10 photos per batch. No files were changed.":
-        code==="too-large"?"This photo is too large. "+formatMessage(t.errorTooLarge,{limit:maxLabel}):
+      const message=files.length>access.limit?"Choose up to "+access.limit+" photos per batch. No files were changed.":
+        code==="too-large"?"This photo is too large. "+formatMessage(t.errorTooLarge,{limit:access.mb===50?"50 MB":maxLabel}):
         code==="unsupported"?t.errorUnsupported:t.errorRead;
-      setError({message:files.length>1&&files.length<=10 ? "Photo "+(at+1)+". "+message:message,retryable:true});
+      setError({message:files.length>1&&files.length<=access.limit ? "Photo "+(at+1)+". "+message:message,retryable:true});
       setStage("error");setStatus(t.auditFailed);
     }
-  },[discard,t,maxLabel]);
+  },[discard,t,maxLabel,access.limit,access.mb]);
 
   const onFiles=useCallback((list:FileList|null)=>{
     if(list?.length) void runAudit(Array.from(list));
@@ -107,11 +162,12 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
   const useSample = useCallback(async () => {
     const turn=++generation.current;
     const sample=await buildTaggedSample();
-    if(turn===generation.current)void runAudit([sample]);
+    if(turn===generation.current)void runAudit([sample],true);
   }, [runAudit]);
 
   const toggle = useCallback((id: string, locked: boolean) => {
     if (locked || stage === "working-export") return;
+    setBatchKey(crypto.randomUUID());
     discard();
     setError(null);
     setStage("audited");
@@ -121,6 +177,38 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
     setSelected(next);
     setItems(prev=>prev.map((entry,i)=>i===active?{...entry,choices:next}:entry));
   }, [stage, t,active,selected,discard]);
+
+
+  function savePresets(list:Recipe[]) {
+    if(!saveKey)return false;
+    try{localStorage.setItem(saveKey,JSON.stringify(list));setSaved(list);return true}
+    catch{setNotice("Could not save on this device. Check available storage.");return false}
+  }
+  function savePreset() {
+    if(!audit||!paid||!saveKey)return;
+    const name=presetName.trim();
+    if(!name || name.length>48 || saved.some(p=>p.name===name)){setNotice("Choose a unique name, up to 48 characters.");return}
+    if(access.tier==="pro"&&saved.length>=50){setNotice("Remove an old preset to add another.");return}
+    const fields=audit.fields.filter(f=>selected.has(f.id)&&!protectedField(f)).map(choiceKey);
+    if(!fields.length){setNotice("Select a removable field before saving.");return}
+    if(savePresets([...saved,{name,fields}])){setNotice("Preset saved on this device.");setPresetName("")}
+  }
+  function applyPreset(preset:Recipe) {
+    if(!saveKey||stage!=="audited")return;
+    const next=items.map(e=>{
+      const chosen=e.result.fields.filter(f=>!protectedField(f)&&preset.fields.includes(choiceKey(f)));
+      const safe=removalPlan(e.result,new Set(chosen.map(f=>f.id)));
+      return {...e,choices:new Set(safe.removed.map(f=>f.id))};
+    });
+    setItems(next);setSelected(next[active].choices);setBatchKey(crypto.randomUUID());
+    setNotice("Preset applied to matching fields. Check each photo before exporting.");
+  }
+  function remember(n:number,key:string) {
+    if(!saveKey||access.tier!=="studio")return;
+    const next=[{count:n,at:new Date().toISOString(),key},...recent.filter(r=>r.key!==key)].slice(0,50);
+    try{localStorage.setItem(saveKey+"-recent",JSON.stringify(next));setRecent(next)}
+    catch{setNotice("History couldn't be saved on this device. Your download is ready.")}
+  }
 
   function showEntry(i:number){
     if(stage==="working-export"||!items[i])return;
@@ -145,6 +233,9 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
     const current=++generation.current;
     setStage("working-export");setStatus(t.statusCleaning);setError(null);
     const results:CopyResult[]=[];
+    let packed:Archive[]=[];
+    let problem="";
+    if(!canUseBasic&&!premium){setStage("audited");setStatus(t.auditFailed);setError({message:"Check your plan or select a smaller batch.",retryable:true});return}
     let completed=false;
     try {
       for(const entry of items){
@@ -155,23 +246,40 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
         const name=cleanName(before.name,before.format);
         const type=before.format==="JPEG"?"image/jpeg":before.format==="PNG"?"image/png":"image/webp";
         const file=new File([result.bytes as BlobPart],name,{type});
-        const after=await auditFile(file);
+        const after=await auditFile(file,access.mb);
         if(current!==generation.current)return;
         const summary=(fields:MetaField[])=>JSON.stringify(fields.map(f=>[f.source,f.name,f.value]));
         if(after.format!==before.format||after.width!==before.width||after.height!==before.height||
            summary(after.fields)!==summary(result.kept)) throw Error("rescan");
         results.push({after,removed:result.removed,kept:result.kept,url:URL.createObjectURL(file),name,width:after.width,height:after.height});
       }
-      urls.current=results.map(r=>r.url);
+      if(premium){
+        packed=await createArchives(results,()=>current===generation.current);
+        if(current!==generation.current)return;
+        problem="Could not verify this export. Retry to check the same batch without counting it twice.";
+        let remaining;
+        try {remaining=await confirmBatch(access,results.length,batchKey)}
+        catch(error){
+          if((error as Error)?.message==="access")problem="Plan unavailable. Check the purchase or choose a smaller free batch.";
+          if((error as Error)?.message==="monthly")problem="Not enough monthly cleanups for this batch. Choose fewer photos or use the free export.";
+          await refresh();
+          throw error;
+        }
+        if(current!==generation.current)return;
+        setAccess(old=>old.ref===access.ref?{...old,remaining}:old);
+        remember(results.length,batchKey);
+        setPackages(packed);
+      }
+      urls.current=[...results,...packed].map(r=>r.url);
       completed=true;setExports(results);setClean(results[active]);setRescan(results[active].after);
       setStage("done");setStatus(t.statusDone);
     } catch {
       if(current!==generation.current)return;
-      setStage("audited");setStatus(t.auditFailed);setError({message:t.rescanFailed,retryable:true});
+      setStage("audited");setStatus(t.auditFailed);setError({message:problem||t.rescanFailed,retryable:true});
     } finally {
-      if(!completed)for(const copy of results)URL.revokeObjectURL(copy.url);
+      if(!completed)for(const copy of [...results,...packed])URL.revokeObjectURL(copy.url);
     }
-  }, [audit,active,items,stage,t]);
+  }, [audit,active,items,stage,t,access,premium,batchKey,refresh,canUseBasic,recent,saveKey]);
 
   const state = stage === "error" ? "error" : stage === "working" || stage === "working-export" ? "working" : stage === "done" ? "success" : stage === "audited" ? "result" : "idle";
   const errorCode = error ? (error.message.includes("too large") ? "too_large" : error.message === t.errorUnsupported ? "unsupported_format" : "corrupt") : undefined;
@@ -228,7 +336,33 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
                 <button type="button" className="rm-quiet rm-sample" onClick={() => void useSample()}>{t.sampleButton}</button>
               </div>
             </Dropzone>
-            <p className="rm-localnote">{t.localNote} Choose up to 10 photos, 15 MB each.</p>
+            <p className="rm-localnote">{t.localNote} Choose up to {access.limit} photos, {access.mb} MB each.</p>
+            {access.unavailable?<p role="status">Your plan couldn’t be checked. Small batches still work. <button type="button" className="rm-quiet" onClick={()=>void refresh()}>Check again</button></p>:null}
+            {paid?<section className="rm-archive" aria-label="Plan and local settings" style={{minWidth:0,overflowWrap:"anywhere",display:"grid",gap:"0.5rem",marginBlock:"0.75rem"}}>
+              <strong>{access.tier==="studio"?"Studio":"Pro"} · {access.remaining} of {access.limit} monthly cleanups left</strong>
+              <span>ZIP files include a before and after report. Photos stay here. We verify your allowance using the count, batch ID and receipt reference.</span>
+              {items.length>0&&stage==="audited"?<>
+                {canUseBasic&&!demo?<label>
+                  <input type="checkbox" checked={useExtras} onChange={e=>{setUseExtras(e.target.checked);setError(null)}}/> Include ZIP and report
+                </label>:null}
+                <span>{demo?"Trying a sample never uses your paid quota.":premium?"This export uses "+items.length+(items.length===1?" cleanup.":" cleanups."):"Download individual copies without using your paid quota."}</span>
+                <details><summary>Cleaning presets on this device</summary>
+                  <p>Save the selected field names for similar photos. Field values and photos are never saved.</p>
+                  <label>Preset name <input type="text" value={presetName} style={{minWidth:0,maxWidth:"100%"}} onChange={e=>setPresetName(e.target.value)} maxLength={48}/></label>{" "}
+                  <button type="button" className="rm-quiet" onClick={savePreset}>Save preset</button>
+                  {saved.map(p=><div key={p.name}>{p.name}{" "}
+                    <button type="button" className="rm-quiet" onClick={()=>applyPreset(p)}>Apply to batch</button>{" "}
+                    <button type="button" className="rm-quiet" onClick={()=>savePresets(saved.filter(x=>x.name!==p.name))}>Delete</button>
+                  </div>)}
+                </details>
+              </>:null}
+              {access.tier==="studio"&&recent.length>0?<details>
+                <summary>Recent batches on this device</summary>
+                <ul>{recent.map(r=><li key={r.key}>{new Date(r.at).toLocaleDateString()} · {r.count} {r.count===1?"photo":"photos"}</li>)}</ul>
+                <button type="button" className="rm-quiet" onClick={()=>{try{localStorage.removeItem(saveKey+"-recent");setRecent([])}catch{setNotice("Could not clear local history.")}}}>Clear history</button>
+              </details>:null}
+              {notice?<p role="status">{notice}</p>:null}
+            </section>:null}
             {items.length>1?<div className="rm-queue" role="group" aria-label="Review each photo">
               <label className="rm-queue-select">
                 Photo
@@ -322,6 +456,9 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
             ) : null}
             {clean ? (
               <div className="rm-after">
+                  {packages.map((bundle,i)=><p key={bundle.url}><a className="rm-download" href={bundle.url} download={bundle.name}>
+                    Download ZIP{packages.length>1?" "+(i+1):""} · {bundle.copies} {bundle.copies===1?"copy":"copies"} and report
+                  </a></p>)}
                 {exports.length>1?<div className="rm-queue"><p>All {exports.length} copies passed the rescan. Select a photo to review its fields.</p>
                   {exports.map((copy,i)=>i===active?null:<a key={i} href={copy.url} download={copy.name}>{i+1}. {copy.name} · {copy.removed.length} removed · {copy.kept.length} kept</a>)}
                 </div>:null}

@@ -1,7 +1,7 @@
 "use client";
 
 import { Section, inline } from "@/components/Layout";
-import { CopySection, PageClosing } from "./SectionParts";
+import { CopySection, PageClosing, PageFaq } from "./SectionParts";
 import { resolveHref, type PageContent } from "@/lib/content";
 import { uiStringsFor } from "@/lib/ui-strings";
 import { MAX_FILE_BYTES, fmtBytes } from "./photoMeta";
@@ -66,6 +66,10 @@ export default function HomePage({ copy }: { copy: PageContent }) {
                 </li>
               ))}
             </ul>
+          </Section>
+        ) : section.id === "faq" && copy.faq?.length ? (
+          <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
+            <PageFaq faq={copy.faq} />
           </Section>
         ) : section.id === "privacy" ? (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
