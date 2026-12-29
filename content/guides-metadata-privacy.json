@@ -177,7 +177,7 @@
     {
       "id": "working-path",
       "title": "The complete working path, locally in your browser",
-      "body": "The full inspect → select → export → rescan job runs locally in your browser, in this order:",
+      "body": "The full inspect → select → export → rescan job runs locally in your browser, in this order:\n\nCleaning several photos at once? Run them through the [batch ai label cleaner](/batch-ai-label-cleaner/) and rescan each export the same way.",
       "steps": [
         {
           "title": "Run the audit",
