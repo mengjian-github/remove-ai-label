@@ -12,7 +12,7 @@ export const TIERS = {
 
 // Entitlements the pricing contract states (prd.md pricing contract).
 export const LIMITS = {
-  free: { batch_images_max: 30, max_file_mb: 20, saved_presets: 0, batch_report: false, zip_batches: false },
+  free: { batch_images_max: 10, max_file_mb: 20, saved_presets: 0, batch_report: false, zip_batches: false },
   pro: { batch_images_max: 200, max_file_mb: 50, saved_presets: 50, batch_report: true, zip_batches: true },
   studio: { batch_images_max: 500, max_file_mb: 50, saved_presets: null, batch_report: true, zip_batches: true },
 };
