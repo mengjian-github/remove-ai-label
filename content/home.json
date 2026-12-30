@@ -3,7 +3,7 @@
   "description": "Remove AI Label checks the AI tags and metadata in your photos, cleans the fields you choose, and rescans the export — free, anonymous, and entirely in your browser.",
   "h1": "Remove AI Label",
   "heroHint": "No sign-up, no upload — drop a photo below and the audit runs on this device.",
-  "heroText": "Drop in a photo you own and see every AI label and metadata tag it carries, each one listed in the audit below. You choose which fields to clean, export a fresh file, and the tool rescans the actual bytes to show what remains. Everything runs as browser local processing: your images never leave this device, there is no sign-up, and JPG, PNG and WebP work free for single photos and small batches. Your files, filenames and metadata are not part of any telemetry — see the [privacy policy](/privacy/) for how the site handles data.",
+  "heroText": "Check which labels are actually in a photo you own. Remove AI Label shows the fields it finds, keeps protected credits and checks the exported copy again. Try the tagged sample first. A notice already displayed by a social platform is a separate matter.",
   "ctas": [
     {
       "label": "Clean a photo now",
@@ -19,86 +19,86 @@
   "sections": [
     {
       "id": "how-it-works",
-      "title": "How it works",
-      "body": "Inspect a photo locally, tick the fields you want gone, and export with a paired before-and-after re-scan — no account and no upload. The stage-by-stage walkthrough is in the [metadata privacy guide](/guides/metadata-privacy/#working-path).",
+      "title": "Read the audit before deciding what to change",
+      "body": "You may be looking at a notice beside a post, text inside the image or a software entry in the file. Those three things can look like the same problem. Remove AI Label examines the file. Start with the [metadata privacy guide](/guides/metadata-privacy/) if you are collecting evidence for an incorrect notice and want to keep the original intact.",
       "steps": [
         {
-          "title": "Drop your images",
-          "body": "Add one photo or a small batch in a single drop. JPG, PNG and WebP are accepted, and a built-in tagged sample is there if you want to see the audit before using your own files."
+          "title": "Start with the sample or a working copy",
+          "body": "Select Try a tagged sample. You will see a tiny PNG with deliberately chosen example fields. Nothing about the example describes your camera or your account. When you switch to your own photograph, keep the camera original and any record of the edits you made. Use a separate working copy for review."
         },
         {
-          "title": "Read the audit",
-          "body": "The tool lists every tag it found as evidence with its source field, and marks what it cannot confirm as unknown. It never guesses who made the image."
+          "title": "Read the field name and its source together",
+          "body": "Look for the family of metadata beside each entry. Two lines can both say Software and belong to different parts of the file. On the sample, one is a PNG text field and another is an EXIF entry. Check the location before assuming the tool has counted the same record twice."
         },
         {
-          "title": "Choose what to clean",
-          "body": "Every field starts off. Attribution and provenance fields are kept by default, and the tool warns before any choice would strip a signature or a credit, so nothing you need is removed by accident."
+          "title": "Decide what should travel with the picture",
+          "body": "A caption can explain the place or the subject. A credit can identify the photographer. A record of editing can matter to the recipient. Keep the information the picture needs. If a field looks unexpected but you cannot explain its origin, set the file aside and compare it with your original before changing anything."
         },
         {
-          "title": "Export a clean copy",
-          "body": "You get a new file, not an overwrite. The original stays on your device untouched, and resolution, orientation, color and transparency are preserved exactly."
+          "title": "Check the proposed changes",
+          "body": "The summary in Remove AI Label separates the selected fields from those it expects to keep. Read any message about shared information. When a software entry and a credit share a protected block, both can stay together. If that outcome conflicts with your brief, keep the original for review and discuss the delivery requirements with the recipient."
         },
         {
-          "title": "Rescan the result",
-          "body": "The tool re-reads the exported bytes in a paired before/after audit and shows the tags that remain, so the result is proven on the file you will actually publish."
+          "title": "Read the report on the finished copy",
+          "body": "The first list describes the input. The rescan describes the new file. Compare the field names and counts on both reports, then open the saved image in an ordinary viewer. Check the framing, orientation and appearance at normal size. Save the original and the delivered version under distinct names."
         }
       ]
     },
     {
       "id": "what-the-tool-reads",
-      "title": "What the audit reads",
-      "body": "The audit reads the text carriers formats use for AI labels — EXIF, XMP, IPTC and PNG text chunks — and names every field it finds before anything changes. Marker-by-marker anatomy is in the [metadata privacy guide](/guides/metadata-privacy/).",
+      "title": "What a software name can and cannot tell you",
+      "body": "A tag is evidence of a recorded value. By itself, it cannot tell you who made every part of an image. Remove AI Label reports the metadata it recognizes. A field can be useful for troubleshooting even if you decide to leave the file exactly as it is.",
       "items": [
         {
-          "title": "EXIF GPS and capture data",
-          "body": "Location, camera and timestamp fields — the classic metadata privacy leak in photos posted straight from a phone or camera card."
+          "title": "EXIF and capture details",
+          "body": "Cameras and editing programs can record information such as orientation, a software name and a capture date. A photo editor may write its own name when you save a crop. A camera timestamp may reflect the clock on the device. Compare the record with your editing history before drawing a conclusion about the photograph."
         },
         {
-          "title": "XMP tags and IPTC metadata",
-          "body": "The source fields generative tools like Photoshop's generative fill write into, including the history entries platforms read when they label content."
+          "title": "Descriptions and credits",
+          "body": "A publication may use a caption to identify a place or a credit to name the person who supplied a photo. XMP and IPTC can carry information like this. Read the complete value in context. A description that mentions an AI tool might be a note about the subject of an article, an edit or a disclosure."
         },
         {
-          "title": "PNG text chunks",
-          "body": "PNG stores metadata in its own text records; a JPG-only cleaner misses them, so they are read and cleaned here too."
+          "title": "PNG text",
+          "body": "A PNG can contain named text records as well as pixels. The example in Remove AI Label uses Software and Description to show two different records. A label in this list is different from a line of text drawn across the picture. Open the file in a viewer if you need to tell which kind you are seeing."
         },
         {
-          "title": "C2PA Content Credentials",
-          "body": "The tool checks whether a Content Credentials manifest is present and reports it as a fact. Cleaning it can invalidate the cryptographic signature — the audit tells you before you choose."
+          "title": "Content Credentials",
+          "body": "These can carry a record of a file's origin and editing history. Preserve the original with its credentials whenever provenance matters. The absence of a recognized record in an audit is an observation about that file and reader. It cannot establish who created the image or which tools were used."
         }
       ]
     },
     {
       "id": "boundary-disclosure",
-      "title": "What this tool does not do",
-      "body": "An honest boundary matters more than a bold promise: metadata editing removes embedded text tags and manifests, never patterns woven into pixels. Invisible watermarks such as SynthID, content-classification detectors, and a platform's own upload-time labelling sit outside any file's metadata. The [metadata privacy guide](/guides/metadata-privacy/#limits-and-scope) explains those limits.",
+      "title": "When a file audit will not solve the problem",
+      "body": "A platform can show a notice beside a post for reasons outside the local image. Check its own explanation and your disclosure settings. If a notice appears to be wrong, keep the original photograph, the edited copy and a short account of the edits. These are useful when asking the platform to review the decision. The [metadata privacy guide](/guides/metadata-privacy/) explains the scope of a local check.",
       "items": [
         {
-          "title": "It cannot remove a label a platform already applied.",
-          "body": "Platforms such as Instagram apply AI info labels from their own detection and required disclosures, not only from your file's tags — see their [transparency rules](https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media)."
+          "title": "A notice already appears beside my post",
+          "body": "Remove AI Label cannot change a post, account setting or decision on an external service. Look at the information panel attached to that post. If the service offers a correction or review process, describe what you made and which edits you performed. Keep any required disclosure in place."
         },
         {
-          "title": "It is not a watermark or AI-fingerprint remover.",
-          "body": "It cannot detect or remove invisible watermarks or pixel-level AI fingerprints; the audit reports evidence and unknowns, never a verdict on authorship."
+          "title": "A word or symbol is visible in my image",
+          "body": "Open the image outside the social app. If you can see the same mark in the saved picture, it may be part of the pixels. This tool reads metadata. It does not retouch the photograph or repair a visible mark. If you need an unmarked original you are entitled to use, ask the creator for the appropriate file."
         },
         {
-          "title": "Cleaning Content Credentials breaks their signature.",
-          "body": "Content Credentials are a signed provenance record under the [C2PA specification](https://c2pa.org/specifications); removing one invalidates it, and the tool warns you first."
+          "title": "The picture carries a provenance record",
+          "body": "Keep that version intact. The [C2PA specification](https://c2pa.org/specifications) describes Content Credentials. A record that helps explain a photo's history can be important to an editor, customer or archive. If a recipient needs evidence of origin, send the original through the agreed channel."
         },
         {
-          "title": "The legitimate use is correcting false tags, not evading disclosure.",
-          "body": "Cleaning false source tags on your own photos before you publish is the legitimate use; evading a required disclosure is not."
+          "title": "The recipient requires disclosure",
+          "body": "A metadata report answers questions about fields in a file. It cannot replace an accurate description of how the work was made. Tell the recipient which parts were photographed, generated or edited. Retain the information needed for attribution and disclosure even if a field can be selected in the tool."
         }
       ]
     },
     {
       "id": "worked-example",
       "title": "Worked example: from a labeled sample to a clean re-scan",
-      "body": "The example below uses the same built-in tagged sample the tool offers, and runs the real audit on it: check the AI label, tick the fields, export a new file, then re-scan the exported bytes. Nothing here is a mock-up — every number in the paired before/after proof is measured from the run you trigger.\n\nIt is worth running even if you never clean a real photo, because it shows the shape of the decision before your own work is on the line. You will see that some fields vanish immediately when ticked, that protected credit fields stay put no matter what, and that one shared block can shield a neighbour: on the sample, a software string stored beside a copyright notice survives the first pass, and the report explains exactly why. Learning that behaviour on a disposable sample is far cheaper than discovering it on the file a client is waiting for."
+      "body": "The sample in Remove AI Label contains two PNG text records selected in the example and three protected entries that remain together. Compare the before and after lists. Both the input and the downloaded example are one pixel wide and one pixel high. The small dimensions make the example useful for inspecting fields. Use a real working copy to judge the appearance of a finished photograph."
     },
     {
       "id": "where-labels-hide",
-      "title": "Where the AI label hides in the file: C2PA, XMP, IPTC and PNG chunks",
-      "body": "Formats store the same label in different compartments — EXIF and XMP on JPEG, tEXt chunks on PNG — so scrubbing one container can leave another behind. Format differences are mapped in the [metadata privacy guide](/guides/metadata-privacy/#format-differences).",
+      "title": "Match each field to the file you inspected",
+      "body": "Look at the filename and format above the list. A camera JPEG and a PNG exported from the same picture are two different files. An entry visible in one can be missing from the other. Read the table as a guide to places where metadata can occur. The contents vary from picture to picture. Refer to the [metadata privacy guide](/guides/metadata-privacy/) for a comparison of formats.",
       "table": {
         "caption": "Label carriers by format, and what the audit reads",
         "columns": [
@@ -141,13 +141,13 @@
     },
     {
       "id": "why-photos-get-tags",
-      "title": "Why real photos carry an AI label in the first place",
-      "body": "Generators write provenance tags so platforms and viewers can tell how an image was made; those tags travel with the file even when you only want to share a photograph. Why those markers exist and when they survive export is covered in the [metadata privacy guide](/guides/metadata-privacy/)."
+      "title": "Why a camera photograph can mention editing software",
+      "body": "Suppose you photograph a pottery class, straighten the frame on your phone and export a smaller copy for a newsletter. You now have several versions. The original can contain camera details. The edited version can name a photo application. The newsletter file may include a caption and a photographer credit added during layout. All three can show the same potter at the same wheel.\n\nIf you want to explain a software entry, compare those versions in chronological order. Note the first copy where the wording appears. Check which application saved that copy. One useful report might say that the original came from the camera and the editing application exported a crop for the newsletter. A software name alone cannot tell you whether a particular feature was used.\n\nRemove AI Label helps keep that investigation tied to the actual file. A screenshot of a social post records what was visible on the screen. It usually cannot answer a question about the original attachment. Start with the attachment itself whenever possible."
     },
     {
       "id": "what-stays-what-goes",
-      "title": "Which labels come off, and which cannot — the honest boundary",
-      "body": "You get a new file, never an overwrite of the original on your disk. A clean export means clean metadata — pixel watermarks and platform-applied labels still stand. Format differences are in the [metadata privacy guide](/guides/metadata-privacy/#format-differences).",
+      "title": "Read “kept” beside “removed”",
+      "body": "The example report in Remove AI Label reads Removed 2 and Kept 3. One of the kept entries is EXIF Software. Its wording resembles a PNG entry in the removed list. The distinction is the metadata family. The example also includes a copyright credit in the protected block. The report explains why those entries stay together.\n\nUse this pattern to read an unexpected result. Match each row by its family and field name. Check the full value and any warning on that row. Confirm that you are looking at the file you intended to review. A count can tell you how many recognized entries were kept. It cannot tell you whether a particular caption still says what you meant.",
       "bullets": [
         "Kept on every export: pixel dimensions, orientation, colour profile and transparency.",
         "Provenance by default: Content Credentials and attribution fields stay unless you explicitly unlock and choose them."
@@ -155,8 +155,8 @@
     },
     {
       "id": "field-by-field",
-      "title": "Field-by-field choice: attribution kept, warned before a wrong delete",
-      "body": "There is no blind \"strip everything\" switch: every removable field has its own checkbox, and shared metadata blocks are explained when one tick touches two fields. Entry-by-entry protection logic is in the [metadata privacy guide](/guides/metadata-privacy/#preservation).",
+      "title": "Prepare an accurate handoff",
+      "body": "Imagine that a designer asks for a photograph with the photographer's credit and a short description. Write those two requirements down before opening the image. Find the corresponding entries and compare their wording with the brief. A filename containing the photographer's initials may help you organize the project. It is a poor substitute for a credit line.\n\nAfter export, look for the same entries again in the rescan. If the credit is missing or you cannot identify the right description, stop and ask the creator for a suitable copy. Save a small note of what you checked alongside the file you intend to send. Avoid including unnecessary private details in that note.\n\n\nIt can help to make a short delivery note in your own words. For the pottery photograph, the note could list the event name, the agreed photographer credit, the crop used for the newsletter and the date the final file was checked. Give the recipient the caption as text as well if their publishing system uses a separate field for it. This avoids relying on the layout software to read embedded information in exactly the same way as Remove AI Label.",
       "bullets": [
         "Every removable text tag has its own checkbox, so you clean by field rather than all-or-nothing.",
         "Mixed metadata blocks warn you before a shared tag would strip a credit or signature."
@@ -164,8 +164,8 @@
     },
     {
       "id": "supported-scope",
-      "title": "Supported scope and real limits",
-      "body": "Everything runs on your device — files never touch a network, so the tool works offline and closing the tab erases everything. Limits and refusals case by case are listed in the [metadata privacy guide](/guides/metadata-privacy/#limits-and-scope).",
+      "title": "If a file will not open",
+      "body": "Remove AI Label accepts JPG, PNG and WebP. Check the format in the photo app along with the file size. A filename ending in PNG does not guarantee that the contents are a readable PNG. An unreadable file can also give a file-type warning. Check that the original opens in a normal viewer and obtain a fresh copy if needed.\n\nIf you have several photographs, inspect a single representative file first. The small-batch control lists up to ten photos and a limit of 15 MB per photo. A notice about plan availability is separate from an image read error. Keep the original while you resolve either issue. When the task is verifying the history of a file, use the original format because a fresh export may carry a different set of fields.",
       "bullets": [
         "Formats: JPG, PNG and WebP (HEIC, RAW, GIF, AVIF, PDF and video are refused with a clear message).",
         "Limits: up to 15 MB per photo and 10 photos per batch, enforced in your browser.",
@@ -174,8 +174,8 @@
     },
     {
       "id": "verify-rescan",
-      "title": "Verify: re-scan the exact file you are about to publish",
-      "body": "Every export is re-audited from the bytes it just wrote and shown beside the original report, so \"clean\" is measured rather than asserted. Keep that exported file as your publishing copy — how to read a surviving tag is in the [metadata privacy guide](/guides/metadata-privacy/)."
+      "title": "Check the file the recipient will receive",
+      "body": "A design application can create another file after your review. If you inspect a JPEG in Remove AI Label and then export a PNG from a layout, your first report belongs to the JPEG. Review the final delivery file separately. Compare its dimensions, credit and description with the agreed version. Open the saved file once more to check the image itself.\n\nFor a problem you can reproduce with the sample, tell support which browser you used, the field name and the message you saw. You can describe the issue without sending a private image or a copy of its metadata. Visit the [support page](/support/) for contact options.\n\n\nWhen you work with an archive, make one row in your inventory for every delivered file. Write down the original filename, the delivery filename and which recognized fields were present in each. Keep that inventory where only the people working on the project can see it. Distinct names and a short record of the changes are especially useful when several photographs show the same event from similar angles."
     },
     {
       "id": "faq",
@@ -201,12 +201,12 @@
       "answer": "Because platforms label content using their own detection and your own disclosure settings, not only the tags in your file. Removing metadata from the file you upload cannot undo a label Instagram or another platform has already applied or assigns itself. Check the platform's disclosure rules before publishing."
     },
     {
-      "question": "Will cleaning change how my image looks?",
-      "answer": "No. Exported files keep their resolution, orientation, color and transparency bit-exact. Only the metadata fields you explicitly selected are removed, the original file is kept untouched, and the rescan proves what the exported file actually carries. If any result looks wrong, tell the site through the [contact form](/contact/)."
+      "question": "How can I check that the picture still looks right?",
+      "answer": "Open the saved copy next to the original at the same zoom. Check the dimensions, orientation and appearance, including transparent areas if your picture has them. Keep the original whenever an exact record of the file matters."
     },
     {
-      "question": "Can I use it on someone else's photo?",
-      "answer": "The tool is built for images you own or have the right to publish. Cleaning metadata from files you do not control, or using it to hide how content was made where a platform requires a disclosure, is not what this site is for — the [terms of use](/terms/) set that out plainly."
+      "question": "Can I use Remove AI Label on a client photograph?",
+      "answer": "Work only on files you are authorized to handle. Confirm which credits, descriptions and provenance records the client expects to receive. Set the file aside for clarification if you are unsure about a required field."
     }
   ],
   "schema": {
