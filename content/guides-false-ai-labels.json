@@ -1,0 +1,154 @@
+{
+  "title": "False AI Labels on Real Photos: File or Platform?",
+  "description": "A real photo flagged as AI? Learn if the false AI label is in the file's metadata or a platform notice, which fields to keep or clean, and how to re-scan.",
+  "h1": "False AI Labels on Real Photos: Check the File Before You Dispute the Notice",
+  "heroText": "For false AI labels on real photos, check the file before you dispute the notice. A label can be written into the photo as metadata, or shown beside the post by the platform; each needs a different fix. Open the Local audit at [Remove AI Label](/) to list the fields in your copy, clean only selected entries, export a new file, and re-scan it. Keep the original until you have compared the before and after reports.",
+  "ctas": [
+    {
+      "label": "Open the Local audit",
+      "href": "/",
+      "primary": true
+    }
+  ],
+  "sections": [
+    {
+      "id": "short-answer",
+      "title": "Where should you start when a real photo is flagged as AI?",
+      "body": "Before you dispute a notice, check the file's metadata. False AI labels on real photos can come from two places: fields written into the photo, or a notice the platform displays beside the post. A file field is fixed by selecting or keeping metadata and exporting a new copy. A platform notice is handled through the platform's review or dispute process. The two are easy to confuse because both appear as an AI label to the viewer. Start with the file because it is the part you control. Open the Local audit at [Remove AI Label](/) to list what the file actually contains, then decide whether the problem is in those fields or in the notice.\n\nWork on a copy if you have not published yet. If the image is already live, keep the original as it was before any edits and record the filename you are checking. That gives you a before report to compare with any export. Do not begin by deleting all metadata; a broad deletion can remove the credit and context you need for a dispute.",
+      "items": [
+        {
+          "title": "File-level label",
+          "body": "A field or provenance record inside the photo. The audit can list it and export a copy with selected entries removed."
+        },
+        {
+          "title": "Platform notice",
+          "body": "A label rendered beside the post. File editing does not change it; use the platform's dispute path."
+        },
+        {
+          "title": "First move",
+          "body": "Read the file's report and keep the original. Do not delete attribution fields to chase a notice you have not located."
+        }
+      ]
+    },
+    {
+      "id": "two-sources",
+      "title": "The two sources: fields inside the file versus a notice beside the post",
+      "body": "A file can carry metadata in several containers. EXIF data normally holds camera settings and technical fields such as Software, Copyright and Make or Model. XMP tags can hold descriptive and workflow information, including CreatorTool or a description. IPTC metadata often carries credit, by-line and caption fields. C2PA Content Credentials are a provenance record that can be bound to the image and may include a signature. These are not interchangeable: the same word can appear in more than one group, and removing one copy does not erase another.\n\nA platform notice is different. It is shown next to the post and is produced by the platform's own review or detection process. It is not a field you can select in a metadata report, and cleaning the file cannot remove it. A platform may also read file metadata as a signal, but a notice it shows is still the platform's own output. The audit cannot speak for the platform's logic; it can only show what the file contains.\n\nThat distinction matters for false AI labels on real photos: if the label is in the file, the fix is field-level; if the label is on the post, the fix is a dispute with the platform. A clean export can support a dispute, but it does not by itself change the notice.\n\nRead the report by group name, not only by keyword. A line that says Software under EXIF is not the same record as a Software text entry in a PNG. The Local audit shows the group so you can tell which copy you are looking at.",
+      "items": [
+        {
+          "title": "Written into the file",
+          "body": "EXIF data, XMP tags, IPTC metadata and C2PA Content Credentials travel with the file you export."
+        },
+        {
+          "title": "Shown by the platform",
+          "body": "A notice beside the post belongs to the platform. It is outside the file's metadata and outside file-level cleaning."
+        },
+        {
+          "title": "Why group names matter",
+          "body": "The same value can exist in several containers. Check which group contains the entry before you select it."
+        }
+      ]
+    },
+    {
+      "id": "worked-example",
+      "title": "Worked example: a camera JPG whose Software field names an editor",
+      "body": "Suppose a camera JPG was opened once in an editor and saved again. In the live Local audit, the EXIF group lists Software with the editor's name. That entry records the last software that wrote the file. It is context about the save, not proof that the pixels were generated by AI. Cameras and editors write Software names routinely, and the field does not say how the image was made. The same report may list Make, Model, Copyright, an XMP packet, IPTC credit fields or a Content Credentials record if the file carries them.\n\nRead the report in this order: identify the group, read the field name, then ask what the value actually claims. A recorded editor name is not an AI label; false AI labels on real photos appear only when someone treats that name as evidence of generation. The file may contain no AI-related field at all and still be flagged by a platform. That is why the audit and the notice must be checked separately. A camera JPG can also carry an XMP packet with an editor name and an IPTC credit line in the same file. None of those makes the image AI-generated; they describe the file's history and authorship.\n\nA controlled output is useful here. The built-in tagged sample is a small PNG rather than a camera JPG, but it shows the same reading problem. In the sample, the Software and Description text entries are selected. The report also warns that EXIF Software shares a block with Copyright. After Export clean copy, the report for tagged-demo-clean.png records two entries removed and three kept. The two PNG text entries are gone. The EXIF software name, the copyright entry and an XMP packet remain. If the same software name still appears, check the group heading: removing one copy did not erase the other.",
+      "items": [
+        {
+          "title": "Record the input",
+          "body": "Note the filename and the group where each suspect value appears. Keep the original file unchanged."
+        },
+        {
+          "title": "Read the warning",
+          "body": "A shared block means a selection can affect more than the row you clicked. Read the report before exporting."
+        },
+        {
+          "title": "Do not chase a count",
+          "body": "Two removals in the sample is not a target for a camera JPG. Your file can carry different fields."
+        },
+        {
+          "title": "If a value survives",
+          "body": "Check the group, the filename and whether the export was re-scanned from Downloads."
+        }
+      ]
+    },
+    {
+      "id": "keep-or-clean",
+      "title": "Which fields to keep as evidence and which to clean",
+      "body": "Keep authorship and context fields unless you have a specific reason to remove them. Copyright, credit, by-line, description and similar entries identify who made the image and how it may be used. They can also be evidence in a dispute: they show what the file said before a platform notice. Select only the AI-related fields you actually want gone, then export a copy. Do not use a select-all action as a shortcut; a blanket removal can take attribution with it.\n\nContent Credentials need a separate warning. Cleaning metadata can invalidate a C2PA Content Credentials signature. If the audit reports Content Credentials or warns that a field is bound to a signature, read that warning before you export. A cleaned copy may no longer verify as the signed original. That may be acceptable for a private draft, but it is a real change to the file's provenance. Keep the signed original if you may need it for a dispute, a client delivery or an archive.\n\nIf a field is not AI-related but names an editor, do not clean it just because the word Software sounds technical. Treat it as context. Clean it only when your own policy or a platform's evidence request gives you a reason. If location or device data is also a concern, the [metadata privacy guide](/guides/metadata-privacy/) covers that separate job without mixing it into an AI-label dispute.",
+      "items": [
+        {
+          "title": "Keep",
+          "body": "Copyright, credit, by-line, description and other authorship or context fields."
+        },
+        {
+          "title": "Clean",
+          "body": "Only selected AI-related fields that you can name in the report."
+        },
+        {
+          "title": "Warning",
+          "body": "Cleaning can invalidate a Content Credentials signature. Read the warning before export."
+        }
+      ]
+    },
+    {
+      "id": "local-audit-workflow",
+      "title": "Use the browser-local Local audit to list, clean, export and re-scan",
+      "body": "Open the [Local audit](/) and load the photo. The list is your before report: read each group, note the fields you want to keep and the fields you want to clean. Make the selection, then export a clean copy. The new file gets a new name; keep it beside the original rather than overwriting the only copy.\n\nRe-scan the exported file from Downloads as a new input. Compare the two field lists: the entries you removed should be absent, and the attribution fields you kept should still be listed. This is the verification step, and it is what makes the result reproducible. A checkbox or an export message is not the same as a report generated from the file you will actually publish.\n\nIf you are cleaning more than a few images, use the [batch AI label cleaner](/batch-ai-label-cleaner/) rather than repeating the single-file loop. For a larger set, record the same before and after fields for each file. The browser-local design means the audit runs in your browser; you still need to check the downloaded copy, because that copy is what leaves your device.",
+      "items": [
+        {
+          "title": "Before",
+          "body": "Load the original and read the grouped field list. Save or note the filename."
+        },
+        {
+          "title": "Select",
+          "body": "Choose only the fields to clean; leave attribution and context entries in place."
+        },
+        {
+          "title": "Export",
+          "body": "Download a new copy with a distinct name. Do not overwrite the original."
+        },
+        {
+          "title": "Re-scan",
+          "body": "Open the downloaded copy in the Local audit and compare the field lists."
+        }
+      ]
+    },
+    {
+      "id": "platform-disclosure",
+      "title": "Platform disclosure rules still apply after cleaning",
+      "body": "Removing metadata is not permission to hide AI generation where disclosure is required. If an image was generated or materially altered with AI and a platform or client requires disclosure, cleaning the file does not cancel that duty. Follow the disclosure rule that applies to the post, delivery or publication. This guide is for checking and fixing false AI labels on real photos, not for evading a truthful disclosure.\n\nA clean metadata report can be useful evidence in a dispute, but it is not a substitute for the platform's process. Keep the original, the before report and the re-scanned export. Explain what the file fields show and what the platform notice says. Do not describe the export beyond what its field list shows. If the platform's process asks for a statement, keep it factual: this file, these fields, this notice. Do not promise that the export removes a label you cannot see.",
+      "items": [
+        {
+          "title": "Disclosure first",
+          "body": "If disclosure is required, cleaning metadata does not remove the requirement."
+        },
+        {
+          "title": "Dispute with records",
+          "body": "Use the original, the before list and the re-scanned export, and follow the platform's review path."
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "title": "What the audit can and cannot prove",
+      "body": "State the limit plainly: the audit reports metadata, not whether pixels are AI-generated. It can tell you that a Software field names an editor, that a copyright line is present or that a Content Credentials record exists. It cannot tell you whether the image was made by a camera, by an editor or by a generative system. A clean field list is not a forensic result. The audit cannot decide false AI labels on real photos by itself.\n\nCleaning metadata also cannot remove platform labels or invisible watermarks. A platform notice can remain after a perfect export, and an invisible watermark is outside the field list this audit reads. If the notice is the problem, use the platform's dispute path; if provenance is the problem, keep the original and any signed record. For a broader explanation of how labels are found, see the [AI label detection guide](/guides/ai-label-detection/).",
+      "items": [
+        {
+          "title": "What the report covers",
+          "body": "Metadata fields and provenance records in the file."
+        },
+        {
+          "title": "What it does not cover",
+          "body": "Pixel-level AI detection, platform notices and invisible watermarks."
+        }
+      ]
+    }
+  ],
+  "faq": [
+    {
+      "question": "Which file formats can the Local audit read?",
+      "answer": "The browser-local audit reads JPG, PNG and WebP files."
+    }
+  ]
+}

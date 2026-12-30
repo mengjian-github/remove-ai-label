@@ -270,6 +270,17 @@
       "navLabel": "AI label detection",
       "lastModified": "2026-12-29",
       "canonical": "/guides/ai-label-detection/"
+    },
+    {
+      "path": "/guides/false-ai-labels/",
+      "contentKey": "guides-false-ai-labels",
+      "role": "guide",
+      "title": "False AI Labels on Real Photos: File or Platform?",
+      "description": "A real photo flagged as AI? Learn if the false AI label is in the file's metadata or a platform notice, which fields to keep or clean, and how to re-scan.",
+      "index": true,
+      "navLabel": "False AI Labels",
+      "lastModified": "2026-12-30",
+      "canonical": "/guides/false-ai-labels/"
     }
   ],
   "nav": [
@@ -292,6 +303,10 @@
     {
       "label": "AI label detection",
       "href": "/guides/ai-label-detection/"
+    },
+    {
+      "label": "False AI Labels",
+      "href": "/guides/false-ai-labels/"
     },
     {
       "label": "Support",
@@ -862,6 +877,10 @@
         {
           "label": "AI label detection",
           "href": "/guides/ai-label-detection/"
+        },
+        {
+          "label": "False AI Labels",
+          "href": "/guides/false-ai-labels/"
         }
       ]
     },

@@ -74,7 +74,7 @@
     {
       "id": "next-step",
       "title": "Check your own photos with the local audit",
-      "body": "Drop a JPG, PNG, or WebP into the [browser-based audit](/), let it finish reading, and start with the report rather than preselected deletions. A short rule for your first pass: write down what you intend to remove, keep attribution by default, and judge the result from the rescan of your download.\n\nLocation, device, and coordinate entries need a separate privacy pass; the [metadata privacy guide](/guides/metadata-privacy/) covers that selection without treating every descriptive field as an AI label. When you have several images to process and review together, use the [batch AI label cleaner](/batch-ai-label-cleaner/) rather than repeating a single-file walkthrough by hand."
+      "body": "Drop a JPG, PNG, or WebP into the [browser-based audit](/), let it finish reading, and start with the report rather than preselected deletions. A short rule for your first pass: write down what you intend to remove, keep attribution by default, and judge the result from the rescan of your download.\n\nLocation, device, and coordinate entries need a separate privacy pass; the [metadata privacy guide](/guides/metadata-privacy/) covers that selection without treating every descriptive field as an AI label. When you have several images to process and review together, use the [batch AI label cleaner](/batch-ai-label-cleaner/) rather than repeating a single-file walkthrough by hand. If a real photo was flagged as AI and you need to tell a label inside the file from a platform notice, the [false AI labels guide](/guides/false-ai-labels/) walks through the check and the dispute."
     }
   ],
   "faq": [
