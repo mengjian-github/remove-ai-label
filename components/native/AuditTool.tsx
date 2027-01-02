@@ -322,6 +322,7 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
             >
               <div
                 className="rm-dropinner"
+                onClick={() => fileRef.current?.click()}
                 onDragOver={(event) => { event.preventDefault(); setOver(true); }}
                 onDragLeave={() => setOver(false)}
                 onDrop={onDrop}
@@ -333,7 +334,7 @@ export default function AuditTool({ t, maxLabel }: { t: UiStrings; maxLabel: str
                 </svg>
                 <p className="rm-droptext">{fileName ? fileName : t.dropHint}</p>
                 {fileName ? <p className="rm-dropmeta">{audit ? `${audit.format} · ${audit.width ?? "?"} × ${audit.height ?? "?"} · ${fmtBytes(audit.sizeBytes)}` : ""}</p> : null}
-                <button type="button" className="rm-quiet rm-sample" onClick={() => void useSample()}>{t.sampleButton}</button>
+                <button type="button" className="rm-quiet rm-sample" onClick={(event) => { event.stopPropagation(); void useSample(); }}>{t.sampleButton}</button>
               </div>
             </Dropzone>
             <p className="rm-localnote">{t.localNote} Choose up to {access.limit} photos, {access.mb} MB each.</p>
