@@ -47,7 +47,7 @@
     {
       "id": "what-the-tool-reads",
       "title": "What a software name can and cannot tell you",
-      "body": "A tag is evidence of a recorded value. By itself, it cannot tell you who made every part of an image. Remove AI Label reports the metadata it recognizes. A field can be useful for troubleshooting even if you decide to leave the file exactly as it is.",
+      "body": "A tag is evidence of a recorded value. By itself, it cannot tell you who made every part of an image. Remove AI Label reports the metadata it recognizes. A field can be useful for troubleshooting even if you decide to leave the file exactly as it is. Use the [ai label detector](/guides/ai-label-detection/) walkthrough to read the fields that carry an AI label.",
       "items": [
         {
           "title": "EXIF and capture details",
