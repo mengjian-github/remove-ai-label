@@ -56,7 +56,9 @@ export default function GuidesAiLabelDetectionPage({
             you can record, see the{" "}
             <Link href="/guides/metadata-privacy/">metadata privacy guide</Link>. For many photos
             in one reviewed pass, use the{" "}
-            <Link href="/batch-ai-label-cleaner/">batch AI label cleaner</Link>.
+            <Link href="/batch-ai-label-cleaner/">batch AI label cleaner</Link>. If a real photo
+            was flagged as AI and you need to tell a file label from a platform notice, see{" "}
+            <Link href="/guides/false-ai-labels/">false AI labels on real photos</Link>.
           </>
         }
       />
