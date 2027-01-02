@@ -56,6 +56,13 @@ export default function HomePage({ copy }: { copy: PageContent }) {
                 <li key={index}>{typeof item === "string" ? item : (item.body ?? item.title ?? "")}</li>
               ))}
             </ol>
+            <p>
+              To go deeper on where each tag is stored, read the{" "}
+              <a href={resolveHref("/guides/ai-label-detection/")} className="rm-link">
+                AI label detection guide
+              </a>
+              .
+            </p>
           </Section>
         ) : section.id === "why" ? (
           <Section key={section.id} id={section.id} title={section.title} lead={section.body}>
